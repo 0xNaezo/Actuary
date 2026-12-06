@@ -57,6 +57,11 @@ def check_bundles(data_dir: Path = WEB_DATA) -> list[str]:
         for k, v in summ["variants"].items():
             if v["n"] != v["deaths"] + v["censored"]:
                 problems.append(f"summary {k}: n != deaths + censored")
+            med, (lo, hi) = v.get("median_years"), v.get("median_ci", [None, None])
+            if med is not None and lo is not None and lo > med + 1e-9:
+                problems.append(f"summary {k}: median CI lower limit above the median")
+            if med is not None and hi is not None and hi < med - 1e-9:
+                problems.append(f"summary {k}: median CI upper limit below the median")
     return problems
 
 

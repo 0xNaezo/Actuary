@@ -12,6 +12,7 @@ import { CoinSearch } from "@/components/certificate/CoinSearch";
 import { Pending } from "@/components/ui/Pending";
 import { ProvenancePill } from "@/components/provenance/ProvenancePill";
 import { EndpointTable } from "@/components/provenance/EndpointTable";
+import { CalibrationNote } from "@/components/report/CalibrationNote";
 
 export interface CohortFate {
   date: string;
@@ -26,7 +27,7 @@ export interface CohortFate {
 export interface JudgeData {
   headlineKey: string | null;
   head: VariantSummary | null;
-  universe: { total: number; inactive: number; first_listing: string } | null;
+  universe: { total: number; dead: number; first_listing: string } | null;
   freezeDate: string | null;
   datasetHash: string | null;
   cohort: CohortFate | null;
@@ -191,7 +192,7 @@ function StepFinding({ d }: { d: JudgeData }) {
             <span className="ml-1 text-2xl text-ink-2">yrs</span>
           </div>
           <div className="num mt-1 text-[11.5px] text-ink-2">
-            95% CI {v.median_ci[0]?.toFixed(1) ?? "—"}–{v.median_ci[1]?.toFixed(1) ?? "not reached"}
+            95% CI {v.median_ci[0]?.toFixed(2) ?? "—"}–{v.median_ci[1]?.toFixed(2) ?? "not reached"}
           </div>
         </div>
         <div className="bg-paper p-5">
@@ -211,7 +212,7 @@ function StepFinding({ d }: { d: JudgeData }) {
           <div className="kicker">Archive</div>
           <div className="headline text-[40px] leading-tight">{d.universe ? fmtInt(d.universe.total) : "—"}</div>
           <div className="text-[12px] text-ink-2">
-            listings since {fmtDate(d.universe?.first_listing)}, {d.universe ? fmtInt(d.universe.inactive) : "—"} now inactive
+            listings since {fmtDate(d.universe?.first_listing)}, {d.universe ? fmtInt(d.universe.dead) : "—"} of them dead with a dated last data point
           </div>
         </div>
       </div>
@@ -387,6 +388,7 @@ function StepRobustness({ d }: { d: JudgeData }) {
                 <dt className="text-ink-2">tier</dt>
                 <dd>{d.coxTier ?? "—"}</dd>
               </dl>
+              <CalibrationNote validation={d.validation} />
             </>
           ) : (
             <p className="mt-2 text-sm text-ink-2">Validation metrics are not in this dataset yet.</p>

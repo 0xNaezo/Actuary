@@ -25,7 +25,8 @@ GET /public-api/v1/cryptocurrency/map?listing_status=inactive&limit=5000&sort=id
   the 1,751 inactive and 29,913 untracked** coins. No error and no warning: the fields are just
   missing. Proof: `map_inactive_sample.json`, `map_untracked_sample.json`, `map_active_sample.json`.
 * **Impact:** without a key you cannot date a single death from `map`. We had to recover death dates
-  from the top-level `last_updated` of `v3/quotes/latest` (A2), which cost about 75 extra calls.
+  from the top-level `last_updated` of `v3/quotes/latest` (A2), which cost about 80 extra calls
+  (31,664 dead ids at 400 per call).
 * **Suggestion:** return the same `aux` fields keyless, or reject the `aux` value with an explicit
   error. Silently dropping requested fields is the worst of both.
 
@@ -60,9 +61,10 @@ HTTP 429 {"status": {"error_code": 1022, ...}}
 * The error table documents `1011 IP_RATE_LIMIT_REACHED`, and the keyless guide says only "back off
   and retry with exponential backoff". The pool actually answers with **1022**, which appears
   nowhere in the docs.
-* **Measured:** sustained throughput is about **1 request per 20 s per IP**. The documented
-  advice (a brief backoff) does not clear it: we needed 30–60 s waits. Harvesting the registry
-  keylessly (map + quotes + info for ~39k ids) takes hours.
+* **Measured:** sustained throughput is about **1 request per 20 s per IP**. Even at that pace,
+  **71 of our 287** keyless calls were answered with 1022 (see `credit_ledger.json`). The
+  documented advice (a brief backoff) does not clear it: we needed 30–60 s waits. Harvesting the
+  registry keylessly (map + quotes + info for 39,420 ids) took about two hours.
 * **Suggestion:** document 1022 next to 1011, state the pool size, and send `Retry-After` and
   `X-RateLimit-*` headers on 429s so clients can pace without guessing.
 
@@ -70,9 +72,11 @@ HTTP 429 {"status": {"error_code": 1022, ...}}
 
 * `map` statuses: **7,756 active · 1,751 inactive · 29,913 untracked**. The docs describe
   `untracked` as "listed but do not yet meet methodology requirements", which reads like coins that
-  *never* traded. In practice thousands of them have years of market history and a stale
-  `last_updated`, so they are dead coins too.
-* **Impact:** a "dead coins = inactive" analysis undercounts deaths several times over. We treat
+  *never* traded. In practice **25,218 of the 29,913** untracked ids have market history in
+  `v3/quotes/latest` (a stale top-level `last_updated`). **12,973** of them traded for more than a
+  year and **4,052** for more than three years before going quiet. They are dead coins, and there
+  are 16 times more of them than `inactive` ones (1,587 inactive ids with history).
+* **Impact:** a "dead coins = inactive" analysis sees about 6% of the deaths. We treat
   `untracked` coins with market history as dead and drop untracked coins with none
   (`dropped.never_traded`).
 * **Suggestion:** split the state (`untracked_never_traded` vs `untracked_formerly_tracked`), or
@@ -92,14 +96,15 @@ document the bound and allow `time_start` / `time_end` paging like the other his
 
 * **Different id spaces and types.** In `map`, `platform.id` is the *platform* id as an integer
   (`{"id": 1, "name": "Ethereum"}`). In `v2/info`, the same object carries the *cryptocurrency* id
-  as a string (`{"id": "1027", "name": "Ethereum"}`). This held in **2,054 of 2,054** tokens present
-  in both responses (e.g. id 13827). A join on `platform.id` across the two endpoints silently
+  as a string (`{"id": "1027", "name": "Ethereum"}`). This held in **30,284 of 30,284** rows that
+  have a platform in both responses (e.g. id 13827). A join on `platform.id` across the two endpoints silently
   matches nothing.
 * **Native coins get a platform in `v2/info`.** `map` correctly returns `platform: null` for
   Bitcoin, Litecoin, XRP, Dogecoin and Peercoin. `v2/info` gives Bitcoin, Litecoin, XRP and
-  Dogecoin a platform pointing at *themselves*, and gives Peercoin an Ethereum contract (a bridged
-  representation). Overall, **233 of 1,721** `category: "coin"` rows in our harvest carry a
-  platform.
+  Dogecoin a platform pointing at *themselves* (Dogecoin with `token_address` `0xeeee…eeee`), and
+  gives Peercoin an Ethereum contract (a bridged representation). Across the whole registry,
+  **590 of 3,055** `category: "coin"` rows carry a platform in `v2/info` (218 of them pointing at
+  themselves), while `map` has `platform: null` for all 590.
 * **Impact:** "is this a token?" depends on which endpoint you ask. Actuary uses `category` first,
   falls back to `map.platform`, and never reads `v2/info.platform`.
 * **Suggestion:** one id space (and one type) for `platform.id` everywhere, and `platform: null`
@@ -120,6 +125,29 @@ did coins look like right before they died?". Our keyless watchlist falls back t
 
 ---
 
+### A9. 🔴 `infinite_supply` is only maintained for live listings
+
+```
+GET /public-api/v3/cryptocurrency/quotes/latest?id=<dead ids>   (31,664 inactive/untracked rows)
+GET /public-api/v3/cryptocurrency/listings/latest               (7,766 active rows)
+```
+
+| | `infinite_supply: true` | `false` with `max_supply: null` |
+|---|---|---|
+| active (listings) | 268 (3.5%) | 2,784 |
+| dead (quotes) | 74 (0.2%) | 10,802 |
+
+* Within every listing year from 2013 to 2023 the flag is True for 1.8–10.3% of the coins still
+  alive and for at most 0.1% of the coins that died. A dead coin is reported as `false` even when
+  its `max_supply` is `null` (10,802 rows), so `false` here means "not maintained", not "capped".
+* **Impact:** anyone who uses the flag as a feature "discovers" that infinite-supply coins almost
+  never die: a Cox model gave it a hazard ratio of 0.17. The outcome wrote the covariate. Actuary
+  drops it from every model (methodology §5).
+* **Suggestion:** freeze supply fields at deactivation and return `null` (unknown) rather than
+  `false` when CMC no longer maintains them.
+
+---
+
 ## B. Found in the documentation while designing the backfill
 
 1. 🟠 **`quote` changes shape between v1 and v3 of the same resource.** `listings/historical` (v1)
@@ -133,8 +161,28 @@ did coins look like right before they died?". Our keyless watchlist falls back t
    regex classifier, a heuristic matcher and a hand-curated registry
    (`pipeline/curated/migrations.json`) to stop MATIC→POL or FTM→S from counting as deaths.
 4. 🟠 **Three "birth" dates with undocumented semantics:** `date_added` (listings/info),
-   `date_launched` (info, mostly null) and `first_historical_data` (map). They disagree for
-   thousands of assets (measured table below).
+   `date_launched` (info) and `first_historical_data` (map). Measured on all **7,756 active coins**
+   (keyless `map` + `v2/info`, 6 December 2026):
+
+   | Comparison | Coins |
+   |---|---|
+   | `first_historical_data` within 1 day of `date_added` | 4,111 (53.0%) |
+   | `first_historical_data` more than 30 days **after** `date_added` | 845 (10.9%) |
+   | `first_historical_data` more than 30 days **before** `date_added` | 687 (8.9%) |
+   | gap larger than a year | 296 (3.8%) |
+   | `date_launched` present | 5,106 (65.8%) |
+   | `date_launched` more than 30 days before `date_added` | 2,025 |
+
+   * Price history *before* the listing: VIN (id 39806) was added on 2026-03-24, but its history
+     starts on 2022-08-01.
+   * Coins that came back from the dead: Luckycoin (id 22) and Junkcoin (id 26) were added on
+     2013-06-14, but their `first_historical_data` is in late 2024. The ids were revived, and `map` dates
+     their history from the revival rather than the original listing.
+   * Bitcoin's `date_added` is 2010-07-13, three years before CMC's first ranking snapshot
+     (2013-04-28).
+
+   Actuary uses `date_added` as birth because it exists for dead and living coins alike.
+   Suggestion: document what each date means, and expose `relisted_at` for revived ids.
 5. 🟠 **Historical `tags` are limited to `mineable`** in `listings/historical` ("Currently only a
    mineable tag will be returned"). Point-in-time sector analysis therefore has to use today's tags
    from `v2/info`, which is look-ahead bias.

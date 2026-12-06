@@ -15,7 +15,7 @@ PY    := $(VENV)/bin/python
 ACT   := $(PY) -m actuary.cli
 BOOT  ?= 1000
 
-.PHONY: help setup setup-web probe harvest ingest build analyze proofs export test verify verify-data web-check dev build-web all clean-warehouse
+.PHONY: help setup setup-web probe harvest ingest build analyze proofs export headline test verify verify-data web-check dev build-web all clean-warehouse
 
 help:
 	@sed -n '1,12p' Makefile
@@ -53,7 +53,10 @@ proofs: $(PY)
 	$(ACT) proofs
 
 # full analytics pass after a harvest or a backfill
-analyze: build proofs export
+analyze: build proofs export headline
+
+headline: $(PY)
+	$(ACT) headline
 
 test: $(PY)
 	cd $(PIPE) && .venv/bin/python -m pytest -q -p no:warnings

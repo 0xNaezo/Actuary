@@ -69,3 +69,34 @@ def test_universe_only_tier(tmp_path):
     assert verify.check_bundles(data) == []
     twins = json.loads((data / "knn_dead_twins.json").read_text())
     assert twins["tier"] == "universe" and len(twins["points"]) > 0
+
+
+def test_median_ci_brackets_the_median(full):
+    summ = json.loads((full["data"] / "summary.json").read_text())
+    for k, v in summ["variants"].items():
+        med, (lo, hi) = v["median_years"], v["median_ci"]
+        if med is None:
+            continue
+        assert lo is None or lo <= med + 1e-9, k
+        assert hi is None or hi >= med - 1e-9, k
+
+
+def test_verify_flags_a_reversed_median_ci(full, tmp_path):
+    data = tmp_path / "data"
+    shutil.copytree(full["data"], data)
+    p = data / "summary.json"
+    summ = json.loads(p.read_text())
+    v = summ["variants"][summ["headline_key"]]
+    v["median_years"], v["median_ci"] = 1.0, [1.2, 0.8]
+    p.write_text(json.dumps(summ))
+    assert any("median CI" in x for x in verify.check_bundles(data))
+
+
+def test_readme_headline_block(full, tmp_path):
+    from actuary.headline import END, START, update_readme
+    readme = tmp_path / "README.md"
+    readme.write_text(f"# x\n\n{START}\n{END}\n\nrest\n")
+    assert update_readme(readme, full["data"]) is True
+    text = readme.read_text()
+    assert "Median life" in text and "Lindy test" in text and text.endswith("rest\n")
+    assert update_readme(readme, full["data"]) is False  # idempotent

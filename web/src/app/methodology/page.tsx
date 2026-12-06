@@ -72,7 +72,8 @@ export default function MethodologyPage() {
       <H2 id="deaths" n="1">
         What counts as death
       </H2>
-      <table className="tbl mt-4">
+      <div className="mt-4 overflow-x-auto">
+      <table className="tbl">
         <thead>
           <tr>
             <th>Definition</th>
@@ -90,7 +91,9 @@ export default function MethodologyPage() {
           ))}
         </tbody>
       </table>
-      <table className="tbl mt-4">
+      </div>
+      <div className="mt-4 overflow-x-auto">
+      <table className="tbl">
         <thead>
           <tr>
             <th>Universe</th>
@@ -108,6 +111,7 @@ export default function MethodologyPage() {
           ))}
         </tbody>
       </table>
+      </div>
       <p className="mt-3 text-[13px] text-ink-2">
         Toggles: <strong>exclude migrations</strong> treats a token swap or rebrand (CMC <code className="num">notice</code> text) as censoring rather than death; <strong>exclude stablecoins</strong> removes assets tagged{" "}
         <code className="num">stablecoin</code>. The headline variant is <span className="num">{summary ? describeKey(summary.headline_key) : "—"}</span>.

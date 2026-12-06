@@ -1,4 +1,4 @@
-"""actuary CLI: probe | harvest | ingest | build | export | proofs | verify | all"""
+"""actuary CLI: probe | harvest | ingest | build | export | proofs | verify | headline | all"""
 
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ def main(argv: list[str] | None = None) -> None:
     e.add_argument("--boot", type=int, default=1000)
     sub.add_parser("proofs", help="write docs/proof receipts + manifest + credit ledger")
     sub.add_parser("verify", help="verify receipts, secrets and bundle invariants")
+    sub.add_parser("headline", help="write the README headline block from summary.json")
     a = sub.add_parser("all", help="build + proofs + export")
     a.add_argument("--boot", type=int, default=1000)
     args = ap.parse_args(argv)
@@ -44,6 +45,9 @@ def main(argv: list[str] | None = None) -> None:
     elif args.cmd == "proofs":
         from .proofs import make_proofs
         print(make_proofs())
+    elif args.cmd == "headline":
+        from .headline import update_readme
+        print("README headline", "updated" if update_readme() else "unchanged")
     elif args.cmd == "verify":
         from .verify import main as vmain
         raise SystemExit(vmain())

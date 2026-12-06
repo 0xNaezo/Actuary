@@ -224,7 +224,15 @@ export function CertificateCard({ id, cox, lindy, knn }: { id: number; cox: CoxM
           </span>
         </footer>
         <p className="mt-3 text-[11px] leading-snug text-ink-3">
-          P(survive Δ | age a) = (S₀(a+Δ)/S₀(a))^exp(β·(x−x̄)) from a Cox model fit on CoinMarketCap history; &ldquo;death&rdquo; = {cox.key.includes("|hard|") ? "delisting (inactive on CMC)" : "the selected death definition"}. A statistical association, not investment advice.
+          P(survive Δ | age a) = (S₀(a+Δ)/S₀(a))^exp(β·(x−x̄)) from a Cox model fit on CoinMarketCap history; &ldquo;death&rdquo; = {cox.key.includes("|hard|") ? "CMC stops tracking it (inactive or untracked)" : "the selected death definition"}.
+          {cox.validation && cox.validation.s_test_observed != null && cox.validation.s_train != null && cox.validation.s_test_observed < cox.validation.s_train - 0.05 && (
+            <>
+              {" "}
+              Recent vintages have died faster than the full table implies (out of sample, {Math.round(cox.validation.s_test_observed * 100)}% of coins listed {cox.validation.test_window.slice(0, 4)}–{cox.validation.test_window.slice(12, 16)}
+              survived {cox.validation.horizon ?? 3} years vs {Math.round(cox.validation.s_train * 100)}% predicted from earlier history), so for recently listed coins these odds are likely optimistic.
+            </>
+          )}{" "}
+          A statistical association, not investment advice.
         </p>
       </div>
     </article>

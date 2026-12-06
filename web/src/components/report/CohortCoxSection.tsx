@@ -10,6 +10,7 @@ import { Pending, VariantNote } from "@/components/ui/Pending";
 import { ProvenancePill } from "@/components/provenance/ProvenancePill";
 import { describeKey, pickVariant } from "@/lib/variants";
 import { fmtPct } from "@/lib/format";
+import { CalibrationNote } from "./CalibrationNote";
 
 export function CohortCoxSection({ summary, heatmap, cox }: { summary: Summary; heatmap: CH | null; cox: CoxModel | null }) {
   const { key } = useMethodology();
@@ -18,7 +19,7 @@ export function CohortCoxSection({ summary, heatmap, cox }: { summary: Summary; 
   const selRow = hv.value?.rows.find((r) => r.year === sel) ?? null;
   const refs: ProvenanceRef[] = [
     { endpoint: "GET /v1/cryptocurrency/map", fields: "data[].{first_historical_data,last_historical_data,platform}", mode: "keyless" },
-    { endpoint: "GET /v2/cryptocurrency/info", fields: 'data["<id>"].{category,tags,infinite_supply,platform,date_added,notice}', mode: "keyless" },
+    { endpoint: "GET /v2/cryptocurrency/info", fields: 'data["<id>"].{category,tags,platform,date_added,notice}', mode: "keyless" },
     ...(cox?.tier === "snapshots"
       ? [
           { endpoint: "GET /v1/cryptocurrency/listings/historical", fields: "data[].{cmc_rank,num_market_pairs,quote.USD.volume_24h,quote.USD.market_cap}", mode: "startup" as const },
@@ -110,6 +111,7 @@ export function CohortCoxSection({ summary, heatmap, cox }: { summary: Summary; 
                   <div className="mt-1 text-[12px] leading-snug">{cox.validation ? `train ≤ ${cox.validation.train_cutoff}; test ${cox.validation.test_window}` : "—"}</div>
                 </div>
               </div>
+              <CalibrationNote validation={cox.validation} />
             </>
           ) : (
             <Pending compact title="Cox model pending" unlockedBy={["GET /v2/cryptocurrency/info", "GET /v1/cryptocurrency/listings/historical"]} />

@@ -25,8 +25,8 @@ LABELS = {
     "platform_Other": "Other-chain token (vs native)",
     "infinite_supply": "Infinite supply",
     "is_mineable": "Mineable (PoW)",
-    "boom_birth": "Born at a listing-boom peak (index ≥ 0.9)",
-    "lull_birth": "Born in a listing lull (index ≤ 0.5)",
+    "boom_birth": "Born in a listing boom (≥ 0.9)",
+    "lull_birth": "Born in a listing lull (≤ 0.5)",
     "boom_index": "Listing-boom index at birth (0–1)",
     "birth_euphoria": "Entered in Euphoria (c ≥ 0.90)",
     "birth_winter": "Entered in Crypto Winter (c ≤ 0.50)",
@@ -144,6 +144,18 @@ def temporal_validation(
     km_tr = km_fit(train.duration.values, train.event.values)
     s_null = float(km_eval(km_tr, horizon)[0])
     brier_null = float(np.mean((alive[known] - s_null) ** 2)) if known.any() else None
+    # calibration: does the *level* transfer, or only the ranking?
+    km_te = km_fit(test.duration.values, test.event.values)
+    s_obs = float(km_eval(km_te, horizon)[0]) if test.duration.max() >= horizon else None
+    quint = []
+    if known.sum() >= 50:
+        k = known.values
+        bins = pd.qcut(pd.Series(risk[k]).rank(method="first"), 5, labels=False)
+        for qi in range(5):
+            m = (bins == qi).values
+            quint.append({"quintile": qi + 1, "n": int(m.sum()),
+                          "observed": round(float(alive[known].values[m].mean()), 4),
+                          "predicted": round(float(surv[k][m].mean()), 4)})
     return {
         "train_cutoff": cutoff.isoformat(),
         "test_window": f"{test_start.isoformat()}..{test_end.isoformat()}",
@@ -152,4 +164,9 @@ def temporal_validation(
         "c_index": round(c_index, 4),
         "brier_3y": round(brier, 4) if brier is not None else None,
         "brier_3y_null": round(brier_null, 4) if brier_null is not None else None,
+        "horizon": horizon,
+        "s_train": round(s_null, 4),
+        "s_test_observed": round(s_obs, 4) if s_obs is not None else None,
+        "s_test_predicted_mean": round(float(surv.mean()), 4),
+        "risk_quintiles": quint,  # 1 = lowest predicted risk; observed share alive at the horizon
     }

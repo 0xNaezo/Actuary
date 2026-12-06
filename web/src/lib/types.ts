@@ -84,6 +84,8 @@ export interface Summary {
     active: number;
     inactive: number;
     untracked: number;
+    ever_traded?: number;
+    dead_with_death_date?: number;
     first_listing: string;
     live_snapshot?: { active_cryptocurrencies: number; total_cryptocurrencies: number; timestamp: string };
   };
@@ -184,6 +186,13 @@ export interface CoxModel {
     c_index: number;
     brier_3y: number | null;
     brier_3y_null: number | null;
+    /** calibration: survival at `horizon` implied by pre-cutoff history vs observed in the test cohort */
+    horizon?: number;
+    s_train?: number;
+    s_test_observed?: number | null;
+    s_test_predicted_mean?: number;
+    /** 1 = lowest predicted risk; observed share alive at the horizon */
+    risk_quintiles?: { quintile: number; n: number; observed: number; predicted: number }[];
   } | null;
   /** How the client computes the covariate vector of a live coin (see web/src/lib/scoring.ts) */
   feature_notes: Record<string, string>;

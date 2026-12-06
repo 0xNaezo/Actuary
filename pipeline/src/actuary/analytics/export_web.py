@@ -79,7 +79,7 @@ def variant_stats(es: EventSet, n_boot: int) -> dict:
         "key": es.key, "scope": es.scope, "death_def": es.death_def,
         "exclude_migrations": es.exclude_migrations, "exclude_stables": es.exclude_stables,
         "n": res.n, "deaths": res.events, "censored": res.n - res.events,
-        "median_years": r(med, 3), "median_ci": [r(med_hi, 3), r(med_lo, 3)],
+        "median_years": r(med, 3), "median_ci": [r(med_lo, 3), r(med_hi, 3)],
         "rmst5": r(rm5, 3), "rmst10": r(rm10, 3), "rmst_tau": r(tau10, 2),
         "s1": r(km.km_eval(res, 1.0)[0]), "s3": r(km.km_eval(res, 3.0)[0]), "s5": r(km.km_eval(res, 5.0)[0]),
         "e_a": {str(a): r(km.remaining_life(res, a, 10.0), 3) for a in (0, 1, 3, 5)},
@@ -187,7 +187,6 @@ def cox_bundle(es: EventSet, covariates: list[str], tier: str, boom: pd.DataFram
         "feature_notes": {
             "is_token": "1 if /v2/cryptocurrency/info category == 'token'",
             "platform_*": "one-hot of the parent chain from /v1/cryptocurrency/map platform.name (Native = no platform)",
-            "infinite_supply": "/v2/cryptocurrency/info infinite_supply",
             "is_mineable": "'mineable' in /v2/cryptocurrency/info tags",
             "boom_birth": "listing-boom index of the listing month >= 0.9 (boom_index lookup below)",
             "lull_birth": "listing-boom index of the listing month <= 0.5",
@@ -374,7 +373,8 @@ def export(n_boot: int = 1000, out: Path = WEB_DATA, warehouse: Path = WAREHOUSE
             s = v["summary"]
             robustness.append({"key": k, "death_def": s["death_def"], "scope": s["scope"], "k": s["weibull"]["k"], "k_ci": s["weibull"]["k_ci"], "median_years": s["median_years"], "verdict": s["weibull"]["verdict"]})
     write_json("lindy_weibull.json", {"variants": {k: v["lindy"] for k, v in stats.items()}, "robustness": robustness}, out)
-    write_json("cohort_heatmap.json", {"variants": {es.key: cohort_rows(es) for es in sets if es.key.endswith("m1|s1")}}, out)
+    heat = {es.key: cohort_rows(es) for es in sets if es.key.endswith("m1|s1")}
+    write_json("cohort_heatmap.json", {"variants": heat}, out)
 
     # Cox: universe model (scores any coin) + snapshots model when available
     uni = next(s for s in sets if s.key == "all|hard|m1|s1")
@@ -462,13 +462,13 @@ def export(n_boot: int = 1000, out: Path = WEB_DATA, warehouse: Path = WAREHOUSE
     universe = {
         "total": int(len(coins)), "active": int(status_counts.get("active", 0)), "inactive": int(status_counts.get("inactive", 0)),
         "untracked": int(status_counts.get("untracked", 0)),
-        # CMC's archive starts 2013-04-28; Bitcoin's date_added (2010-07-13) predates it
+        # first ranking snapshot is 2013-04-28; Bitcoin's date_added (2010-07-13) is back-filled history
         "first_listing": max(HISTORY_START, min(d for d in coins.birth_date if d)).isoformat(),
         "ever_traded": int(coins.ever_traded.sum()),
         "dead_with_death_date": int((~coins.is_active & coins.death_date.notna() & coins.ever_traded).sum()),
         **({"live_snapshot": live} if live else {}),
     }
-    findings = build_findings(stats, headline_key, cox_u, pre, gy, universe)
+    findings = build_findings(stats, headline_key, cox_u, pre, gy, universe, heat.get(headline_key))
     scopes = sorted({s.scope for s in sets}, key=["top100", "top500", "all"].index)
     defs = sorted({s.death_def for s in sets}, key=["hard", "rank", "economic"].index)
     summary = {
@@ -501,7 +501,16 @@ def fmt_pct(x):
     return "n/a" if x is None else f"{100 * x:.1f}%"
 
 
-def build_findings(stats: dict, headline_key: str, cox: dict, pre: dict, gy: dict, universe: dict) -> list[dict]:
+def ci_txt(ci) -> str:
+    lo, hi = ci
+    return f"{lo:.2f}–{hi:.2f} y" if lo is not None and hi is not None else (f"{lo:.2f} y – not reached" if lo is not None else "not available")
+
+
+def fmt_p(p: float) -> str:
+    return "p < 0.001" if p < 0.001 else f"p = {p:.2g}"
+
+
+def build_findings(stats: dict, headline_key: str, cox: dict, pre: dict, gy: dict, universe: dict, heat: dict | None = None) -> list[dict]:
     s = stats[headline_key]["summary"]
     w = s["weibull"]
     tier_mode = "startup" if headline_key.startswith("top") else "keyless"
@@ -513,7 +522,7 @@ def build_findings(stats: dict, headline_key: str, cox: dict, pre: dict, gy: dic
         "id": "median_life",
         "title": "Median life of a listed coin" if tier_mode == "keyless" else "Median life of a Top-100 entrant",
         "value": f"{med:.1f} years" if med is not None else f"> {s['rmst_tau']:.0f} years",
-        "detail": f"Kaplan–Meier over {s['n']:,} coins, {s['deaths']:,} deaths, {s['censored']:,} still alive (right-censored). 95% CI {s['median_ci'][0]}–{s['median_ci'][1]} y. Only {fmt_pct(s['s5'])} survive 5 years.",
+        "detail": f"Kaplan–Meier over {s['n']:,} coins, {s['deaths']:,} deaths, {s['censored']:,} still alive (right-censored). 95% CI {ci_txt(s['median_ci'])}. Only {fmt_pct(s['s5'])} survive 5 years.",
         "provenance": prov_u,
     })
     verdict_txt = {"lindy": "Age protects: risk of death falls as a coin gets older (Lindy holds)", "aging": "Age hurts: risk of death rises with age (obsolescence)", "memoryless": "Age does not matter: no Lindy effect"}[w["verdict"]]
@@ -521,7 +530,7 @@ def build_findings(stats: dict, headline_key: str, cox: dict, pre: dict, gy: dic
         "id": "lindy",
         "title": "The Lindy test (Weibull shape k)",
         "value": f"k = {w['k']:.2f}",
-        "detail": f"{verdict_txt}. 95% bootstrap CI {w['k_ci'][0]:.2f}–{w['k_ci'][1]:.2f}; likelihood-ratio test vs k = 1: p = {w['lrt_p']:.2g}.",
+        "detail": f"{verdict_txt}. 95% bootstrap CI {w['k_ci'][0]:.2f}–{w['k_ci'][1]:.2f}; likelihood-ratio test vs k = 1: {fmt_p(w['lrt_p'])}.",
         "provenance": prov_u,
     })
     qa = s["q_a"]
@@ -535,13 +544,38 @@ def build_findings(stats: dict, headline_key: str, cox: dict, pre: dict, gy: dic
         })
     if cox.get("validation"):
         v = cox["validation"]
+        q = v.get("risk_quintiles") or []
+        rank_txt = (f" The safest fifth of test coins had {fmt_pct(q[0]['observed'])} alive after {v['horizon']:.0f} years, the riskiest fifth {fmt_pct(q[-1]['observed'])}."
+                    if len(q) == 5 else "")
+        beats = v["brier_3y"] is not None and v["brier_3y_null"] is not None and v["brier_3y"] < v["brier_3y_null"]
+        if beats:
+            level_txt = f" 3-year Brier score {v['brier_3y']:.3f} vs {v['brier_3y_null']:.3f} for the plain life table."
+        else:
+            obs = v.get("s_test_observed")
+            level_txt = (f" The level does not transfer: history up to the cutoff implied {fmt_pct(v['s_train'])} {v['horizon']:.0f}-year survival,"
+                         f" the test cohort managed {fmt_pct(obs) if obs is not None else 'n/a'}, so the 3-year Brier score ({v['brier_3y']:.3f})"
+                         f" is no better than the plain life table's ({v['brier_3y_null']:.3f}). Newer vintages die faster; certificate odds use the full 2013–2026 table.")
         f.append({
             "id": "cox_validation",
             "title": "Out-of-sample model check",
             "value": f"C-index {v['c_index']:.2f}",
-            "detail": f"Cox model trained on coins listed up to {v['train_cutoff']} (follow-up cut at the cutoff), scored on {v['n_test']:,} coins listed {v['test_window']}. 3-year Brier {v['brier_3y']} vs {v['brier_3y_null']} for a no-covariate baseline.",
-            "provenance": prov_u + [proof_ref("GET /v2/cryptocurrency/info", "category, tags, infinite_supply", "keyless", "info_dead_coins_sample.json")],
+            "detail": f"Cox model trained on coins listed up to {v['train_cutoff']} (follow-up cut at the cutoff), scored on {v['n_test']:,} coins listed {v['test_window']}. The ranking transfers.{rank_txt}{level_txt}",
+            "provenance": prov_u + [proof_ref("GET /v2/cryptocurrency/info", "category, tags", "keyless", "info_dead_coins_sample.json")],
         })
+    if heat:
+        h = 3
+        cand = [(r["year"], r["n"], r["retention"][h - 1]) for r in heat["rows"] if r["n"] >= 100 and r["retention"][h - 1] is not None]
+        if len(cand) >= 3:
+            best = max(cand, key=lambda x: x[2])
+            worst = min(cand, key=lambda x: x[2])
+            f.append({
+                "id": "vintage",
+                "title": "Vintage matters",
+                "value": f"{fmt_pct(worst[2])} vs {fmt_pct(best[2])}",
+                "detail": f"{h}-year survival of coins listed in {worst[0]} ({worst[1]:,} coins) vs {best[0]} ({best[1]:,} coins), the worst and best listing years with at least 100 coins and {h} years of follow-up (Kaplan–Meier per vintage).",
+                "data": {"horizon": h, "worst": {"year": int(worst[0]), "n": int(worst[1]), "s": worst[2]}, "best": {"year": int(best[0]), "n": int(best[1]), "s": best[2]}},
+                "provenance": prov_u,
+            })
     wc = pre["watchlist_counts"]
     f.append({
         "id": "zombies",
@@ -551,11 +585,12 @@ def build_findings(stats: dict, headline_key: str, cox: dict, pre: dict, gy: dic
         "provenance": [proof_ref("GET /v3/cryptocurrency/listings/latest", "data[].num_market_pairs, quote[].volume_24h", "keyless", "keyless_listings_latest_v3.json")],
     })
     mig = gy["counts"].get("migration", 0)
+    mc = s.get("dropped", {}).get("migrations_censored", 0)
     f.append({
         "id": "graveyard",
         "title": "The graveyard",
         "value": f"{universe['dead_with_death_date']:,} dated deaths",
-        "detail": f"{universe['total']:,} ids in the CMC registry: {universe['active']:,} active, {universe['inactive']:,} inactive, {universe['untracked']:,} untracked. {mig:,} deaths are flagged as migrations/rebrands and are censored, not counted, by default.",
+        "detail": f"{universe['total']:,} ids in the CMC registry: {universe['active']:,} active, {universe['inactive']:,} inactive, {universe['untracked']:,} untracked. {mig:,} dead coins carry a migration/rebrand notice; the {mc:,} with an identifiable successor are censored rather than counted as deaths by default.",
         "provenance": prov_u,
     })
     return f
