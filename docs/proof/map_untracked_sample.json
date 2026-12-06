@@ -1,0 +1,643 @@
+{
+ "request": {
+  "method": "GET",
+  "endpoint": "/v1/cryptocurrency/map",
+  "params": {
+   "listing_status": "untracked",
+   "start": 1,
+   "limit": 5000,
+   "sort": "id",
+   "aux": "platform,first_historical_data,last_historical_data,is_active,status"
+  },
+  "body": null,
+  "mode": "keyless"
+ },
+ "fetched_at": "2026-12-06T21:06:18.897621+00:00",
+ "original_response_sha256": "8db5bff7366324abd7743ae6f283ff9906c2d005af69fe3a5cbf24192d07abf5",
+ "trimmed": true,
+ "original_rows": 5000,
+ "payload": {
+  "data": [
+   {
+    "id": 9,
+    "name": "Mincoin",
+    "symbol": "MNC",
+    "slug": "mincoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 14,
+    "name": "BitBar",
+    "symbol": "BTB",
+    "slug": "bitbar",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 16,
+    "name": "WorldCoin WDC",
+    "symbol": "WDC",
+    "slug": "worldcoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 31,
+    "name": "Argentum",
+    "symbol": "ARG",
+    "slug": "argentum",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 32,
+    "name": "Fastcoin",
+    "symbol": "FST",
+    "slug": "fastcoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 37,
+    "name": "Megacoin",
+    "symbol": "MEC",
+    "slug": "megacoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 41,
+    "name": "Infinitecoin",
+    "symbol": "IFC",
+    "slug": "infinitecoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 43,
+    "name": "Anoncoin",
+    "symbol": "ANC",
+    "slug": "anoncoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 50,
+    "name": "Emerald Crypto",
+    "symbol": "EMD",
+    "slug": "emerald",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 53,
+    "name": "Quark",
+    "symbol": "QRK",
+    "slug": "quark",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 57,
+    "name": "SecureCoin",
+    "symbol": "SRC",
+    "slug": "securecoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 58,
+    "name": "Sexcoin",
+    "symbol": "SXC",
+    "slug": "sexcoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 64,
+    "name": "Public Index Network",
+    "symbol": "PIN",
+    "slug": "public-index-network",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 66,
+    "name": "Nxt",
+    "symbol": "NXT",
+    "slug": "nxt",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 68,
+    "name": "Joulecoin",
+    "symbol": "XJO",
+    "slug": "joulecoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 69,
+    "name": "Datacoin",
+    "symbol": "DTC",
+    "slug": "datacoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 70,
+    "name": "BetaCoin",
+    "symbol": "BET",
+    "slug": "betacoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 80,
+    "name": "Orbitcoin",
+    "symbol": "ORB",
+    "slug": "orbitcoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 83,
+    "name": "Omni",
+    "symbol": "OMNI",
+    "slug": "omni",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 87,
+    "name": "FedoraCoin",
+    "symbol": "TIPS",
+    "slug": "fedoracoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 88,
+    "name": "RonPaulCoin",
+    "symbol": "RPC",
+    "slug": "ronpaulcoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 89,
+    "name": "Mooncoin",
+    "symbol": "MOON",
+    "slug": "mooncoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 90,
+    "name": "Dimecoin",
+    "symbol": "DIME",
+    "slug": "dimecoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 113,
+    "name": "SmartCoin (SMC)",
+    "symbol": "SMC",
+    "slug": "smartcoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 120,
+    "name": "KatKoyn",
+    "symbol": "KAT",
+    "slug": "nyancoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 125,
+    "name": "Blakecoin",
+    "symbol": "BLC",
+    "slug": "blakecoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 135,
+    "name": "TopCoin",
+    "symbol": "TOP",
+    "slug": "topcoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 141,
+    "name": "MintCoin",
+    "symbol": "MINT",
+    "slug": "mintcoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 142,
+    "name": "Aricoin",
+    "symbol": "ARI",
+    "slug": "aricoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 145,
+    "name": "DopeCoin",
+    "symbol": "DOPE",
+    "slug": "dopecoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 159,
+    "name": "Cashcoin",
+    "symbol": "CASH",
+    "slug": "cashcoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 161,
+    "name": "Pandacoin",
+    "symbol": "PND",
+    "slug": "pandacoin-pnd",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 168,
+    "name": "Uniform Fiscal Object",
+    "symbol": "UFO",
+    "slug": "uniform-fiscal-object",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 175,
+    "name": "Photon",
+    "symbol": "PHO",
+    "slug": "photon",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 181,
+    "name": "Zeitcoin",
+    "symbol": "ZEIT",
+    "slug": "zeitcoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 182,
+    "name": "Myriad",
+    "symbol": "XMY",
+    "slug": "myriad",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 184,
+    "name": "DNotes",
+    "symbol": "NOTE",
+    "slug": "dnotes",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 188,
+    "name": "FCKBanksCoin",
+    "symbol": "FCK",
+    "slug": "fckbankscoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 201,
+    "name": "Einsteinium",
+    "symbol": "EMC2",
+    "slug": "einsteinium",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 205,
+    "name": "Bitcoin Scrypt",
+    "symbol": "BTCS",
+    "slug": "bitcoin-scrypt",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 212,
+    "name": "ECC",
+    "symbol": "ECC",
+    "slug": "eccoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 215,
+    "name": "Rubycoin",
+    "symbol": "RBY",
+    "slug": "rubycoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 217,
+    "name": "Bela",
+    "symbol": "BELA",
+    "slug": "belacoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": {
+     "id": 1,
+     "name": "Ethereum",
+     "symbol": "ETH",
+     "slug": "ethereum",
+     "token_address": "0x2e98a6804e4b6c832ed0ca876a943abd3400b224"
+    }
+   },
+   {
+    "id": 224,
+    "name": "FairCoin",
+    "symbol": "FAIR",
+    "slug": "faircoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 233,
+    "name": "SolarCoin",
+    "symbol": "SLR",
+    "slug": "solarcoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 238,
+    "name": "BonusCoin",
+    "symbol": "BNS",
+    "slug": "bonuscoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 254,
+    "name": "MUNT",
+    "symbol": "MUNT",
+    "slug": "gulden",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 275,
+    "name": "PopularCoin",
+    "symbol": "POP",
+    "slug": "popularcoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 280,
+    "name": "YellowCoin",
+    "symbol": "YC",
+    "slug": "yellowcoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 285,
+    "name": "Logicoin",
+    "symbol": "LGC",
+    "slug": "logicoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 291,
+    "name": "MaidSafeCoin",
+    "symbol": "MAID",
+    "slug": "maidsafecoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 295,
+    "name": "BTCtalkcoin",
+    "symbol": "TALK",
+    "slug": "btctalkcoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 298,
+    "name": "NewYorkCoin",
+    "symbol": "NYC",
+    "slug": "newyorkcoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 313,
+    "name": "Pinkcoin",
+    "symbol": "PINK",
+    "slug": "pinkcoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 322,
+    "name": "Energycoin",
+    "symbol": "ENRG",
+    "slug": "energycoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 323,
+    "name": "VeriCoin",
+    "symbol": "VRC",
+    "slug": "vericoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 331,
+    "name": "SpiderByte",
+    "symbol": "SPB",
+    "slug": "litecoin-plus",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 333,
+    "name": "Curecoin",
+    "symbol": "CURE",
+    "slug": "curecoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 341,
+    "name": "SuperCoin",
+    "symbol": "SUPER",
+    "slug": "supercoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": null
+   },
+   {
+    "id": 346,
+    "name": "Scotcoin",
+    "symbol": "SCOT",
+    "slug": "scotcoin",
+    "rank": null,
+    "is_active": 0,
+    "status": "untracked",
+    "platform": {
+     "id": 1,
+     "name": "Ethereum",
+     "symbol": "ETH",
+     "slug": "ethereum",
+     "token_address": "0x28ed4FD6DeDB226B16b92CE6997f7CdfDf0c519B"
+    }
+   }
+  ],
+  "status": {
+   "timestamp": "2026-12-06T21:06:18.798Z",
+   "error_code": 0,
+   "error_message": null,
+   "elapsed": 21,
+   "credit_count": 1,
+   "notice": null
+  }
+ }
+}

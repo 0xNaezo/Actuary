@@ -1,0 +1,65 @@
+{
+ "request": {
+  "method": "GET",
+  "endpoint": "/v1/altcoin-season-index/historical",
+  "params": {
+   "limit": 5000
+  },
+  "body": null,
+  "mode": "keyless"
+ },
+ "fetched_at": "2026-12-06T21:11:23.537333+00:00",
+ "original_response_sha256": "f6be8d50f62d798bf49dead39dd58fcfd4e4da855c4393156dd53ca5cccaace7",
+ "trimmed": false,
+ "original_rows": null,
+ "payload": {
+  "data": {
+   "timeframe": "7d",
+   "points": [
+    {
+     "timestamp": "2026-11-30T00:00:00Z",
+     "altcoin_index": 60,
+     "altcoin_marketcap": 848443941776.79
+    },
+    {
+     "timestamp": "2026-12-01T00:00:00Z",
+     "altcoin_index": 57,
+     "altcoin_marketcap": 853237202695.46
+    },
+    {
+     "timestamp": "2026-12-02T00:00:00Z",
+     "altcoin_index": 62,
+     "altcoin_marketcap": 852421870229.93
+    },
+    {
+     "timestamp": "2026-12-03T00:00:00Z",
+     "altcoin_index": 68,
+     "altcoin_marketcap": 843094166083.71
+    },
+    {
+     "timestamp": "2026-12-04T00:00:00Z",
+     "altcoin_index": 56,
+     "altcoin_marketcap": 825973426182.23
+    },
+    {
+     "timestamp": "2026-12-05T00:00:00Z",
+     "altcoin_index": 71,
+     "altcoin_marketcap": 752382928758.27
+    },
+    {
+     "timestamp": "2026-12-06T00:00:00Z",
+     "altcoin_index": 64,
+     "altcoin_marketcap": 737882284986.85
+    }
+   ]
+  },
+  "status": {
+   "timestamp": "2026-12-06T21:11:23.514Z",
+   "error_code": 0,
+   "error_message": null,
+   "elapsed": 2,
+   "credit_count": 1,
+   "notice": null
+  }
+ }
+}

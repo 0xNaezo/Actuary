@@ -1,0 +1,10 @@
+{
+ "run_at": "2026-12-06T22:57:04.719216+00:00",
+ "D_keyless_v3_quote_is_array": true,
+ "D_keyless_v3_usd_price_btc": 45747.14524313665,
+ "D_keyless_inactive_rows": 100,
+ "D_keyless_inactive_has_last_historical_data": 0,
+ "D_keyless_cors_allow_origin": "*",
+ "D_keyless_http_status": 200,
+ "keyed": "skipped: no CMC_PRO_API_KEY in environment/.env"
+}

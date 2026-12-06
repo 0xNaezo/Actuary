@@ -1,0 +1,115 @@
+{
+ "totals": {
+  "calls": 287,
+  "ok": 215,
+  "credits": 383,
+  "credits_keyed": 0,
+  "errors": {
+   "1022": 71,
+   "400": 1
+  }
+ },
+ "endpoints": [
+  {
+   "endpoint": "/v1/altcoin-season-index/historical",
+   "mode": "keyless",
+   "calls": 1,
+   "ok": 1,
+   "credits": 1,
+   "errors": {},
+   "first_ts": "2026-12-06T21:11:23.514Z",
+   "last_ts": "2026-12-06T21:11:23.514Z"
+  },
+  {
+   "endpoint": "/v1/cryptocurrency/map",
+   "mode": "keyless",
+   "calls": 16,
+   "ok": 10,
+   "credits": 10,
+   "errors": {
+    "1022": 6
+   },
+   "first_ts": "2026-12-06T21:03:39.837Z",
+   "last_ts": "2026-12-06T22:57:25.195Z"
+  },
+  {
+   "endpoint": "/v1/global-metrics/quotes/latest",
+   "mode": "keyless",
+   "calls": 2,
+   "ok": 1,
+   "credits": 1,
+   "errors": {
+    "1022": 1
+   },
+   "first_ts": "2026-12-06T21:13:52.550Z",
+   "last_ts": "2026-12-06T21:14:24.877Z"
+  },
+  {
+   "endpoint": "/v2/cryptocurrency/info",
+   "mode": "keyless",
+   "calls": 148,
+   "ok": 112,
+   "credits": 175,
+   "errors": {
+    "1022": 36
+   },
+   "first_ts": "2026-12-06T21:19:22.875Z",
+   "last_ts": "2026-12-06T22:56:42.476Z"
+  },
+  {
+   "endpoint": "/v3/cryptocurrency/listings/latest",
+   "mode": "keyless",
+   "calls": 3,
+   "ok": 3,
+   "credits": 33,
+   "errors": {},
+   "first_ts": "2026-12-06T21:09:43.832Z",
+   "last_ts": "2026-12-06T22:57:05.182Z"
+  },
+  {
+   "endpoint": "/v3/cryptocurrency/quotes/latest",
+   "mode": "keyless",
+   "calls": 111,
+   "ok": 84,
+   "credits": 159,
+   "errors": {
+    "1022": 27
+   },
+   "first_ts": "2026-12-06T21:14:44.879Z",
+   "last_ts": "2026-12-06T22:26:00.465Z"
+  },
+  {
+   "endpoint": "/v3/fear-and-greed/historical",
+   "mode": "keyless",
+   "calls": 3,
+   "ok": 3,
+   "credits": 3,
+   "errors": {},
+   "first_ts": "2026-12-06T21:10:23.527Z",
+   "last_ts": "2026-12-06T21:11:03.506Z"
+  },
+  {
+   "endpoint": "/v3/index/cmc100-historical",
+   "mode": "keyless",
+   "calls": 2,
+   "ok": 0,
+   "credits": 0,
+   "errors": {
+    "1022": 1,
+    "400": 1
+   },
+   "first_ts": "2026-12-06T21:11:43.523Z",
+   "last_ts": "2026-12-06T21:12:17.959Z"
+  },
+  {
+   "endpoint": "/v3/index/cmc100-latest",
+   "mode": "keyless",
+   "calls": 1,
+   "ok": 1,
+   "credits": 1,
+   "errors": {},
+   "first_ts": "2026-12-06T21:13:32.676Z",
+   "last_ts": "2026-12-06T21:13:32.676Z"
+  }
+ ]
+}
