@@ -171,7 +171,7 @@ def cohort_rows(es: EventSet, freeze: date = FREEZE_DATE) -> dict:
 
 
 # ------------------------------------------------------------------------- cox
-def cox_bundle(es: EventSet, covariates: list[str], tier: str, boom: pd.DataFrame | None) -> dict:
+def cox_bundle(es: EventSet, covariates: list[str], tier: str, boom: pd.DataFrame | None, gdaily: pd.DataFrame | None = None) -> dict:
     df = es.df.dropna(subset=[c for c in covariates if c in es.df.columns]).copy()
     cph = cox_vintage.fit_cox(df, covariates)
     table = cox_vintage.cox_table(cph, df)
@@ -193,14 +193,38 @@ def cox_bundle(es: EventSet, covariates: list[str], tier: str, boom: pd.DataFram
             "lull_birth": "listing-boom index of the listing month <= 0.5",
             "log_entry_rank": "ln(cmc_rank) at league entry (snapshots tier); live: current rank",
             "log_pairs_entry": "ln(1 + num_market_pairs) at entry; live: current pairs",
-            "log_turnover_entry": "ln(1e-6 + volume_24h / market_cap) at entry, winsorised 1-99%",
+            "log_turnover_entry": "ln(1e-6 + volume_24h / market_cap) at entry, clipped to [-14, 3]",
             "birth_euphoria": "cycle ratio c(entry) >= 0.90 (global-metrics historical)",
             "birth_winter": "cycle ratio c(entry) <= 0.50",
         },
     }
     if boom is not None:
         out["boom_index"] = {m: r(v, 4) for m, v in zip(boom.month, boom.boom_index)}
+    if gdaily is not None and len(gdaily):
+        g = gdaily.assign(month=pd.to_datetime(gdaily.metric_date).dt.strftime("%Y-%m"))
+        out["cycle_c"] = {m: r(v, 4) for m, v in g.groupby("month").cycle_ratio_c.mean().items()}
     return out
+
+
+def coin_features(coins: pd.DataFrame, freeze: date = FREEZE_DATE) -> dict:
+    """Raw inputs of every living coin so the certificate can score offline (web/src/lib/scoring.ts)."""
+    a = coins[coins.is_active].sort_values("cmc_id")
+    rows = []
+    for x in a.itertuples():
+        b = x.birth_date
+        cat = x.category if isinstance(x.category, str) else None
+        rows.append([
+            int(x.cmc_id), b.isoformat() if b else None, cat,
+            x.platform_name if isinstance(x.platform_name, str) else None,
+            int(bool(x.infinite_supply)), int(bool(x.is_mineable)),
+            None if pd.isna(x.cur_rank) else int(x.cur_rank), None if pd.isna(x.cur_pairs) else int(x.cur_pairs),
+            None if pd.isna(x.cur_volume) else r(float(x.cur_volume), 2), None if pd.isna(x.cur_mcap) else r(float(x.cur_mcap), 2),
+        ])
+    return {
+        "columns": ["id", "birth", "category", "platform", "infinite_supply", "mineable", "rank", "pairs", "volume_24h", "market_cap"],
+        "rows": rows,
+        "as_of": freeze.isoformat(),
+    }
 
 
 # ------------------------------------------------------------------- graveyard
@@ -360,7 +384,7 @@ def export(n_boot: int = 1000, out: Path = WEB_DATA, warehouse: Path = WAREHOUSE
     if snapshots_tier:
         sk = next((s for s in sets if s.key == "top500|hard|m1|s1"), None)
         if sk is not None and len(sk.df) > 100:
-            cox_s = cox_bundle(sk, SNAPSHOT_COVARIATES, "snapshots", None)
+            cox_s = cox_bundle(sk, SNAPSHOT_COVARIATES, "snapshots", None, gdaily)
             write_json("cox_snapshots.json", cox_s, out)
 
     # pre-delisting / zombies
@@ -422,6 +446,7 @@ def export(n_boot: int = 1000, out: Path = WEB_DATA, warehouse: Path = WAREHOUSE
     gy = graveyard(coins)
     write_json("graveyard_index.json", gy, out)
     write_json("coin_directory.json", directory(coins), out)
+    write_json("coin_features.json", coin_features(coins), out)
 
     # summary + findings
     live = None
@@ -539,7 +564,7 @@ def build_findings(stats: dict, headline_key: str, cox: dict, pre: dict, gy: dic
 # ------------------------------------------------------------------ twins
 def universe_twins(uni: EventSet) -> dict:
     d = uni.df[uni.df.event == 1].copy()
-    d["birth_year"] = [e.year + (e.timetuple().tm_yday / 366.0) for e in d.entry_date]
+    d["birth_year"] = [e.year + (e.month - 1) / 12.0 for e in d.entry_date]  # same as web scoring.ts
     d["a"] = 0.0
     d["rem"] = d.duration
     d["death_date"] = d.exit_date
@@ -569,7 +594,7 @@ def snapshot_twins(coins, snaps, gdaily, dd) -> dict:
             pts.append({
                 "cmc_id": cid, "name": ci["name"], "symbol": ci.symbol, "a": age, "rem": (death - row.snapshot_date).days / 365.25,
                 "death_date": death, "log_rank": math.log(max(row.cmc_rank, 1)), "log_mcap": math.log1p(max(mcap, 0)),
-                "log_turnover": math.log(1e-6 + ((row.volume_24h_usd or 0) / mcap if mcap else 0)), "log_pairs": math.log1p(row.num_market_pairs or 0),
+                "log_turnover": min(3.0, max(-14.0, math.log(1e-6 + ((row.volume_24h_usd or 0) / mcap if mcap else 0)))), "log_pairs": math.log1p(row.num_market_pairs or 0),
                 "is_token": int(pd.notna(row.platform_id)), "birth_c": cmap.get(birth, np.nan),
             })
     df = pd.DataFrame(pts)
