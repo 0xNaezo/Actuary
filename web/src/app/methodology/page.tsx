@@ -1,0 +1,253 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { marked } from "marked";
+import { loadBundle, readDoc, REPO_URL } from "@/lib/data";
+import { DEATH_DEFS, SCOPES, BACKFILL_HINT, describeKey } from "@/lib/variants";
+import { fmtHr, fmtInt, fmtP } from "@/lib/format";
+import { EndpointTable } from "@/components/provenance/EndpointTable";
+import { Pending } from "@/components/ui/Pending";
+
+export const dynamic = "force-static";
+
+export const metadata: Metadata = {
+  title: "Methodology",
+  description: "Death definitions, survival estimators, the Cox model behind the certificates, the CMC endpoints used and the credit ledger.",
+};
+
+/** Docs are repository content, but strip active HTML anyway before injecting. */
+function renderMd(md: string): string {
+  const html = marked.parse(md, { async: false, gfm: true }) as string;
+  return html
+    .replace(/<\s*(script|iframe|object|embed|style)[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, "")
+    .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(/(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '$1="#"');
+}
+
+function Formula({ children, note }: { children: ReactNode; note?: ReactNode }) {
+  return (
+    <div className="my-3 border-l-2 border-ink bg-card px-4 py-3">
+      <div className="font-serif text-[19px] italic">{children}</div>
+      {note && <div className="mt-1 text-[13px] text-ink-2">{note}</div>}
+    </div>
+  );
+}
+
+function H2({ id, n, children }: { id: string; n: string; children: ReactNode }) {
+  return (
+    <h2 id={id} className="headline mt-12 scroll-mt-20 border-t border-ink pt-5 text-[30px]">
+      <span className="mr-2 text-vermilion">§{n}</span>
+      {children}
+    </h2>
+  );
+}
+
+export default function MethodologyPage() {
+  const summary = loadBundle("summary");
+  const cox = loadBundle("cox_model");
+  const manifest = loadBundle("provenance_manifest");
+  const methodology = readDoc("methodology.md");
+  const feedback = readDoc("api-feedback.md");
+  const defs = summary?.available_defs ?? [];
+  const scopes = summary?.available_scopes ?? [];
+
+  return (
+    <main className="mx-auto max-w-[980px] px-4 py-8 md:px-8">
+      <div className="kicker">Methodology · how every number is made</div>
+      <h1 className="headline mt-1 text-[40px] md:text-[54px]">The actuarial method, applied to crypto</h1>
+      <p className="prose-ledger mt-3 text-ink-2">
+        Each listing is a life: it is born on its first CoinMarketCap record and dies when it meets one of the death definitions below. Coins still alive at the freeze date are right-censored, exactly as living policyholders are in an
+        insurer&apos;s life table. No number on this site is typed in by hand; each one is computed from the bundles in <code className="num">web/public/data</code> and traced to a CMC endpoint.
+      </p>
+      <nav className="num mt-5 flex flex-wrap gap-x-4 gap-y-1 border-y border-rule py-2 text-[12px] text-ink-2">
+        <a href="#deaths">§1 Death</a>
+        <a href="#estimators">§2 Estimators</a>
+        <a href="#cox">§3 Cox &amp; certificates</a>
+        <a href="#twins">§4 Dead twins</a>
+        <a href="#portfolio">§5 Portfolio</a>
+        <a href="#endpoints">§6 Endpoints &amp; credits</a>
+        <a href="#notes">§7 Full notes</a>
+        <a href="#feedback">§8 API feedback</a>
+      </nav>
+
+      <H2 id="deaths" n="1">
+        What counts as death
+      </H2>
+      <table className="tbl mt-4">
+        <thead>
+          <tr>
+            <th>Definition</th>
+            <th>Rule</th>
+            <th>In this dataset</th>
+          </tr>
+        </thead>
+        <tbody>
+          {DEATH_DEFS.map((d) => (
+            <tr key={d.id}>
+              <td className="font-medium">{d.label}</td>
+              <td className="text-[13px]">{d.rule}</td>
+              <td className={`text-[12px] ${defs.includes(d.id) ? "text-green" : "text-ochre"}`}>{defs.includes(d.id) ? "available" : BACKFILL_HINT}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <table className="tbl mt-4">
+        <thead>
+          <tr>
+            <th>Universe</th>
+            <th>Entry rule</th>
+            <th>In this dataset</th>
+          </tr>
+        </thead>
+        <tbody>
+          {SCOPES.map((s) => (
+            <tr key={s.id}>
+              <td className="font-medium">{s.label}</td>
+              <td className="text-[13px]">{s.id === "all" ? "Every listing in /v1/cryptocurrency/map (active, inactive, untracked)." : `Enters the cohort on its first weekly snapshot inside the ${s.short}; age is measured from first listing.`}</td>
+              <td className={`text-[12px] ${scopes.includes(s.id) ? "text-green" : "text-ochre"}`}>{scopes.includes(s.id) ? "available" : BACKFILL_HINT}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-3 text-[13px] text-ink-2">
+        Toggles: <strong>exclude migrations</strong> treats a token swap or rebrand (CMC <code className="num">notice</code> text) as censoring rather than death; <strong>exclude stablecoins</strong> removes assets tagged{" "}
+        <code className="num">stablecoin</code>. The headline variant is <span className="num">{summary ? describeKey(summary.headline_key) : "—"}</span>.
+      </p>
+
+      <H2 id="estimators" n="2">
+        Life tables and the Lindy test
+      </H2>
+      <Formula note="Kaplan–Meier: product over death times tᵢ of one minus deaths dᵢ over the number at risk nᵢ; 95% bands from Greenwood's variance on the log–log scale.">
+        Ŝ(t) = ∏<sub>tᵢ ≤ t</sub> (1 − dᵢ / nᵢ)
+      </Formula>
+      <Formula note="Restricted mean survival time: expected years lived within the first τ years (τ = 5 and 10, capped by follow-up).">
+        RMST(τ) = ∫<sub>0</sub>
+        <sup>τ</sup> Ŝ(t) dt
+      </Formula>
+      <Formula note="Weibull fit by maximum likelihood with censoring. k < 1: hazard falls with age (Lindy); k = 1: memoryless (exponential); k > 1: ageing. Tested against k = 1 with a likelihood-ratio test on 1 degree of freedom.">
+        S(t) = exp(−(t/λ)<sup>k</sup>), &nbsp; h(t) = (k/λ)(t/λ)<sup>k−1</sup>
+      </Formula>
+      <Formula note="Life-table annual death probability at integer age a, with Wilson confidence bands; the smoothed Nelson–Aalen hazard is converted to an annual probability as 1 − e^(−h).">
+        q(a) = deaths in [a, a+1) / at risk at a
+      </Formula>
+
+      <H2 id="cox" n="3">
+        Cox model and the actuarial certificate
+      </H2>
+      <Formula note="Proportional hazards with covariates centred at their means x̄, so S₀ is the baseline survival of an average listing.">
+        h(t | x) = h₀(t) · exp(β·(x − x̄))
+      </Formula>
+      <Formula note="A coin aged a survives the next Δ years with this probability. S₀ is read as a step function; past the last observed baseline time the tail is extended with the fitted Weibull and the figure is flagged as extrapolated.">
+        P(T &gt; a + Δ | T &gt; a, x) = [S₀(a + Δ) / S₀(a)]<sup>exp(β·(x − x̄))</sup>
+      </Formula>
+      {cox ? (
+        <div className="mt-4 overflow-x-auto">
+          <table className="tbl min-w-[640px]">
+            <thead>
+              <tr>
+                <th>Covariate</th>
+                <th className="text-right">Hazard ratio (95% CI)</th>
+                <th className="text-right">p</th>
+                <th>How the live certificate computes it</th>
+              </tr>
+            </thead>
+            <tbody>
+              {cox.covariates.map((c) => (
+                <tr key={c.name}>
+                  <td>
+                    {c.label} <code className="num block text-[10.5px] text-ink-3">{c.name}</code>
+                  </td>
+                  <td className="num text-right">
+                    {fmtHr(c.hr)} ({fmtHr(c.hr_lo)}–{fmtHr(c.hr_hi)})
+                  </td>
+                  <td className="num text-right">{fmtP(c.p)}</td>
+                  <td className="text-[12px] text-ink-2">{cox.feature_notes[c.name] ?? "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-2 text-[12px] text-ink-2">
+            Fitted on <span className="num">{fmtInt(cox.n)}</span> listings and <span className="num">{fmtInt(cox.deaths)}</span> deaths ({cox.tier} tier, variant <span className="num">{describeKey(cox.key)}</span>). Training concordance{" "}
+            <span className="num">{cox.concordance_train.toFixed(3)}</span>
+            {cox.validation && (
+              <>
+                ; out-of-sample C-index <span className="num">{cox.validation.c_index.toFixed(3)}</span> on listings after {cox.validation.train_cutoff}
+              </>
+            )}
+            . Platform reference group: {cox.reference_platform}.
+          </p>
+        </div>
+      ) : (
+        <div className="mt-4">
+          <Pending compact title="Cox model not in this dataset" unlockedBy={["cox_model.json"]} />
+        </div>
+      )}
+      <p className="mt-3 text-[13px] text-ink-2">
+        Live inputs (rank, market pairs, category, platform, tags, launch date) come from the keyless endpoints <code className="num">/v3/cryptocurrency/quotes/latest</code> and <code className="num">/v2/cryptocurrency/info</code> through this
+        site&apos;s server proxy. Missing inputs are set to the training mean (no effect on risk) and labelled as imputed on the certificate.
+      </p>
+
+      <H2 id="twins" n="4">
+        Dead twins
+      </H2>
+      <Formula note="Features are standardised with the centre and scale the pipeline used; weights wⱼ come from the absolute Cox coefficients. Candidates are dead coins observed at a comparable age (universe tier: a dead coin qualifies when it lived longer than the query coin's current age).">
+        d(x, y) = √( Σⱼ wⱼ (zⱼ(x) − zⱼ(y))² ), &nbsp; similarity = 1 / (1 + d)
+      </Formula>
+
+      <H2 id="portfolio" n="5">
+        Portfolio mortality quote
+      </H2>
+      <Formula note="wᵢ are normalised weights and Pᵢ(Δ) each position's conditional survival.">
+        E[surviving capital] = Σ wᵢ Pᵢ(Δ), &nbsp; E[survivors] = Σ Pᵢ(Δ), &nbsp; P(lose ≥ 1) = 1 − ∏ Pᵢ(Δ)
+      </Formula>
+      <p className="text-[13px] text-ink-2">
+        The last formula assumes deaths are independent. They are not: in a crypto winter many coins die together, so the true probability of losing at least one position is higher. The net mortality rate is Σ wᵢ (1 − Pᵢ(1)).
+      </p>
+
+      <H2 id="endpoints" n="6">
+        Endpoints and credits
+      </H2>
+      {manifest && manifest.endpoints.length ? (
+        <div className="mt-4 overflow-x-auto">
+          <EndpointTable m={manifest} showDates />
+          <p className="mt-2 text-[12px] text-ink-2">
+            Ledger generated {manifest.generated_at} in {manifest.mode} mode. Receipts with sha256 hashes: <code className="num">docs/proof/manifest.json</code>.
+          </p>
+        </div>
+      ) : (
+        <div className="mt-4">
+          <Pending compact title="Credit ledger pending" unlockedBy={["provenance_manifest.json"]} />
+        </div>
+      )}
+
+      <H2 id="notes" n="7">
+        Full methodology notes
+      </H2>
+      {methodology ? (
+        <article className="md mt-4" dangerouslySetInnerHTML={{ __html: renderMd(methodology) }} />
+      ) : (
+        <p className="mt-3 text-[14px] text-ink-2">
+          The long-form notes live in{" "}
+          <a className="text-slate underline" href={`${REPO_URL}/blob/main/docs/methodology.md`} target="_blank" rel="noreferrer">
+            docs/methodology.md
+          </a>{" "}
+          (not bundled with this build).
+        </p>
+      )}
+
+      <H2 id="feedback" n="8">
+        API feedback for CoinMarketCap
+      </H2>
+      {feedback ? (
+        <article className="md mt-4" dangerouslySetInnerHTML={{ __html: renderMd(feedback) }} />
+      ) : (
+        <p className="mt-3 text-[14px] text-ink-2">
+          See{" "}
+          <a className="text-slate underline" href={`${REPO_URL}/blob/main/docs/api-feedback.md`} target="_blank" rel="noreferrer">
+            docs/api-feedback.md
+          </a>{" "}
+          in the repository.
+        </p>
+      )}
+    </main>
+  );
+}

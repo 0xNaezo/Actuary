@@ -259,9 +259,9 @@ def snapshot_events(
     if len(df):
         df["log_entry_rank"] = np.log(df.entry_rank.clip(lower=1))
         df["log_pairs_entry"] = np.log1p(df.entry_pairs.fillna(0))
-        t = np.log(1e-6 + df.entry_turnover.astype(float))
-        lo, hi = np.nanpercentile(t, [1, 99]) if t.notna().any() else (0, 0)
-        df["log_turnover_entry"] = t.clip(lo, hi).fillna(np.nanmedian(t) if t.notna().any() else 0)
+        # fixed clip shared with the browser scorer (web/src/lib/scoring.ts)
+        t = np.log(1e-6 + df.entry_turnover.astype(float)).clip(-14.0, 3.0)
+        df["log_turnover_entry"] = t.fillna(np.nanmedian(t) if t.notna().any() else 0)
         df["birth_euphoria"] = (df.birth_c.astype(float) >= EUPHORIA_C).astype(int)
         df["birth_winter"] = (df.birth_c.astype(float) <= WINTER_C).astype(int)
         df["birth_regime"] = np.where(df.birth_euphoria == 1, "Euphoria", np.where(df.birth_winter == 1, "Winter", "Transition"))

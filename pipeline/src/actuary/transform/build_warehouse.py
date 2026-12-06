@@ -124,8 +124,9 @@ def build_coins(root=None, freeze: date = FREEZE_DATE) -> pd.DataFrame:
     c["tags"] = [t if isinstance(t, list) else (tq if isinstance(tq, list) else []) for t, tq in zip(c.tags, c.tags_q)]
     c["is_mineable"] = [bool(("mineable" in (t or [])) or (mm is True) or (lm is True)) for t, mm, lm in zip(c.tags, c.is_mineable, c.l_mineable)]
     c["infinite_supply"] = c.infinite_supply.combine_first(c.q_infinite_supply).combine_first(c.l_infinite_supply).fillna(False).astype(bool)
-    c["platform_group"] = c.platform_name.map(platform_group)
     c["is_token"] = np.where(c.category.notna(), c.category.eq("token"), c.platform_name.notna())
+    # a native coin has no parent chain, whatever platform metadata says (same rule as the web scorer)
+    c["platform_group"] = [("Native" if cat == "coin" else platform_group(p)) for cat, p in zip(c.category, c.platform_name)]
     ex = load_exclusions()
     c["is_stable_or_wrapped"] = [is_excluded(t, n, int(i), ex) for t, n, i in zip(c.tags, c.name, c.cmc_id)]
     c = apply_migrations(c)

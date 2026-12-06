@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f7f4ed;
+  --color-paper-deep: #efeadf;
+  --color-card: #ffffff;
+  --color-rule: #e2ddd2;
+  --color-rule-strong: #cfc8b9;
+  --color-ink: #161615;
+  --color-ink-2: #5c5952;
+  --color-ink-3: #8a857b;
+  --color-vermilion: #c43b2b;
+  --color-vermilion-soft: #f3dcd6;
+  --color-green: #1b6b50;
+  --color-green-soft: #d8e9e1;
+  --color-ochre: #b87314;
+  --color-ochre-soft: #f3e4cc;
+  --color-slate: #27567a;
+  --color-slate-soft: #d9e4ee;
+
+  --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  ::selection {
+    background: var(--color-ochre-soft);
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-slate);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-2);
+  }
+  .headline {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+  }
+  .card {
+    background: var(--color-card);
+    border: 1px solid var(--color-rule);
+  }
+  .rule-top {
+    border-top: 1px solid var(--color-ink);
+  }
+  .prose-ledger {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--color-ink);
+  }
+  .prose-ledger p {
+    margin: 0 0 0.9em;
+  }
+  .md h1 {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    margin: 1.2em 0 0.4em;
+  }
+  .md h2 {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    margin: 1.4em 0 0.4em;
+    border-top: 1px solid var(--color-rule);
+    padding-top: 0.6em;
+  }
+  .md h3 {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    margin: 1.2em 0 0.3em;
+  }
+  .md p,
+  .md li {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .md ul,
+  .md ol {
+    padding-left: 1.4em;
+    margin: 0.4em 0 1em;
+  }
+  .md ul {
+    list-style: disc;
+  }
+  .md ol {
+    list-style: decimal;
+  }
+  .md code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    background: var(--color-paper-deep);
+    padding: 0.05em 0.3em;
+  }
+  .md pre {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: 1em;
+    overflow-x: auto;
+    margin: 0.8em 0 1.2em;
+  }
+  .md pre code {
+    background: transparent;
+    padding: 0;
+  }
+  .md table {
+    border-collapse: collapse;
+    margin: 0.8em 0 1.2em;
+    font-size: 13px;
+    width: 100%;
+  }
+  .md th,
+  .md td {
+    border-bottom: 1px solid var(--color-rule);
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .md th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-2);
+  }
+  .md a {
+    color: var(--color-slate);
+    text-decoration: underline;
+  }
+  .md blockquote {
+    border-left: 3px solid var(--color-ochre);
+    padding-left: 1em;
+    color: var(--color-ink-2);
+  }
+  .chart-axis text {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    fill: var(--color-ink-2);
+  }
+  .chart-axis line,
+  .chart-axis path {
+    stroke: var(--color-rule-strong);
+  }
+  .tbl {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .tbl th {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-2);
+    font-weight: 500;
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--color-ink);
+    white-space: nowrap;
+  }
+  .tbl td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--color-rule);
+    font-size: 13px;
+    vertical-align: middle;
+  }
+  .tbl tr:hover td {
+    background: #fbf9f4;
+  }
+  .seg {
+    display: inline-flex;
+    border: 1px solid var(--color-ink);
+  }
+  .seg button {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    padding: 5px 9px;
+    border-right: 1px solid var(--color-ink);
+    background: transparent;
+    color: var(--color-ink);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .seg button:last-child {
+    border-right: 0;
+  }
+  .seg button[aria-pressed="true"] {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .seg button:disabled {
+    color: var(--color-ink-3);
+    cursor: not-allowed;
+    background: repeating-linear-gradient(135deg, transparent 0 4px, rgba(0, 0, 0, 0.035) 4px 8px);
+  }
+  .btn {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    padding: 7px 12px;
+    border: 1px solid var(--color-ink);
+    background: var(--color-card);
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: background 120ms;
+  }
+  .btn:hover {
+    background: var(--color-paper-deep);
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-primary:hover {
+    background: #2b2a27;
+  }
+  .btn-red {
+    background: var(--color-vermilion);
+    border-color: var(--color-vermilion);
+    color: #fff;
+  }
+  .btn-red:hover {
+    background: #a83223;
+  }
+  .input {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 7px 10px;
+    border: 1px solid var(--color-ink);
+    background: var(--color-card);
+    width: 100%;
+  }
+  .stamp {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border: 2px solid currentColor;
+    padding: 3px 8px;
+    transform: rotate(-4deg);
+    display: inline-block;
+  }
+}
+
+@keyframes ticker-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+.live-dot {
+  animation: ticker-blink 1.6s ease-in-out infinite;
+}
