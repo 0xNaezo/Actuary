@@ -9,6 +9,16 @@ closest "dead twins" from history.
 Track: **Data & Visualisation**. Built on the CoinMarketCap API for *Build with CMC, Round 2*.
 
 <!-- HEADLINE:START -->
+**What the archive says** (keyless tier, 39,420 registry ids, frozen 2026-12-06, variant `all|hard|m1|s1`):
+
+| | |
+|---|---|
+| Median life (every coin CMC has listed) | **1.4 years** (95% CI 1.38–1.43): Kaplan–Meier over 32,593 coins, 26,281 deaths |
+| Still alive after 1 / 3 / 5 years | **60.0%** / **27.8%** / **14.5%** |
+| Lindy test | **k = 0.87** (95% CI 0.86–0.88), verdict *lindy*. A new listing dies within a year with probability 40.0%; a five-year-old with 23.4% |
+| Vintage | 3-year survival **61.7%** for coins listed in 2018, **15.2%** for 2023 (best and worst listing years) |
+| Formally alive, economically dead | **538 of 7,756** active coins trade on at most one market pair with < $1,000 a day |
+| Out-of-sample check | C-index 0.57. The ranking of risk transfers to later listings; the absolute level does not (see [methodology §5](docs/methodology.md)) |
 <!-- HEADLINE:END -->
 
 ## Why this is only possible with CMC
@@ -109,14 +119,17 @@ Basic.
 
 ## API feedback
 
-[`docs/api-feedback.md`](docs/api-feedback.md) has 18 concrete items, each with the request, the
-response and a suggestion. The top three:
+[`docs/api-feedback.md`](docs/api-feedback.md) has 19 concrete items, each with the request, the
+response and a suggestion. The top four:
 
-1. Keyless `map` silently drops `first_historical_data` / `last_historical_data` for all
+1. Most dead coins are `untracked`, not `inactive`: 25,218 untracked ids have market history
+   against 1,587 inactive ones, so a "dead = inactive" analysis sees about 6% of the deaths.
+2. `infinite_supply` is maintained only for live listings (True for 3.5% of active coins, 0.2% of
+   dead ones). Used as a feature it leaks the outcome: hazard ratio 0.17.
+3. Keyless `map` silently drops `first_historical_data` / `last_historical_data` for all
    inactive and untracked coins (they are returned for active ones).
-2. For dead coins, `v3/quotes/latest` returns `price: null` and a `quote[].last_updated` equal to
+4. For dead coins, `v3/quotes/latest` returns `price: null` and a `quote[].last_updated` equal to
    the request time. Only the top-level `last_updated` is the real last data point.
-3. The keyless pool answers with an undocumented error `1022` at about one request per 20 seconds.
 
 ## Repository layout
 

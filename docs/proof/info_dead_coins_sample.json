@@ -1,0 +1,2665 @@
+{
+ "request": {
+  "method": "GET",
+  "endpoint": "/v2/cryptocurrency/info",
+  "params": {
+   "id": "26038,26039,26040,26041,26042,26043,26045,26046,26047,26048,26049,26050,26051,26052,26053,26054,26055,26056,26057,26058,26060,26061,26062,26063,26064,26066,26067,26068,26069,26070,26071,26073,26074,26075,26076,26077,26079,26080,26082,26083,26084,26085,26086,26087,26088,26090,26091,26093,26094,26095,26096,26097,26099,26100,26101,26102,26103,26104,26105,26107,26108,26109,26110,26111,26112,26113,26115,26116,26118,26120,26121,26122,26125,26126,26127,26128,26130,26131,26132,26134,26136,26137,26138,26139,26140,26141,26142,26144,26146,26148,26152,26153,26154,26156,26157,26158,26159,26161,26162,26163,26164,26165,26166,26168,26169,26170,26171,26173,26174,26175,26176,26177,26178,26179,26180,26181,26182,26185,26187,26188,26189,26190,26191,26192,26193,26194,26195,26196,26197,26199,26200,26201,26203,26204,26205,26206,26207,26209,26210,26211,26212,26213,26214,26215,26216,26217,26218,26219,26221,26222,26224,26225,26226,26228,26229,26230,26231,26233,26234,26235,26237,26238,26239,26241,26242,26243,26244,26245,26246,26247,26248,26249,26250,26251,26253,26254,26255,26256,26257,26258,26259,26260,26261,26263,26265,26266,26267,26268,26269,26270,26271,26272,26274,26276,26278,26279,26280,26281,26282,26283,26284,26285,26289,26290,26291,26292,26294,26296,26298,26299,26300,26301,26302,26303,26304,26305,26306,26307,26308,26309,26310,26311,26312,26313,26314,26317,26319,26320,26321,26322,26323,26324,26325,26332,26333,26334,26336,26338,26339,26340,26343,26345,26346,26347,26348,26349,26350,26351,26352,26353,26354,26355,26356,26357,26358,26359,26360,26361,26362,26363,26364,26365,26366,26367,26368,26369,26370,26371,26372,26373,26374,26376,26377,26378,26379,26380,26381,26382,26383,26384,26388,26389,26390,26391,26393,26394,26395,26397,26398,26399,26400,26401,26402,26403,26404,26405,26408,26409,26410,26411,26412,26414,26415,26416,26420,26421,26422,26423,26425,26426,26428,26430,26431,26432,26433,26434,26435,26436,26437,26439,26440,26441,26442,26443,26444,26445,26446,26447,26448,26449,26450,26451,26452,26453,26454,26455,26458,26459,26460,26461,26462,26463,26465,26466,26468,26469,26470,26471,26472,26473,26474,26475,26476,26477,26478,26479,26480,26482,26483,26485,26486,26487,26489,26491,26492,26493,26494,26495,26498,26499,26500,26501,26502,26503,26504,26505,26507,26508,26509,26510,26511,26512,26513,26514,26515,26516,26519,26520,26521,26522,26523,26525,26526,26527,26528,26529,26530,26531,26533,26534",
+   "skip_invalid": "true",
+   "aux": "urls,logo,description,tags,platform,date_added,notice,status"
+  },
+  "body": null,
+  "mode": "keyless"
+ },
+ "fetched_at": "2026-12-06T22:43:24.137386+00:00",
+ "original_response_sha256": "5c55f3f47e35a92dc48a95559525e8354e9a9e45d7fa96080fa420c588b909a7",
+ "trimmed": true,
+ "original_rows": 192,
+ "payload": {
+  "data": {
+   "26038": {
+    "id": 26038,
+    "name": "TrustLaunch",
+    "symbol": "TLT",
+    "category": "token",
+    "slug": "trustlaunch",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26038.png",
+    "subreddit": "",
+    "notice": "According to [Gopluslabs](https://gopluslabs.io/token-security/56/0xc7764fe8f6a8d6812bc3ff0b98e47b1ea5369c9d), smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution while trading and always [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://trustlaunch.com"
+     ],
+     "twitter": [
+      "https://twitter.com/Trust_Launch"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/trustlaunchcommunity"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0xC7764fe8F6A8D6812bc3FF0B98E47b1Ea5369C9D"
+     ],
+     "reddit": [],
+     "technical_doc": [
+      "https://docs.trustlaunch.com/trustlaunch/trustlaunch-white-paper/introduction"
+     ],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0xC7764fe8F6A8D6812bc3FF0B98E47b1Ea5369C9D"
+    },
+    "date_added": "2023-05-28T15:18:32.000Z",
+    "twitter_username": "Trust_Launch",
+    "is_hidden": 0,
+    "date_launched": "2023-05-21T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0xC7764fe8F6A8D6812bc3FF0B98E47b1Ea5369C9D",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 512500,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26041": {
+    "id": 26041,
+    "name": "Meta Theft Auto",
+    "symbol": "MTA",
+    "category": "token",
+    "slug": "meta-theft-auto",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26041.png",
+    "subreddit": "",
+    "notice": "According to [Gopluslabs](https://gopluslabs.io/token-security/42161/0x468F17bDFed28A8Fb8Ae3deB19313a7550467cbD), smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution while trading and always [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": [
+     "gaming"
+    ],
+    "tag-names": [
+     "Gaming"
+    ],
+    "tag-groups": [
+     "INDUSTRY"
+    ],
+    "urls": {
+     "website": [
+      "https://metatheftauto.com/"
+     ],
+     "twitter": [
+      "https://twitter.com/MetaTheftAuto"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/MetaTheftAutoPortal",
+      "https://discord.com/invite/metatheftauto"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://arbiscan.io/token/0x468F17bDFed28A8Fb8Ae3deB19313a7550467cbD"
+     ],
+     "reddit": [],
+     "technical_doc": [
+      "https://metatheftauto.gitbook.io/whitepaper/"
+     ],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "11841",
+     "name": "Arbitrum",
+     "symbol": "ARB",
+     "slug": "arbitrum",
+     "token_address": "0x468F17bDFed28A8Fb8Ae3deB19313a7550467cbD"
+    },
+    "date_added": "2023-05-28T15:19:29.000Z",
+    "twitter_username": "MetaTheftAuto",
+    "is_hidden": 0,
+    "date_launched": "2023-05-23T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0x468F17bDFed28A8Fb8Ae3deB19313a7550467cbD",
+      "platform": {
+       "name": "Arbitrum",
+       "coin": {
+        "id": "11841",
+        "name": "Arbitrum",
+        "symbol": "ARB",
+        "slug": "arbitrum"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 50000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26042": {
+    "id": 26042,
+    "name": "Bananace",
+    "symbol": "NANA",
+    "category": "token",
+    "slug": "bananace",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26042.png",
+    "subreddit": "",
+    "notice": "According to [Gopluslabs](https://gopluslabs.io/token-security/56/0x3194E783fDBAff5edACB71AFb6E4c8D7AA67AC61), smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution while trading and always [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": [
+     "memes"
+    ],
+    "tag-names": [
+     "Memes"
+    ],
+    "tag-groups": [
+     "INDUSTRY"
+    ],
+    "urls": {
+     "website": [
+      "https://bananace.com"
+     ],
+     "twitter": [
+      "https://twitter.com/bananacebnb"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/BananaceBSC"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0x3194E783fDBAff5edACB71AFb6E4c8D7AA67AC61",
+      "https://bscscan.com/token/ 0x3194E783fDBAff5edACB71AFb6E4c8D7AA67AC61"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [
+      "https://github.com/bananace-bnb"
+     ],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0x3194E783fDBAff5edACB71AFb6E4c8D7AA67AC61"
+    },
+    "date_added": "2023-05-28T16:14:08.000Z",
+    "twitter_username": "bananacebnb",
+    "is_hidden": 0,
+    "date_launched": "2023-05-24T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0x3194E783fDBAff5edACB71AFb6E4c8D7AA67AC61",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 279355909090908.8,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26043": {
+    "id": 26043,
+    "name": "PEPEV2",
+    "symbol": "PEPEV2",
+    "category": "token",
+    "slug": "pepev2",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26043.png",
+    "subreddit": "",
+    "notice": "According to [Gopluslabs](https://gopluslabs.io/token-security/56/0x08068904D055d5933036b0C4afbA400498C662Eb), smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution while trading and always [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": [
+     "memes"
+    ],
+    "tag-names": [
+     "Memes"
+    ],
+    "tag-groups": [
+     "INDUSTRY"
+    ],
+    "urls": {
+     "website": [
+      "https://www.pepev2.co"
+     ],
+     "twitter": [
+      "https://twitter.com/pepe10000x"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/pepeoriginal2023",
+      "https://t.me/pepeoriginal2023_ChineseChat"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0x08068904D055d5933036b0C4afbA400498C662Eb",
+      "https://bscscan.com/address/0x08068904D055d5933036b0C4afbA400498C662Eb"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0x08068904D055d5933036b0C4afbA400498C662Eb"
+    },
+    "date_added": "2023-05-28T16:34:53.000Z",
+    "twitter_username": "pepe10000x",
+    "is_hidden": 0,
+    "date_launched": "2023-05-27T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0x08068904D055d5933036b0C4afbA400498C662Eb",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 57994650000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26045": {
+    "id": 26045,
+    "name": "Strider Bot",
+    "symbol": "STRIDER",
+    "category": "token",
+    "slug": "strider-bot",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26045.png",
+    "subreddit": "",
+    "notice": "According to [Gopluslabs](https://gopluslabs.io/token-security/1/0x5ceaa82ffd3b1c0193ff65fc93510846dd56f22c), smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution while trading and always [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": [
+     "communications-social-media",
+     "telegram-bot"
+    ],
+    "tag-names": [
+     "Communications & Social Media",
+     "Telegram Bot"
+    ],
+    "tag-groups": [
+     "INDUSTRY",
+     "CATEGORY"
+    ],
+    "urls": {
+     "website": [
+      "https://www.striderboterc.com/"
+     ],
+     "twitter": [
+      "https://twitter.com/StriderERC"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/StriderERC"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://etherscan.io/token/0x5ceaa82ffd3b1c0193ff65fc93510846dd56f22c"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1027",
+     "name": "Ethereum",
+     "symbol": "ETH",
+     "slug": "ethereum",
+     "token_address": "0x5ceaa82ffd3b1c0193ff65fc93510846dd56f22c"
+    },
+    "date_added": "2023-05-28T16:48:42.000Z",
+    "twitter_username": "StriderERC",
+    "is_hidden": 0,
+    "date_launched": "2023-05-24T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0x5ceaa82ffd3b1c0193ff65fc93510846dd56f22c",
+      "platform": {
+       "name": "Ethereum",
+       "coin": {
+        "id": "1027",
+        "name": "Ethereum",
+        "symbol": "ETH",
+        "slug": "ethereum"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 1000000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26047": {
+    "id": 26047,
+    "name": "MiniBNBTiger",
+    "symbol": "MINIBNBTIGER",
+    "category": "token",
+    "slug": "minibnbtiger",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26047.png",
+    "subreddit": "",
+    "notice": "According to [Gopluslabs](https://gopluslabs.io/token-security/56/0x51213757f952d333fb4240356d67acdcef38645a), smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution while trading and always [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": [
+     "memes"
+    ],
+    "tag-names": [
+     "Memes"
+    ],
+    "tag-groups": [
+     "INDUSTRY"
+    ],
+    "urls": {
+     "website": [
+      "https://minibnbtiger.pro/",
+      "http://minibnbtiger.netlify.app"
+     ],
+     "twitter": [
+      "https://twitter.com/MiniBNBTigerBSC"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/MiniBNBTiger"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0x51213757F952D333Fb4240356d67acDcEf38645A"
+     ],
+     "reddit": [],
+     "technical_doc": [
+      "https://minibnbtiger.pro/wp-content/uploads/2023/04/Mini-BNB-Tiger-Whitepaper-v1.0.pdf"
+     ],
+     "source_code": [
+      "https://bscscan.com/token/0x51213757F952D333Fb4240356d67acDcEf38645A#code"
+     ],
+     "announcement": [
+      "https://t.me/MiniBNBTigerAnnouncements"
+     ]
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0x51213757F952D333Fb4240356d67acDcEf38645A"
+    },
+    "date_added": "2023-05-28T17:00:50.000Z",
+    "twitter_username": "MiniBNBTigerBSC",
+    "is_hidden": 0,
+    "date_launched": "2023-04-19T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0x51213757F952D333Fb4240356d67acDcEf38645A",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 790000000000000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26048": {
+    "id": 26048,
+    "name": "Robert F Kennedy Jr",
+    "symbol": "RFK",
+    "category": "token",
+    "slug": "robert-f-kennedy-jr",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26048.png",
+    "subreddit": "",
+    "notice": "According to [Gopluslabs](https://gopluslabs.io/token-security/1/0x936b273edbf15b98288dff8c037f7d02d7601e17), smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution while trading and always [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://www.robertfkennedyjr.vip/"
+     ],
+     "twitter": [
+      "https://twitter.com/RFKeth"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/rfketh"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://etherscan.io/token/0x936b273edbf15b98288dff8c037f7d02d7601e17"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [
+      "https://github.com/RFKdev/RFKSourceCode/blob/main/Code"
+     ],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1027",
+     "name": "Ethereum",
+     "symbol": "ETH",
+     "slug": "ethereum",
+     "token_address": "0x936b273EDBf15B98288DfF8c037f7D02D7601e17"
+    },
+    "date_added": "2023-05-28T17:08:55.000Z",
+    "twitter_username": "RFKeth",
+    "is_hidden": 0,
+    "date_launched": "2023-05-24T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0x936b273EDBf15B98288DfF8c037f7D02D7601e17",
+      "platform": {
+       "name": "Ethereum",
+       "coin": {
+        "id": "1027",
+        "name": "Ethereum",
+        "symbol": "ETH",
+        "slug": "ethereum"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 1000000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26051": {
+    "id": 26051,
+    "name": "Wonka Capital",
+    "symbol": "WONKACAP",
+    "category": "token",
+    "slug": "wonka-capital",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26051.png",
+    "subreddit": "",
+    "notice": "According to [Gopluslabs](https://gopluslabs.io/token-security/56/0xafD3bd098599C2ACC0D43eA99421FD92e6688564), smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution while trading and always [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://wonka.capital/",
+      "https://dapp.wonka.capital/"
+     ],
+     "twitter": [
+      "https://twitter.com/wonkacap"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/wonkacapital"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0xafD3bd098599C2ACC0D43eA99421FD92e6688564"
+     ],
+     "reddit": [],
+     "technical_doc": [
+      "https://www.wonka.capital/whitepaper/"
+     ],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0xafD3bd098599C2ACC0D43eA99421FD92e6688564"
+    },
+    "date_added": "2023-05-28T17:26:03.000Z",
+    "twitter_username": "wonkacap",
+    "is_hidden": 0,
+    "date_launched": "2023-05-07T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0xafD3bd098599C2ACC0D43eA99421FD92e6688564",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 1000000000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26052": {
+    "id": 26052,
+    "name": "SpongeBob",
+    "symbol": "SBOB",
+    "category": "token",
+    "slug": "spongebob",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26052.png",
+    "subreddit": "",
+    "notice": "According to [Gopluslabs](https://gopluslabs.io/token-security/56/0xbb934900215Dc203a55590A57cE6d35b77E2500E), smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution while trading and always [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": [
+     "memes"
+    ],
+    "tag-names": [
+     "Memes"
+    ],
+    "tag-groups": [
+     "INDUSTRY"
+    ],
+    "urls": {
+     "website": [
+      "https://spongebobbsc.club/"
+     ],
+     "twitter": [
+      "https://twitter.com/BSCspongebob?s=20"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/SpongeBobCommunity"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0xbb934900215dc203a55590a57ce6d35b77e2500e"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0xbb934900215Dc203a55590A57cE6d35b77E2500E"
+    },
+    "date_added": "2023-05-28T17:34:42.000Z",
+    "twitter_username": "BSCspongebob?s=20",
+    "is_hidden": 0,
+    "date_launched": "2023-05-24T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0xbb934900215Dc203a55590A57cE6d35b77E2500E",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 980000000000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26053": {
+    "id": 26053,
+    "name": "BurnSwap Token",
+    "symbol": "BURNSWAP",
+    "category": "token",
+    "slug": "burnswap-token",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26053.png",
+    "subreddit": "",
+    "notice": "According to [Gopluslabs](https://gopluslabs.io/token-security/56/0x60df56e2d1b0dbb2dd6899a85f104f07b2f74a3e), smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution while trading and always [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://burnswap.finance/",
+      "https://app.burnswap.finance/"
+     ],
+     "twitter": [
+      "https://twitter.com/burnswapfinance"
+     ],
+     "message_board": [
+      "https://medium.com/@burnswapfinance"
+     ],
+     "chat": [
+      "https://t.me/BurnSwapFinance"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0x60df56e2d1b0dbb2dd6899a85f104f07b2f74a3e"
+     ],
+     "reddit": [],
+     "technical_doc": [
+      "https://burnswap.gitbook.io/burnswap/"
+     ],
+     "source_code": [
+      "https://github.com/BurnSwap/Token/blob/main/BurnSwap.sol"
+     ],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0x60df56e2d1b0dbb2dd6899a85f104f07b2f74a3e"
+    },
+    "date_added": "2023-05-28T17:55:44.000Z",
+    "twitter_username": "burnswapfinance",
+    "is_hidden": 0,
+    "date_launched": "2023-05-07T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0x60df56e2d1b0dbb2dd6899a85f104f07b2f74a3e",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 259335926169,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26054": {
+    "id": 26054,
+    "name": "StewieGriffin",
+    "symbol": "STEWIE",
+    "category": "token",
+    "slug": "stewiegriffin",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26054.png",
+    "subreddit": "",
+    "notice": "According to [Gopluslabs](https://gopluslabs.io/token-security/56/0x92da87E0D4918A474A11c514413A5e181E657003), smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution while trading and always [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": [
+     "memes"
+    ],
+    "tag-names": [
+     "Memes"
+    ],
+    "tag-groups": [
+     "INDUSTRY"
+    ],
+    "urls": {
+     "website": [
+      "https://stewiebsc.club/"
+     ],
+     "twitter": [
+      "https://twitter.com/Stewie_BSC"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/StewieGriffin_BSC"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0x92da87E0D4918A474A11c514413A5e181E657003"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0x92da87E0D4918A474A11c514413A5e181E657003"
+    },
+    "date_added": "2023-05-28T18:03:13.000Z",
+    "twitter_username": "Stewie_BSC",
+    "is_hidden": 0,
+    "date_launched": "2023-05-17T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0x92da87E0D4918A474A11c514413A5e181E657003",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 1000000000000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26055": {
+    "id": 26055,
+    "name": "Peppina",
+    "symbol": "PPNA",
+    "category": "token",
+    "slug": "peppina",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26055.png",
+    "subreddit": "",
+    "notice": "According to [Gopluslabs](https://gopluslabs.io/token-security/56/0xa6C2d7788830E5ef286db79295C533F402Cca734), smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution while trading and always [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": [
+     "memes",
+     "music"
+    ],
+    "tag-names": [
+     "Memes",
+     "Music"
+    ],
+    "tag-groups": [
+     "INDUSTRY",
+     "INDUSTRY"
+    ],
+    "urls": {
+     "website": [
+      "https://peppinacoin.com"
+     ],
+     "twitter": [
+      "https://twitter.com/peppinacoin"
+     ],
+     "message_board": [
+      "https://instagram.com/peppinacoin",
+      "https://tiktok.com/peppinacoin"
+     ],
+     "chat": [
+      "https://t.me/PeppinacoinOfficial"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0xa6C2d7788830E5ef286db79295C533F402Cca734"
+     ],
+     "reddit": [],
+     "technical_doc": [
+      "https://peppinacoin.com/wp-content/uploads/2023/05/WHITE-PAPER-PEPPINA-V1.pdf"
+     ],
+     "source_code": [],
+     "announcement": [
+      "https://t.me/Peppinacoinannouncements"
+     ]
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0xa6C2d7788830E5ef286db79295C533F402Cca734"
+    },
+    "date_added": "2023-06-05T11:07:39.000Z",
+    "twitter_username": "peppinacoin",
+    "is_hidden": 0,
+    "date_launched": "2023-06-04T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0xa6C2d7788830E5ef286db79295C533F402Cca734",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 89000000000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26060": {
+    "id": 26060,
+    "name": "Lady PePe CEO",
+    "symbol": "LPC",
+    "category": "token",
+    "slug": "lady-pepe-ceo",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26060.png",
+    "subreddit": "",
+    "notice": "According to [Gopluslabs](https://gopluslabs.io/token-security/56/0x84374B2093CbdF6c0d084c58341Fd3A72063DaB4), smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution while trading and always [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": [
+     "memes"
+    ],
+    "tag-names": [
+     "Memes"
+    ],
+    "tag-groups": [
+     "INDUSTRY"
+    ],
+    "urls": {
+     "website": [
+      "https://ladypepeceo.com/"
+     ],
+     "twitter": [
+      "https://twitter.com/ladype_pe"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/ladypepeceo"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0x84374b2093cbdf6c0d084c58341fd3a72063dab4",
+      "https://bscscan.com/address/0x84374b2093cbdf6c0d084c58341fd3a72063dab4"
+     ],
+     "reddit": [],
+     "technical_doc": [
+      "https://ladypepeceo.gitbook.io/lady-pepe-ceo/about-lady-pepe-ceo/our-vision"
+     ],
+     "source_code": [
+      "https://revoluzion.app/audits/ladypepeceo"
+     ],
+     "announcement": [
+      "https://t.me/ladypepeceochannel/25"
+     ]
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0x84374b2093cbdf6c0d084c58341fd3a72063dab4"
+    },
+    "date_added": "2023-05-28T20:27:03.000Z",
+    "twitter_username": "ladype_pe",
+    "is_hidden": 0,
+    "date_launched": "2023-05-24T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0x84374b2093cbdf6c0d084c58341fd3a72063dab4",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 600000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26062": {
+    "id": 26062,
+    "name": "Shaka",
+    "symbol": "SHAKA",
+    "category": "token",
+    "slug": "shaka-token",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26062.png",
+    "subreddit": "",
+    "notice": "According to [Gopluslabs](https://gopluslabs.io/token-security/42161/0xd9ae33E40270c51C4DcdBb23A4Bac0C8512542C2), smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution while trading and always [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": [
+     "memes"
+    ],
+    "tag-names": [
+     "Memes"
+    ],
+    "tag-groups": [
+     "INDUSTRY"
+    ],
+    "urls": {
+     "website": [
+      "https://shaka.guru"
+     ],
+     "twitter": [
+      "https://twitter.com/0x_shaka"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://discord.gg/shaka"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://arbiscan.io/token/0xd9ae33E40270c51C4DcdBb23A4Bac0C8512542C2"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "11841",
+     "name": "Arbitrum",
+     "symbol": "ARB",
+     "slug": "arbitrum",
+     "token_address": "0xd9ae33E40270c51C4DcdBb23A4Bac0C8512542C2"
+    },
+    "date_added": "2023-05-28T20:46:14.000Z",
+    "twitter_username": "0x_shaka",
+    "is_hidden": 0,
+    "date_launched": "2023-05-09T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0xd9ae33E40270c51C4DcdBb23A4Bac0C8512542C2",
+      "platform": {
+       "name": "Arbitrum",
+       "coin": {
+        "id": "11841",
+        "name": "Arbitrum",
+        "symbol": "ARB",
+        "slug": "arbitrum"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 620309690309690,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26064": {
+    "id": 26064,
+    "name": "EverMoon",
+    "symbol": "EVERMOON",
+    "category": "token",
+    "slug": "evermoon-token",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26064.png",
+    "subreddit": "",
+    "notice": "According to [Gopluslabs](https://gopluslabs.io/token-security/1/0x4ad434b8CDC3AA5AC97932D6BD18b5d313aB0f6f), smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution while trading and always [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://evermoonerc.com/"
+     ],
+     "twitter": [
+      "https://twitter.com/EverMoonERC"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/EverMoonERC"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://etherscan.io/token/0x4ad434b8CDC3AA5AC97932D6BD18b5d313aB0f6f"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1027",
+     "name": "Ethereum",
+     "symbol": "ETH",
+     "slug": "ethereum",
+     "token_address": "0x4ad434b8CDC3AA5AC97932D6BD18b5d313aB0f6f"
+    },
+    "date_added": "2023-05-28T20:53:44.000Z",
+    "twitter_username": "EverMoonERC",
+    "is_hidden": 0,
+    "date_launched": "2023-05-24T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0x4ad434b8CDC3AA5AC97932D6BD18b5d313aB0f6f",
+      "platform": {
+       "name": "Ethereum",
+       "coin": {
+        "id": "1027",
+        "name": "Ethereum",
+        "symbol": "ETH",
+        "slug": "ethereum"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 1000000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26066": {
+    "id": 26066,
+    "name": "Mami",
+    "symbol": "MAMI",
+    "category": "token",
+    "slug": "mami",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26066.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://mami.money"
+     ],
+     "twitter": [
+      "https://twitter.com/MamiCoinETH"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/MamiCoinETH"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://etherscan.io/token/0xbb85cfdb20c141ba0ca8b9d1c76cbe945ab5e422"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1027",
+     "name": "Ethereum",
+     "symbol": "ETH",
+     "slug": "ethereum",
+     "token_address": "0xbb85cfdb20c141ba0ca8b9d1c76cbe945ab5e422"
+    },
+    "date_added": "2023-05-29T03:00:21.000Z",
+    "twitter_username": "MamiCoinETH",
+    "is_hidden": 0,
+    "date_launched": "2023-05-25T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0xbb85cfdb20c141ba0ca8b9d1c76cbe945ab5e422",
+      "platform": {
+       "name": "Ethereum",
+       "coin": {
+        "id": "1027",
+        "name": "Ethereum",
+        "symbol": "ETH",
+        "slug": "ethereum"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 1000000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26067": {
+    "id": 26067,
+    "name": "MILO Project",
+    "symbol": "MILO",
+    "category": "token",
+    "slug": "milo-project",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26067.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://milo.partners"
+     ],
+     "twitter": [
+      "https://twitter.com/milo_web3_corp"
+     ],
+     "message_board": [
+      "https://medium.com/@milo_official",
+      "https://blog.naver.com/milo_official"
+     ],
+     "chat": [
+      "https://t.me/milo_official"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://polygonscan.com/token/0xd0AC5Be680Bfbc0f1958413f4201f91934F61BEA"
+     ],
+     "reddit": [],
+     "technical_doc": [
+      "https://miloproject.gitbook.io/milo-white-paper"
+     ],
+     "source_code": [
+      "https://github.com/milo-partners/milotoken"
+     ],
+     "announcement": [
+      "https://medium.com/@milo_official"
+     ]
+    },
+    "platform": {
+     "id": "28321",
+     "name": "Polygon (prev. MATIC)",
+     "symbol": "POL",
+     "slug": "polygon-ecosystem-token",
+     "token_address": "0xd0AC5Be680Bfbc0f1958413f4201f91934F61BEA"
+    },
+    "date_added": "2023-06-09T12:37:47.000Z",
+    "twitter_username": "milo_web3_corp",
+    "is_hidden": 0,
+    "date_launched": "2022-12-06T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0xd0AC5Be680Bfbc0f1958413f4201f91934F61BEA",
+      "platform": {
+       "name": "Polygon",
+       "coin": {
+        "id": "28321",
+        "name": "Polygon (prev. MATIC)",
+        "symbol": "POL",
+        "slug": "polygon-ecosystem-token"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 29166664,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26069": {
+    "id": 26069,
+    "name": "Apu",
+    "symbol": "APU",
+    "category": "token",
+    "slug": "apu",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26069.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://spiffy-lily-b56951.netlify.app/"
+     ],
+     "twitter": [
+      "https://twitter.com/APU_BSC"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/APUBSCOFFICIAL",
+      "https://t.me/APUCHINABSC"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0xcf627bf116dbe7f77ae97cc948b5ba05d4c3ba7c"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0xCF627bF116dbe7f77ae97cC948b5ba05d4c3BA7c"
+    },
+    "date_added": "2023-05-29T03:02:48.000Z",
+    "twitter_username": "APU_BSC",
+    "is_hidden": 0,
+    "date_launched": "2023-05-24T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0xCF627bF116dbe7f77ae97cC948b5ba05d4c3BA7c",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 1000000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26070": {
+    "id": 26070,
+    "name": "Changpepe Zhaoge",
+    "symbol": "$CZPEPE",
+    "category": "token",
+    "slug": "changpepe-zhaoge",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26070.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://czpepe.netlify.app/"
+     ],
+     "twitter": [
+      "https://twitter.com/changpepezhaoge"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/Changpepezhaoge",
+      "https://t.me/Changpepezhaoge"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0xefd73880Ba845815bdBAD75D1dEF3F6a5087dDbe"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0xefd73880Ba845815bdBAD75D1dEF3F6a5087dDbe"
+    },
+    "date_added": "2023-05-29T03:03:35.000Z",
+    "twitter_username": "changpepezhaoge",
+    "is_hidden": 0,
+    "date_launched": "2023-05-25T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0xefd73880Ba845815bdBAD75D1dEF3F6a5087dDbe",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 60000000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26071": {
+    "id": 26071,
+    "name": "Pepe Slayer",
+    "symbol": "SLAY",
+    "category": "token",
+    "slug": "pepe-slayer",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26071.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://pepeslayer.vip"
+     ],
+     "twitter": [
+      "https://twitter.com/pepeslayer69"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/PepeSlayer69"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0x494a809155b0d3710a7dd0337ce44f4e3929bcc3"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0x494a809155b0d3710a7dd0337ce44f4e3929bcc3"
+    },
+    "date_added": "2023-05-29T03:04:28.000Z",
+    "twitter_username": "pepeslayer69",
+    "is_hidden": 0,
+    "date_launched": "2023-05-25T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0x494a809155b0d3710a7dd0337ce44f4e3929bcc3",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 320690,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26076": {
+    "id": 26076,
+    "name": "Depe",
+    "symbol": "DEPE",
+    "category": "token",
+    "slug": "depe",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26076.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://depe.army"
+     ],
+     "twitter": [
+      "https://twitter.com/depecoineth"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/depecoineth"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://etherscan.io/token/0x4ba28749902ed9943542693bf7da38d7b44d9482"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [
+      "https://etherscan.io/token/0x4ba28749902ed9943542693bf7da38d7b44d9482#code"
+     ],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1027",
+     "name": "Ethereum",
+     "symbol": "ETH",
+     "slug": "ethereum",
+     "token_address": "0x4ba28749902ed9943542693bf7da38d7b44d9482"
+    },
+    "date_added": "2023-05-29T03:09:11.000Z",
+    "twitter_username": "depecoineth",
+    "is_hidden": 0,
+    "date_launched": "2023-05-09T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0x4ba28749902ed9943542693bf7da38d7b44d9482",
+      "platform": {
+       "name": "Ethereum",
+       "coin": {
+        "id": "1027",
+        "name": "Ethereum",
+        "symbol": "ETH",
+        "slug": "ethereum"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 391662390000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26077": {
+    "id": 26077,
+    "name": "Tiger grow",
+    "symbol": "$TG",
+    "category": "token",
+    "slug": "tiger-grow",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26077.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://tigergrowbsc.website/"
+     ],
+     "twitter": [
+      "https://twitter.com/TigerGrowBSC?t=R41RHhmN5zXsGkrqm_UzWw&s=09"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/TigerGrowBSC"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0xb5cf82d151b9b02382779ba1ab569ad4dc0ed221",
+      "https://bscscan.com/address/0xb5cf82d151b9b02382779ba1ab569ad4dc0ed221"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0xb5cf82d151b9b02382779ba1ab569ad4dc0ed221"
+    },
+    "date_added": "2023-05-29T03:10:12.000Z",
+    "twitter_username": "TigerGrowBSC?t=R41RHhmN5zXsGkrqm_UzWw&s=09",
+    "is_hidden": 0,
+    "date_launched": "2023-05-25T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0xb5cf82d151b9b02382779ba1ab569ad4dc0ed221",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 60000000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26079": {
+    "id": 26079,
+    "name": "samoydecoin (BSC)",
+    "symbol": "SAMO",
+    "category": "token",
+    "slug": "samoydecoin",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26079.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [],
+     "twitter": [
+      "https://twitter.com/samoyedcoinbsc"
+     ],
+     "message_board": [],
+     "chat": [],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0x7641a6655df279350ac1f355e432054c7840a2ec"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0x7641a6655df279350ac1f355e432054c7840a2ec"
+    },
+    "date_added": "2023-05-29T03:12:06.000Z",
+    "twitter_username": "samoyedcoinbsc",
+    "is_hidden": 0,
+    "date_launched": "2023-05-26T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0x7641a6655df279350ac1f355e432054c7840a2ec",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 100000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26080": {
+    "id": 26080,
+    "name": "Betafy",
+    "symbol": "BETA",
+    "category": "token",
+    "slug": "betafy",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26080.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://betafy.tech/"
+     ],
+     "twitter": [
+      "https://twitter.com/BetafyToken"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/Betafy"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0x44c3d718a8db28623818c96329d74e350a387373"
+     ],
+     "reddit": [],
+     "technical_doc": [
+      "http://betafy.gitbook.io"
+     ],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0x44c3d718a8db28623818c96329d74e350a387373"
+    },
+    "date_added": "2023-05-29T03:14:03.000Z",
+    "twitter_username": "BetafyToken",
+    "is_hidden": 0,
+    "date_launched": "2023-05-24T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0x44c3d718a8db28623818c96329d74e350a387373",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 750000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26084": {
+    "id": 26084,
+    "name": "JOKER PEPE",
+    "symbol": "JOP",
+    "category": "token",
+    "slug": "joker-pepe",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26084.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://jokerpepe.com/"
+     ],
+     "twitter": [
+      "https://twitter.com/JOK_pepe"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://twitter.com/JOK_pepe"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0x8c550f10a2f26313c76a22c5c90abd298054aad9"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0x8c550F10A2f26313c76A22C5c90aBd298054aAD9"
+    },
+    "date_added": "2023-05-29T03:47:05.000Z",
+    "twitter_username": "JOK_pepe",
+    "is_hidden": 0,
+    "date_launched": "2023-05-31T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0x8c550F10A2f26313c76A22C5c90aBd298054aAD9",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 10000000000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26085": {
+    "id": 26085,
+    "name": "Jane",
+    "symbol": "JANE",
+    "category": "token",
+    "slug": "jane",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26085.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "WWW.JANEERC20.COM"
+     ],
+     "twitter": [
+      "https://twitter.com/JaneERC20"
+     ],
+     "message_board": [
+      "https://medium.com/@jane.good.dog"
+     ],
+     "chat": [
+      "https://t.me/JaneERC20"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://etherscan.io/token/0xdf30ad14bcba3403559853cc0b2e1f0a1aa8bfd7",
+      "https://etherscan.io/address/0xdf30ad14bcba3403559853cc0b2e1f0a1aa8bfd7"
+     ],
+     "reddit": [],
+     "technical_doc": [
+      "https://img1.wsimg.com/blobby/go/db0e4f13-4176-487f-b0f0-f4d505accba0/JANE%20V2%20Whitepaper.pdf%20(1).pdf"
+     ],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1027",
+     "name": "Ethereum",
+     "symbol": "ETH",
+     "slug": "ethereum",
+     "token_address": "0xdf30ad14bcba3403559853cc0b2e1f0a1aa8bfd7"
+    },
+    "date_added": "2023-05-29T03:48:27.000Z",
+    "twitter_username": "JaneERC20",
+    "is_hidden": 0,
+    "date_launched": "2023-04-13T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0xdf30ad14bcba3403559853cc0b2e1f0a1aa8bfd7",
+      "platform": {
+       "name": "Ethereum",
+       "coin": {
+        "id": "1027",
+        "name": "Ethereum",
+        "symbol": "ETH",
+        "slug": "ethereum"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 100000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26090": {
+    "id": 26090,
+    "name": "0XTALK",
+    "symbol": "0XT",
+    "category": "token",
+    "slug": "0xtalk",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26090.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "0xtalk.com"
+     ],
+     "twitter": [
+      "https://twitter.com/OxTalk"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/OxTalk_portal"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0xa1c6d49a1fbe2b5c745e75e5f75867681bf4d20f"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0xa1c6d49a1fbe2b5c745e75e5f75867681bf4d20f"
+    },
+    "date_added": "2023-05-29T03:58:17.000Z",
+    "twitter_username": "OxTalk",
+    "is_hidden": 0,
+    "date_launched": "2023-05-25T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0xa1c6d49a1fbe2b5c745e75e5f75867681bf4d20f",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 400000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26091": {
+    "id": 26091,
+    "name": "Piggy Bank",
+    "symbol": "PIGGY",
+    "category": "token",
+    "slug": "piggy-bank",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26091.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://piggy-bank.xyz/"
+     ],
+     "twitter": [
+      "https://twitter.com/piggybankxyz"
+     ],
+     "message_board": [
+      "https://piggybankxyz.medium.com/"
+     ],
+     "chat": [
+      "https://discord.gg/piggybankxyz"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://etherscan.io/token/0xDF121180Af07cb906d970799627A430D2440C36D"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1027",
+     "name": "Ethereum",
+     "symbol": "ETH",
+     "slug": "ethereum",
+     "token_address": "0xDF121180Af07cb906d970799627A430D2440C36D"
+    },
+    "date_added": "2023-05-29T03:59:14.000Z",
+    "twitter_username": "piggybankxyz",
+    "is_hidden": 0,
+    "date_launched": "2023-05-25T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0xDF121180Af07cb906d970799627A430D2440C36D",
+      "platform": {
+       "name": "Ethereum",
+       "coin": {
+        "id": "1027",
+        "name": "Ethereum",
+        "symbol": "ETH",
+        "slug": "ethereum"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 1000000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26093": {
+    "id": 26093,
+    "name": "The X Protocol",
+    "symbol": "TXP",
+    "category": "token",
+    "slug": "the-x-protocol",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26093.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://thexprotocol.com/"
+     ],
+     "twitter": [
+      "https://twitter.com/txprotocol"
+     ],
+     "message_board": [
+      "https://www.thexprotocol.medium.com",
+      "https://thexprotocol.medium.com"
+     ],
+     "chat": [
+      "https://t.me/thexprotocol"
+     ],
+     "facebook": [
+      "https://www.facebook.com/people/The-X-Protocol/100092163494283/?mibextid=LQQJ4d"
+     ],
+     "explorer": [
+      "https://bscscan.com/token/0x91829779e4a3c23f96f006e5e47a995985adab05"
+     ],
+     "reddit": [],
+     "technical_doc": [
+      "https://thexprotocol.com/docs/txp-whitepaper.pdf"
+     ],
+     "source_code": [
+      "https://github.com/thexprotocol"
+     ],
+     "announcement": [
+      "https://t.me/txpannouncements"
+     ]
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0x91829779e4a3c23f96f006e5e47a995985adab05"
+    },
+    "date_added": "2023-05-29T04:00:37.000Z",
+    "twitter_username": "txprotocol",
+    "is_hidden": 0,
+    "date_launched": "2023-08-28T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0x91829779e4a3c23f96f006e5e47a995985adab05",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 180000000,
+    "self_reported_tags": [
+     "Smart Contracts",
+     "[Deprecated] BNB Smart Chain -> BNB Chain Eco",
+     "Software",
+     "Web3",
+     "Cross-Chain"
+    ],
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26094": {
+    "id": 26094,
+    "name": "AIPad Legend",
+    "symbol": "AIP",
+    "category": "token",
+    "slug": "aipad-legend",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26094.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://aipadlegend.com/"
+     ],
+     "twitter": [
+      "https://twitter.com/AipadLegend"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/AIPadLegend"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0x3c20eb12a7259f9a6d3550d8c84f7980d80d5b23"
+     ],
+     "reddit": [],
+     "technical_doc": [
+      "https://aipadlegend.com/AipadLegendWP.pdf"
+     ],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0x3c20eb12a7259f9a6d3550d8c84f7980d80d5b23"
+    },
+    "date_added": "2023-05-29T04:01:47.000Z",
+    "twitter_username": "AipadLegend",
+    "is_hidden": 0,
+    "date_launched": "2023-04-30T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0x3c20eb12a7259f9a6d3550d8c84f7980d80d5b23",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 2954300,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26095": {
+    "id": 26095,
+    "name": "Zi Network",
+    "symbol": "ZNT",
+    "category": "token",
+    "slug": "zi-network",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26095.png",
+    "subreddit": "zinetwork_org",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://zi-network.org/"
+     ],
+     "twitter": [
+      "https://twitter.com/zinetwork_org"
+     ],
+     "message_board": [
+      "https://zi-network.medium.com/"
+     ],
+     "chat": [
+      "https://t.me/zi_network"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0xe2bea82633a91552471e4b837b7694911d9daf3a",
+      "https://bscscan.com/address/0xe2bea82633a91552471e4b837b7694911d9daf3a"
+     ],
+     "reddit": [
+      "https://reddit.com/r/zinetwork_org"
+     ],
+     "technical_doc": [
+      "https://docs.zi-network.org/"
+     ],
+     "source_code": [
+      "https://github.com/zi-network-org/zi-contract/blob/main/contracts/ZiNetwork.sol"
+     ],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0xe2bea82633a91552471e4b837b7694911d9daf3a"
+    },
+    "date_added": "2023-05-29T04:02:26.000Z",
+    "twitter_username": "zinetwork_org",
+    "is_hidden": 0,
+    "date_launched": "2023-05-19T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0xe2bea82633a91552471e4b837b7694911d9daf3a",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 500000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26096": {
+    "id": 26096,
+    "name": "DEEZ NUTS",
+    "symbol": "NUTS",
+    "category": "token",
+    "slug": "deez-nuts-token",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26096.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://deeznutscoin.org/"
+     ],
+     "twitter": [
+      "https://twitter.com/DeezNuts_Coin?s=20"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/deeznutscoinerc"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://etherscan.io/token/0x77ec552fc7a4ee8dc0dab0354ac10beaf9a32e6f"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1027",
+     "name": "Ethereum",
+     "symbol": "ETH",
+     "slug": "ethereum",
+     "token_address": "0x77ec552Fc7a4EE8DC0dAb0354AC10bEAf9a32e6F"
+    },
+    "date_added": "2023-05-29T04:04:13.000Z",
+    "twitter_username": "DeezNuts_Coin?s=20",
+    "is_hidden": 0,
+    "date_launched": "2023-05-25T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0x77ec552Fc7a4EE8DC0dAb0354AC10bEAf9a32e6F",
+      "platform": {
+       "name": "Ethereum",
+       "coin": {
+        "id": "1027",
+        "name": "Ethereum",
+        "symbol": "ETH",
+        "slug": "ethereum"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 100000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26101": {
+    "id": 26101,
+    "name": "The Flash",
+    "symbol": "FLASH",
+    "category": "token",
+    "slug": "the-flash",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26101.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "http://theflash.finance"
+     ],
+     "twitter": [
+      "https://twitter.com/theflashbsc?t=rmGxsnxX5cON4zjjDK-BIQ&s=09"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/Theflashbsc",
+      "https://t.me/Theflashbsc"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0x6bcca7d7766c600cc547f007b8c531f6ff00e2c4"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0x6bcca7d7766c600cc547f007b8c531f6ff00e2c4"
+    },
+    "date_added": "2023-05-29T04:07:43.000Z",
+    "twitter_username": "theflashbsc?t=rmGxsnxX5cON4zjjDK-BIQ&s=09",
+    "is_hidden": 0,
+    "date_launched": "2023-05-14T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0x6bcca7d7766c600cc547f007b8c531f6ff00e2c4",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 1000000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26102": {
+    "id": 26102,
+    "name": "Maxx BSC",
+    "symbol": "MAXX",
+    "category": "token",
+    "slug": "maxx-chain",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26102.png",
+    "subreddit": "MaxxChain",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://www.maxxchain.org"
+     ],
+     "twitter": [
+      "https://twitter.com/Maxx_Chain"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/MaxxChain",
+      "https://discord.gg/9eTHAGkBMU"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0x3e61c7fb137765e7cfcc4399d2d7d5bc1838d6b1"
+     ],
+     "reddit": [
+      "https://reddit.com/r/MaxxChain"
+     ],
+     "technical_doc": [
+      "https://www.maxxchain.org/maxx-token-whitepaper"
+     ],
+     "source_code": [
+      "https://github.com/maxxchain"
+     ],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0x3e61c7fb137765e7cfcc4399d2d7d5bc1838d6b1"
+    },
+    "date_added": "2023-05-29T04:10:26.000Z",
+    "twitter_username": "Maxx_Chain",
+    "is_hidden": 0,
+    "date_launched": "2023-04-10T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0x3e61c7fb137765e7cfcc4399d2d7d5bc1838d6b1",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 701885442,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26108": {
+    "id": 26108,
+    "name": "Get Money Token",
+    "symbol": "GMTKN",
+    "category": "token",
+    "slug": "get-money-token",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26108.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://getmoneytoken.xyz"
+     ],
+     "twitter": [
+      "https://twitter.com/GetMoneyToken"
+     ],
+     "message_board": [
+      "https://getmoneytoken.medium.com/"
+     ],
+     "chat": [
+      "https://t.me/gmtkn"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0x3e0ad9060782351da599a352d482afd306d966f7",
+      "https://explorer.bitquery.io/bsc/token/0x3e0ad9060782351da599a352d482afd306d966f7"
+     ],
+     "reddit": [],
+     "technical_doc": [
+      "https://getmoneytoken.medium.com/whitepaper-get-money-token-gmtkn-revolutionizing-investments-in-the-binance-smart-chain-cd8b70a02033"
+     ],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0x3e0ad9060782351da599a352d482afd306d966f7"
+    },
+    "date_added": "2023-05-29T04:27:42.000Z",
+    "twitter_username": "GetMoneyToken",
+    "is_hidden": 0,
+    "date_launched": "2023-05-02T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0x3e0ad9060782351da599a352d482afd306d966f7",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 1000000000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26109": {
+    "id": 26109,
+    "name": "WojakInu",
+    "symbol": "WOJAKINU",
+    "category": "token",
+    "slug": "wojakinu",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26109.png",
+    "subreddit": "",
+    "notice": "According to [Gopluslabs](https://gopluslabs.io/token-security/1/0xd48312d9fc27572c7592d8c697a368b2d5bfe873), smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution while trading and always [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": [
+     "memes"
+    ],
+    "tag-names": [
+     "Memes"
+    ],
+    "tag-groups": [
+     "INDUSTRY"
+    ],
+    "urls": {
+     "website": [
+      "https://wojakinu.com/"
+     ],
+     "twitter": [
+      "https://twitter.com/wojakinucoineth"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/wojakinucoineth"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://etherscan.io/token/0xd48312d9fc27572c7592d8c697a368b2d5bfe873"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [
+      "https://github.com/solidproof/projects/blob/main/WokjaInu/SmartContract_Audit_Solidproof_WojakInu.pdf"
+     ],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1027",
+     "name": "Ethereum",
+     "symbol": "ETH",
+     "slug": "ethereum",
+     "token_address": "0xd48312d9fc27572c7592d8c697a368b2d5bfe873"
+    },
+    "date_added": "2023-05-29T04:28:16.000Z",
+    "twitter_username": "wojakinucoineth",
+    "is_hidden": 0,
+    "date_launched": "2023-04-19T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0xd48312d9fc27572c7592d8c697a368b2d5bfe873",
+      "platform": {
+       "name": "Ethereum",
+       "coin": {
+        "id": "1027",
+        "name": "Ethereum",
+        "symbol": "ETH",
+        "slug": "ethereum"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 420000000000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26110": {
+    "id": 26110,
+    "name": "\u307a\u307a",
+    "symbol": "\u307a\u307a",
+    "category": "token",
+    "slug": "pepe-eth",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26110.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://pepe.site/"
+     ],
+     "twitter": [
+      "https://twitter.com/pepeETHpepe"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/pepecoinethpepe"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://etherscan.io/token/0xb2c693086e98b5875ed0fd179783f5df8ba9a839"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1027",
+     "name": "Ethereum",
+     "symbol": "ETH",
+     "slug": "ethereum",
+     "token_address": "0xb2c693086e98b5875Ed0fD179783f5DF8bA9A839"
+    },
+    "date_added": "2023-05-29T04:30:32.000Z",
+    "twitter_username": "pepeETHpepe",
+    "is_hidden": 0,
+    "date_launched": "2023-05-06T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0xb2c693086e98b5875Ed0fD179783f5DF8bA9A839",
+      "platform": {
+       "name": "Ethereum",
+       "coin": {
+        "id": "1027",
+        "name": "Ethereum",
+        "symbol": "ETH",
+        "slug": "ethereum"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 420690000000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26111": {
+    "id": 26111,
+    "name": "BongoCat",
+    "symbol": "BCAT",
+    "category": "token",
+    "slug": "bongocat-token",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26111.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://bongocat.vip/"
+     ],
+     "twitter": [
+      "https://twitter.com/BongoCatCoinBSC"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/BongoCatCoinPortal"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0xd6731bd33521f5bcfd9380075e6888e7a85852d6"
+     ],
+     "reddit": [],
+     "technical_doc": [
+      "https://bongocat.gitbook.io/docs/"
+     ],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0xD6731bd33521F5bCfD9380075E6888E7a85852d6"
+    },
+    "date_added": "2023-05-29T04:31:10.000Z",
+    "twitter_username": "BongoCatCoinBSC",
+    "is_hidden": 0,
+    "date_launched": "2023-05-25T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0xD6731bd33521F5bCfD9380075E6888E7a85852d6",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 1000000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26115": {
+    "id": 26115,
+    "name": "Macro Protocol",
+    "symbol": "MTP",
+    "category": "token",
+    "slug": "macro-protocol",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26115.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://www.macroprotocolmtp.com/"
+     ],
+     "twitter": [
+      "https://twitter.com/macroprotocol"
+     ],
+     "message_board": [
+      "https://bitcointalk.org/macroprotocol"
+     ],
+     "chat": [
+      "https://t.me/macromtp"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://bscscan.com/token/0xB3088F5c7eC3CD2ea2fa85d6e12c60e3A3eCF408",
+      "https://bscscan.com/address/0xB3088F5c7eC3CD2ea2fa85d6e12c60e3A3eCF408"
+     ],
+     "reddit": [],
+     "technical_doc": [
+      "https://www.macroprotocolmtp.com/whitepaper"
+     ],
+     "source_code": [
+      "https://github.com/macroprotocol"
+     ],
+     "announcement": [
+      "https://macroprotocol.com/"
+     ]
+    },
+    "platform": {
+     "id": "1839",
+     "name": "BNB",
+     "symbol": "BNB",
+     "slug": "bnb",
+     "token_address": "0xB3088F5c7eC3CD2ea2fa85d6e12c60e3A3eCF408"
+    },
+    "date_added": "2026-04-13T08:41:43.000Z",
+    "twitter_username": "macroprotocol",
+    "is_hidden": 0,
+    "date_launched": "2026-04-13T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0xB3088F5c7eC3CD2ea2fa85d6e12c60e3A3eCF408",
+      "platform": {
+       "name": "BNB Smart Chain (BEP20)",
+       "coin": {
+        "id": "1839",
+        "name": "BNB",
+        "symbol": "BNB",
+        "slug": "bnb"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 911494080,
+    "self_reported_tags": [
+     "Marketing",
+     "DeFi",
+     "Payments",
+     "Web3",
+     "BNB Chain Ecosystem"
+    ],
+    "infinite_supply": false,
+    "status": "inactive"
+   },
+   "26116": {
+    "id": 26116,
+    "name": "REIMBURSE",
+    "symbol": "RMB",
+    "category": "token",
+    "slug": "reimburse",
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/26116.png",
+    "subreddit": "",
+    "notice": "Smart contract of the following asset can be modified by the contract creator (for example: disable selling, change fees, mint new tokens, or transfer tokens). Please exercise caution before taking any action and [DYOR](https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria).",
+    "tags": null,
+    "tag-names": null,
+    "tag-groups": null,
+    "urls": {
+     "website": [
+      "https://www.reimbursecoin.org"
+     ],
+     "twitter": [
+      "https://twitter.com/REIMBURSE_ETH"
+     ],
+     "message_board": [],
+     "chat": [
+      "https://t.me/+eYa_Xm3ZfOQ2ZjRl"
+     ],
+     "facebook": [],
+     "explorer": [
+      "https://etherscan.io/token/0xe8aba25a1a6583717524a7553351ccb3aa07f749"
+     ],
+     "reddit": [],
+     "technical_doc": [],
+     "source_code": [],
+     "announcement": []
+    },
+    "platform": {
+     "id": "1027",
+     "name": "Ethereum",
+     "symbol": "ETH",
+     "slug": "ethereum",
+     "token_address": "0xE8aBa25A1A6583717524a7553351Ccb3aa07f749"
+    },
+    "date_added": "2023-05-29T04:34:34.000Z",
+    "twitter_username": "REIMBURSE_ETH",
+    "is_hidden": 0,
+    "date_launched": "2023-05-25T00:00:00.000Z",
+    "contract_address": [
+     {
+      "contract_address": "0xE8aBa25A1A6583717524a7553351Ccb3aa07f749",
+      "platform": {
+       "name": "Ethereum",
+       "coin": {
+        "id": "1027",
+        "name": "Ethereum",
+        "symbol": "ETH",
+        "slug": "ethereum"
+       }
+      }
+     }
+    ],
+    "self_reported_circulating_supply": 100000000,
+    "infinite_supply": false,
+    "status": "inactive"
+   }
+  },
+  "status": {
+   "timestamp": "2026-12-06T22:43:24.069Z",
+   "error_code": 0,
+   "error_message": null,
+   "elapsed": 45,
+   "credit_count": 2,
+   "notice": null
+  }
+ }
+}
