@@ -1,0 +1,14 @@
+{
+  "_doc": "Hand-verified ticker migrations / rebrands that received a new CoinMarketCap ID. Ids were resolved against /v1/cryptocurrency/map (slug + status) on 2026-12-06. classification: benign_migration => the old ID is censored at its last data point (not a death) when 'Exclude verified migrations' is ON; collapse_relaunch => a real death even though a successor exists.",
+  "migrations": [
+    {"from_id": 3890, "from_slug": "polygon", "from_symbol": "MATIC", "to_id": 28321, "to_slug": "polygon-ecosystem-token", "to_symbol": "POL", "classification": "benign_migration", "reason": "Polygon MATIC -> POL token upgrade (1:1), Sept 2024"},
+    {"from_id": 2239, "from_slug": "aave-old", "from_symbol": "LEND", "to_id": 7278, "to_slug": "aave", "to_symbol": "AAVE", "classification": "benign_migration", "reason": "Aave LEND -> AAVE migration (100:1), Oct 2020"},
+    {"from_id": 1904, "from_slug": "vechainold", "from_symbol": "VEN", "to_id": 3077, "to_slug": "vechain", "to_symbol": "VET", "classification": "benign_migration", "reason": "VeChain ERC-20 VEN -> mainnet VET swap, July 2018"},
+    {"from_id": 3513, "from_slug": "fantom", "from_symbol": "FTM", "to_id": 32684, "to_slug": "sonic", "to_symbol": "S", "classification": "benign_migration", "reason": "Fantom FTM -> Sonic S upgrade (1:1), 2025"},
+    {"from_id": 1776, "from_slug": "crypto-com", "from_symbol": "MCO", "to_id": 3635, "to_slug": "cronos", "to_symbol": "CRO", "classification": "benign_migration", "reason": "Crypto.com MCO -> CRO swap programme, 2020"}
+  ],
+  "known_collapses": [
+    {"id": 1513, "slug": "bitconnect", "symbol": "BCC", "classification": "collapse", "reason": "BitConnect Ponzi collapse, Jan 2018"},
+    {"id": 1229, "slug": "digixdao", "symbol": "DGD", "classification": "discontinued", "reason": "DigixDAO dissolved, 2020"}
+  ]
+}

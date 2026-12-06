@@ -1,0 +1,10 @@
+{
+  "_doc": "Core Crypto mode excludes assets whose survival is not a crypto-project survival question: fiat-backed stablecoins, wrapped / bridged representations, liquid-staking derivatives and tokenized TradFi instruments. Matched on /v2/cryptocurrency/info tags plus this manual id list. Failed algorithmic stablecoins (e.g. UST/USTC) are kept in 'All assets' mode.",
+  "tags": [
+    "stablecoin", "fiat-stablecoin", "usd-stablecoin", "eur-stablecoin", "asset-backed-stablecoin",
+    "wrapped-tokens", "bridged-tokens", "liquid-staking-derivatives", "liquid-staking-tokens", "liquid-restaking-tokens",
+    "tokenized-stock", "tokenized-stocks", "tokenized-etf", "tokenized-gold", "tokenized-commodities", "tokenized-treasury-bills", "xstocks-ecosystem", "ondo-tokenized-stocks"
+  ],
+  "ids": [825, 3408, 4943, 4687, 3330, 3717, 8085],
+  "name_patterns": ["tokenized stock", "tokenized etf", "^wrapped ", "bridged ", "\\(wormhole\\)"]
+}
