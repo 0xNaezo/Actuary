@@ -40,7 +40,7 @@ export function TelemetryRibbon({ summary }: { summary: Summary | null }) {
           note: live ? "Fetched through the server-side keyless proxy /api/cmc/live-ticker (cached 120 s). No API key is used." : "The anonymous keyless pool did not answer; showing the frozen dataset snapshot.",
         })
       }
-      className="num block w-full overflow-x-auto whitespace-nowrap bg-ink px-4 py-1.5 text-left text-[11px] tracking-wide text-paper/90 hover:text-paper"
+      className="num block w-full max-w-full overflow-hidden text-ellipsis whitespace-nowrap bg-ink px-4 py-1.5 text-left text-[11px] tracking-wide text-paper/90 hover:text-paper"
       aria-label="Live CoinMarketCap telemetry"
     >
       <span className={`mr-2 inline-block h-1.5 w-1.5 rounded-full align-middle ${live ? "live-dot bg-[#6fd3a6]" : "bg-ochre"}`} />

@@ -28,9 +28,12 @@ from ..config import (
 )
 
 PLATFORMS = ["Ethereum", "BNB", "Solana", "Base", "Other"]  # reference group: Native
-UNIVERSE_COVARIATES = ["is_token", "infinite_supply", "is_mineable", "boom_birth", "lull_birth"] + [f"platform_{p}" for p in PLATFORMS]
+# infinite_supply is deliberately absent: CMC keeps the flag up to date only for live listings (it is
+# False for ~99.8% of dead coins in every vintage, even with max_supply null), so it would leak the
+# outcome into the model. See docs/api-feedback.md A9.
+UNIVERSE_COVARIATES = ["is_token", "is_mineable", "boom_birth", "lull_birth"] + [f"platform_{p}" for p in PLATFORMS]
 SNAPSHOT_COVARIATES = [
-    "log_entry_rank", "is_token", "infinite_supply", "is_mineable", "birth_euphoria", "birth_winter",
+    "log_entry_rank", "is_token", "is_mineable", "birth_euphoria", "birth_winter",
     "log_pairs_entry", "log_turnover_entry",
 ] + [f"platform_{p}" for p in PLATFORMS]
 

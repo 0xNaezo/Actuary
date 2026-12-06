@@ -19,9 +19,9 @@ export function MethodologyBar() {
   return (
     <div className="sticky top-0 z-40 border-b border-ink bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
       <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-5 gap-y-2 px-4 py-2 md:px-8">
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 max-w-full items-center gap-2">
           <span className="kicker">Death</span>
-          <div className="seg" role="group" aria-label="Death definition">
+          <div className="seg max-w-full overflow-x-auto" role="group" aria-label="Death definition">
             {DEATH_DEFS.map((d) => {
               const ok = optionAvailable(summary, state, { def: d.id });
               return (
@@ -32,9 +32,9 @@ export function MethodologyBar() {
             })}
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 max-w-full items-center gap-2">
           <span className="kicker">Universe</span>
-          <div className="seg" role="group" aria-label="Universe">
+          <div className="seg max-w-full overflow-x-auto" role="group" aria-label="Universe">
             {SCOPES.map((s) => {
               const ok = optionAvailable(summary, state, { scope: s.id });
               return (

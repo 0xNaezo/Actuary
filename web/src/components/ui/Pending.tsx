@@ -16,7 +16,7 @@ export function Pending({ title = "Pending Startup backfill", unlockedBy, childr
           {unlockedBy && unlockedBy.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {unlockedBy.map((e) => (
-                <code key={e} className="num border border-rule bg-card px-1.5 py-0.5 text-[11px]">
+                <code key={e} className="num max-w-full border border-rule bg-card px-1.5 py-0.5 text-[11px] [overflow-wrap:anywhere]">
                   {e}
                 </code>
               ))}

@@ -16,7 +16,6 @@ import pandas as pd
 UNIVERSE_FEATURES = [
     ("birth_year", "Birth year", 1.0),
     ("is_token", "Token vs coin", 1.5),
-    ("infinite_supply", "Infinite supply", 0.5),
     ("is_mineable", "Mineable", 1.0),
     ("boom_index", "Listing-boom index at birth", 1.0),
     ("platform_Ethereum", "Ethereum", 0.75),

@@ -58,7 +58,7 @@ export default function JudgePage() {
   const d: JudgeData = {
     headlineKey: summary?.headline_key ?? null,
     head: summary ? (summary.variants[summary.headline_key] ?? null) : null,
-    universe: summary ? { total: summary.universe.total, inactive: summary.universe.inactive, first_listing: summary.universe.first_listing } : null,
+    universe: summary ? { total: summary.universe.total, dead: summary.universe.dead_with_death_date ?? summary.universe.inactive + summary.universe.untracked, first_listing: summary.universe.first_listing } : null,
     freezeDate: summary?.freeze_date ?? null,
     datasetHash: summary?.dataset_sha256 ?? null,
     cohort: cohortFate(bump),

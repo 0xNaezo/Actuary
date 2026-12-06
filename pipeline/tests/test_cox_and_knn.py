@@ -58,6 +58,11 @@ def test_temporal_validation_concordance_direction():
     assert res is not None
     assert res["c_index"] > 0.55  # higher hazard must rank as shorter life
     assert res["brier_3y"] <= res["brier_3y_null"] + 1e-6
+    q = res["risk_quintiles"]
+    assert [x["quintile"] for x in q] == [1, 2, 3, 4, 5]
+    assert q[0]["observed"] > q[-1]["observed"]  # lowest predicted risk survives best
+    assert q[0]["predicted"] > q[-1]["predicted"]
+    assert 0 <= res["s_test_predicted_mean"] <= 1 and 0 <= res["s_train"] <= 1
 
 
 def test_temporal_validation_no_lookahead():

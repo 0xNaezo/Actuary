@@ -8,8 +8,9 @@ import { COLORS } from "./Axis";
 export function CoxForestPlot({ covariates }: { covariates: CoxCovariate[] }) {
   const { ref, width } = useWidth();
   const rowH = 30;
-  const labelW = Math.min(240, Math.max(150, width * 0.34));
-  const statW = width < 520 ? 0 : 150;
+  const statW = width < 620 ? 0 : 150;
+  const labelW = Math.min(250, Math.max(140, (width - statW) * 0.46));
+  const maxChars = Math.max(12, Math.floor((labelW - 16) / 6.4)); // ~6.4 px per character at 12px
   const m = { t: 24, b: 30 };
   const plotW = Math.max(140, width - labelW - statW - 12);
   const lo = Math.min(0.5, ...covariates.map((c) => c.hr_lo));
@@ -44,8 +45,9 @@ export function CoxForestPlot({ covariates }: { covariates: CoxCovariate[] }) {
             return (
               <g key={c.name}>
                 {i % 2 === 0 && <rect x={-labelW} y={i * rowH} width={width} height={rowH} fill="#faf8f3" />}
-                <text x={-10} y={cy} dy="0.32em" textAnchor="end" style={{ fontSize: 12.5, fill: COLORS.ink }}>
-                  {c.label.length > 34 ? c.label.slice(0, 33) + "…" : c.label}
+                <text x={-10} y={cy} dy="0.32em" textAnchor="end" style={{ fontSize: 12, fill: COLORS.ink }}>
+                  <title>{c.label}</title>
+                  {c.label.length > maxChars ? c.label.slice(0, maxChars - 1) + "…" : c.label}
                 </text>
                 <line x1={x(Math.max(x.domain()[0], c.hr_lo))} x2={x(Math.min(x.domain()[1], c.hr_hi))} y1={cy} y2={cy} stroke={color} strokeWidth={2} />
                 <rect x={x(c.hr) - 4.5} y={cy - 4.5} width={9} height={9} fill={sig ? color : "#fff"} stroke={color} strokeWidth={1.5} />

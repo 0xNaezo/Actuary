@@ -89,13 +89,27 @@ Epanechnikov kernel (bandwidth 0.5 years, renormalised near age 0) with a log-sc
 * Log-rank tests across regimes and vintages.
 * **Cox PH** `h(t | x) = h_0(t) exp(beta' x)` (lifelines, ridge penalty 0.01), covariates measured
   at entry only. Universe model: token vs native coin, platform group (Ethereum, BNB, Solana, Base,
-  Other vs native), infinite supply, mineable, boom/lull birth. Snapshots model adds log entry
-  rank, log(1 + pairs), log turnover (winsorised 1–99%) and Euphoria/Winter birth. Schoenfeld
-  residual tests (rank time transform) are reported per covariate.
+  Other vs native), mineable, boom/lull birth. Snapshots model adds log entry rank,
+  log(1 + pairs), log turnover (`ln(1e-6 + volume/market cap)` clipped to [-14, 3]) and
+  Euphoria/Winter birth. Schoenfeld residual tests (rank time transform) are reported per covariate.
+* **Excluded on purpose: `infinite_supply`.** CMC keeps this flag current only for live listings.
+  In every listing year 2013–2023 it is True for 1.8–10.3% of living coins and at most 0.1% of dead ones,
+  and 10,802 dead coins report `infinite_supply: false` next to `max_supply: null`. As a covariate
+  it "predicts" survival only because the outcome wrote it (hazard ratio 0.17 when included), so
+  the models and the dead-twin index leave it out (API feedback A9).
 * **Temporal validation**: fit on entries up to 2021-12-31 with follow-up truncated at that cutoff
   (no information from the test period), then score entries from 2022-01-01 to 2023-11-30:
   Harrell's C-index (higher risk must mean shorter life) and the Brier score of 3-year survival
-  against the Kaplan–Meier null model.
+  against the Kaplan–Meier null model. Calibration is reported separately: observed 3-year
+  survival of the test cohort vs the level implied by pre-cutoff history, and observed survival by
+  quintile of predicted risk.
+* **What the validation shows (keyless data, 6 December 2026).** The ranking transfers: C = 0.57,
+  and the safest fifth of 2022–23 listings had 28% alive after 3 years against 8% for the riskiest
+  fifth. The level does not: history up to 2021 implied 46% 3-year survival, and the 2022–23 cohort
+  managed 18.5%. The plain life table trained on the same data misses by the same amount, and the
+  Brier score of the model (0.245) is no better than the table's (0.225). Adding birth year as a
+  covariate does not fix it out of sample (0.250). Certificate odds are therefore relative to the
+  full 2013–2026 table and likely optimistic for recent listings; the certificate says so.
 
 The certificate for an asset of age a with covariates x uses
 `P(survive Delta) = (S_0(a + Delta) / S_0(a))^{exp(beta'(x - xbar))}` from the Breslow baseline.
@@ -130,8 +144,8 @@ today's Top-20 projected back in time. Equal and cap weights; CAGR premium in pe
 
 ## 9. Dead twins
 
-* Universe tier: the birth profile of every dead asset (birth year, token, infinite supply,
-  mineable, boom index, platform) as robust-standardised features (median / IQR). Only dead assets
+* Universe tier: the birth profile of every dead asset (birth year, token, mineable, boom index,
+  platform) as robust-standardised features (median / IQR). Only dead assets
   that outlived the query asset's current age are candidates.
 * Snapshots tier: dynamic profiles of dead assets observed at half-year ages (log rank, log market
   cap, log turnover, log pairs, token, birth cycle ratio). Candidates are observations within
@@ -160,5 +174,11 @@ says so.
   Assets listed late look younger than they are, which lowers early-age mortality.
 * **Migrations.** The curated registry is short. The automatic matcher needs both a migration
   notice and a successor, so unannounced rebrands still count as deaths unless `m1` catches them.
+* **Bulk status changes.** Death dates cluster: on 10 days CMC stopped tracking 100 or more assets
+  at once (2,349 of 26,805 deaths; 614 on 2021-10-11 alone). These are clean-ups of the registry,
+  so a death date is when CMC gave up on an asset, which can lag its economic end.
+* **Vintage drift.** Recent vintages die faster than older ones (3-year survival 62% for 2018
+  listings, 15% for 2023). A model fitted on the whole history averages over this drift (see the
+  temporal validation in §5).
 * **Independence.** Confidence intervals treat assets as independent. Correlated deaths in
   crypto winters make true uncertainty wider than shown.

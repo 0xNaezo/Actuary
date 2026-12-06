@@ -139,6 +139,9 @@
     margin: 0.8em 0 1.2em;
     font-size: 13px;
     width: 100%;
+    /* wide tables scroll inside the article instead of widening the page on phones */
+    display: block;
+    overflow-x: auto;
   }
   .md th,
   .md td {
@@ -200,6 +203,11 @@
   .seg {
     display: inline-flex;
     border: 1px solid var(--color-ink);
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .seg button {
+    flex-shrink: 0;
   }
   .seg button {
     font-family: var(--font-mono);

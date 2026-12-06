@@ -21,7 +21,7 @@ export function Section({ id, number, kicker, title, dek, children, aside }: { i
 
 export function Panel({ title, children, footer, className = "" }: { title?: ReactNode; children: ReactNode; footer?: ReactNode; className?: string }) {
   return (
-    <div className={`card p-4 md:p-5 ${className}`}>
+    <div className={`card min-w-0 p-4 md:p-5 ${className}`}>
       {title && <div className="mb-3 flex flex-wrap items-center justify-between gap-2">{title}</div>}
       {children}
       {footer && <div className="mt-3 border-t border-rule pt-2 text-xs text-ink-2">{footer}</div>}

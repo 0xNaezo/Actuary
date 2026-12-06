@@ -26,7 +26,7 @@ export function CertificateApp({ initialId, cox, lindy, initialTab = "single" }:
   };
   return (
     <div>
-      <div className="seg mb-5" role="tablist">
+      <div className="seg mb-5 max-w-full overflow-x-auto" role="tablist">
         <button role="tab" aria-pressed={tab === "single"} aria-selected={tab === "single"} onClick={() => setTab("single")}>
           Single-asset certificate
         </button>
@@ -35,7 +35,7 @@ export function CertificateApp({ initialId, cox, lindy, initialTab = "single" }:
         </button>
       </div>
       {tab === "single" ? (
-        <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
+        <div className="grid gap-6 lg:grid-cols-[300px_1fr] [&>*]:min-w-0">
           <aside className="space-y-4">
             <div>
               <div className="kicker mb-1">Any coin listed on CoinMarketCap</div>

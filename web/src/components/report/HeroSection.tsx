@@ -45,7 +45,7 @@ export function HeroSection({ summary, bump }: { summary: Summary; bump: BC | nu
             How long does a cryptocurrency <em className="text-vermilion">live</em>?
           </h1>
           <p className="prose-ledger mt-4 max-w-2xl text-ink-2">
-            We ran {fmtInt(summary.universe.total)} CoinMarketCap listings — {fmtInt(summary.universe.inactive)} of them now inactive — through the mathematics insurers use for human mortality: Kaplan–Meier life tables, a Weibull test of the Lindy effect and Cox
+            We ran {fmtInt(summary.universe.total)} CoinMarketCap listings — {fmtInt(summary.universe.dead_with_death_date ?? summary.universe.inactive + summary.universe.untracked)} of them already dead — through the mathematics insurers use for human mortality: Kaplan–Meier life tables, a Weibull test of the Lindy effect and Cox
             proportional hazards. {verdict.sentence}
           </p>
           <div className="mt-2 text-[12px] text-ink-3">
@@ -61,7 +61,7 @@ export function HeroSection({ summary, bump }: { summary: Summary; bump: BC | nu
               <span className="ml-1 text-2xl text-ink-2">yrs</span>
             </div>
             <div className="num mt-1 text-[11.5px] text-ink-2">
-              95% CI {v.median_ci[0] !== null ? v.median_ci[0].toFixed(1) : "—"}–{v.median_ci[1] !== null ? v.median_ci[1].toFixed(1) : "not reached"}
+              95% CI {v.median_ci[0] !== null ? v.median_ci[0].toFixed(2) : "—"}–{v.median_ci[1] !== null ? v.median_ci[1].toFixed(2) : "not reached"}
             </div>
             {v.median_years === null && <div className="mt-1 text-[11.5px] text-ink-2">Median not reached; restricted mean over 10 yrs: {v.rmst10.toFixed(1)} yrs</div>}
             <div className="mt-2">
@@ -103,7 +103,7 @@ export function HeroSection({ summary, bump }: { summary: Summary; bump: BC | nu
       {summary.findings.length > 0 && (
         <ol className="mt-10 grid gap-px border border-rule bg-rule md:grid-cols-3">
           {summary.findings.slice(0, 6).map((f, i) => (
-            <li key={f.id} className="bg-card p-4">
+            <li key={f.id} className="min-w-0 bg-card p-4 [overflow-wrap:anywhere]">
               <div className="kicker">
                 <span className="text-vermilion">{String(i + 1).padStart(2, "0")}</span> · {f.title}
               </div>
