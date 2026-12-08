@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { interpolateRgbBasis } from "d3-interpolate";
 import type { CohortHeatmap as CH } from "@/lib/types";
+import { fmtInt } from "@/lib/format";
 
 type V = CH["variants"][string];
 
@@ -40,7 +41,7 @@ export function CohortHeatmap({ v, onSelect, selected }: { v: V; onSelect?: (yea
                 <span className="num mr-2 font-medium">{r.year}</span>
                 {r.regime && <span className={`num px-1 py-[1px] text-[11px] uppercase tracking-wider ${REGIME_STYLE[r.regime] ?? "bg-paper-deep"}`}>{r.regime}</span>}
               </td>
-              <td className="num px-1 text-right text-ink-2">{r.n.toLocaleString()}</td>
+              <td className="num px-1 text-right text-ink-2">{fmtInt(r.n)}</td>
               {r.retention.map((val, i) => (
                 <td
                   key={i}

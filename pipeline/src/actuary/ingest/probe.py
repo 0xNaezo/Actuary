@@ -1,4 +1,4 @@
-"""Day-0 preflight (spec section 5): five hypotheses checked on the live API for < 20 credits.
+"""Day-0 preflight: five hypotheses checked on the live API for < 20 credits.
 
 A. Dead ids are present in historical snapshots (survivorship-free archive).
 B. /v2/cryptocurrency/info returns notice/date_launched/tags for inactive ids.

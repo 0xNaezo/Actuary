@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { CoxModel, LindyWeibull } from "@/lib/types";
+import type { CoxModel } from "@/lib/types";
 import { useBundle } from "@/lib/useBundle";
 import { CoinSearch } from "./CoinSearch";
 import { CertificateCard } from "./CertificateCard";
@@ -16,7 +16,7 @@ const QUICK: [number, string][] = [
   [1, "BTC"],
 ];
 
-export function CertificateApp({ initialId, cox, lindy, initialTab = "single" }: { initialId: number; cox: CoxModel | null; lindy: LindyWeibull | null; initialTab?: "single" | "portfolio" }) {
+export function CertificateApp({ initialId, cox, initialTab = "single" }: { initialId: number; cox: CoxModel | null; initialTab?: "single" | "portfolio" }) {
   const [tab, setTab] = useState<"single" | "portfolio">(initialTab);
   const [id, setId] = useState(initialId);
   const { data: knn } = useBundle("knn_dead_twins");
@@ -56,10 +56,10 @@ export function CertificateApp({ initialId, cox, lindy, initialTab = "single" }:
               <code className="num">cox_model.json</code>. Not investment advice.
             </div>
           </aside>
-          <CertificateCard key={id} id={id} cox={cox} lindy={lindy} knn={knn} />
+          <CertificateCard key={id} id={id} cox={cox} knn={knn} />
         </div>
       ) : (
-        <PortfolioBuilder cox={cox} lindy={lindy} />
+        <PortfolioBuilder cox={cox} />
       )}
     </div>
   );

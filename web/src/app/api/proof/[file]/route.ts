@@ -3,6 +3,8 @@ import path from "node:path";
 import { docsDir, listProofFiles } from "@/lib/data";
 
 export const dynamic = "force-static";
+// only committed receipts exist; any other name is a plain 404, never rendered and cached
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   const files = listProofFiles();

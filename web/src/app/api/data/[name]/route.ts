@@ -1,6 +1,8 @@
 import { BUNDLE_NAMES, bundleRawText, isBundleName } from "@/lib/data";
 
 export const dynamic = "force-static";
+// only the bundles listed below exist; any other name is a plain 404, never rendered and cached
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return BUNDLE_NAMES.map((name) => ({ name }));

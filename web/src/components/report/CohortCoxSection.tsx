@@ -60,7 +60,7 @@ export function VintageSection({ summary, heatmap }: { summary: Summary; heatmap
         <CohortHeatmap v={hv.value} onSelect={setSel} selected={sel} />
         {selRow && (
           <p className="mt-3 border-t border-rule pt-2 text-[14px]">
-            <strong className="num">{selRow.year}</strong>: {selRow.n.toLocaleString()} coins listed, {selRow.deaths.toLocaleString()} dead so far.
+            <strong className="num">{selRow.year}</strong>: {fmtInt(selRow.n)} coins listed, {fmtInt(selRow.deaths)} dead so far.
             {selRow.retention[0] !== null && <> After one year {fmtPct(selRow.retention[0])} were alive</>}
             {known.length > 2 && (
               <>

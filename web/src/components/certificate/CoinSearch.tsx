@@ -12,8 +12,9 @@ export interface CoinHit {
   active: boolean;
 }
 
-export function useDirectory() {
-  const { data, loading } = useBundle("coin_directory");
+/** The 1.8 MB coin directory; pass enabled = false to defer the download until it is needed. */
+export function useDirectory(enabled = true) {
+  const { data, loading } = useBundle("coin_directory", null, enabled);
   const hits = useMemo<CoinHit[]>(() => (data ? data.rows.map((r) => ({ id: r[0], name: r[1], symbol: r[2], slug: r[3], rank: r[4], active: r[5] === 1 })) : []), [data]);
   return { hits, loading, byId: useMemo(() => new Map(hits.map((h) => [h.id, h])), [hits]) };
 }
@@ -41,7 +42,9 @@ export function searchCoins(all: CoinHit[], q: string, limit = 8): CoinHit[] {
 }
 
 export function CoinSearch({ onPick, placeholder = "Name, ticker or CMC ID", autoFocus = false, id }: { onPick: (h: CoinHit) => void; placeholder?: string; autoFocus?: boolean; id?: string }) {
-  const { hits, loading } = useDirectory();
+  // fetch the directory on first interaction, not on page load
+  const [armed, setArmed] = useState(autoFocus);
+  const { hits, loading } = useDirectory(armed);
   const [q, setQ] = useState("");
   const [hi, setHi] = useState(0);
   const results = useMemo(() => searchCoins(hits, q), [hits, q]);
@@ -57,8 +60,11 @@ export function CoinSearch({ onPick, placeholder = "Name, ticker or CMC ID", aut
         id={id}
         value={q}
         autoFocus={autoFocus}
-        placeholder={loading ? "Loading coin directory…" : placeholder}
+        placeholder={armed && loading ? "Loading coin directory…" : placeholder}
+        onFocus={() => setArmed(true)}
+        onPointerEnter={() => setArmed(true)}
         onChange={(e) => {
+          setArmed(true);
           setQ(e.target.value);
           setHi(0);
         }}

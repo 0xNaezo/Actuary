@@ -11,7 +11,8 @@ export function useWidth<T extends HTMLElement = HTMLDivElement>(fallback = 720)
     if (!el) return;
     const ro = new ResizeObserver((entries) => {
       const w = entries[0]?.contentRect.width;
-      if (w && Math.abs(w - width) > 1) setWidth(Math.floor(w));
+      // functional update: compare with the current width, not the one captured on mount
+      if (w) setWidth((prev) => (Math.abs(w - prev) > 1 ? Math.floor(w) : prev));
     });
     ro.observe(el);
     setWidth(Math.floor(el.getBoundingClientRect().width) || fallback);

@@ -57,8 +57,8 @@ export function ZombieSection({ pre }: { pre: PreDelisting | null }) {
           title={<div className="kicker">Market pairs in the year before death</div>}
           footer={
             <div className="flex flex-wrap gap-3">
-              <LegendSwatch color={COLORS.red} label={`dying coins, median (n=${es.n_dead.toLocaleString()})`} />
-              <LegendSwatch color={COLORS.green} label={`survivors of the same rank (n=${es.n_control.toLocaleString()})`} dashed />
+              <LegendSwatch color={COLORS.red} label={`dying coins, median (n=${fmtInt(es.n_dead)})`} />
+              <LegendSwatch color={COLORS.green} label={`survivors of the same rank (n=${fmtInt(es.n_control)})`} dashed />
             </div>
           }
         >

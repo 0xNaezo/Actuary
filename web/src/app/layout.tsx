@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Actuary: life expectancy for cryptocurrencies", template: "%s · Actuary" },
   description:
-    "How long does a cryptocurrency live? Life tables for 39,420 coins from the CoinMarketCap archive, dead ones included, plus a survival certificate for any coin. Every number traces to a keyless CMC API call.",
-  openGraph: { title: "Half of all cryptocurrencies are dead within 17 months", description: "Life tables for every coin CoinMarketCap ever listed, dead ones included. Check any coin's odds of surviving 1, 3 and 5 years. #BuildwithCMC", type: "website" },
+    "How long does a cryptocurrency live? Life tables built from all 39,420 ids in the CoinMarketCap registry, dead coins included, plus a survival certificate for any coin. Every number traces to a keyless CMC API call.",
+  openGraph: { title: "Half of all cryptocurrencies are dead within 17 months", description: "Life tables for every coin CoinMarketCap ever listed, dead ones included. Check any coin's odds of surviving 1, 3 and 5 years. #BuildwithCMC", type: "website", siteName: "Actuary" },
   twitter: { card: "summary_large_image" },
 };
 

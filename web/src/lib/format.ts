@@ -16,6 +16,14 @@ export function fmtPct(v: number | null | undefined, digits = 1): string {
   return `${(v * 100).toFixed(digits)}%`;
 }
 
+/** A survival probability as a whole percent that never claims certainty: >99% and <1% at the ends. */
+export function fmtOdds(v: number | null | undefined): string {
+  if (!isNum(v)) return NA;
+  if (v >= 0.995) return ">99%";
+  if (v < 0.005) return "<1%";
+  return `${Math.round(v * 100)}%`;
+}
+
 export function fmtYears(v: number | null | undefined, digits = 1): string {
   if (!isNum(v)) return NA;
   return `${v.toFixed(digits)} yrs`;

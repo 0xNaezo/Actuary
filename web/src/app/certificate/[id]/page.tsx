@@ -34,7 +34,7 @@ export default async function CertificateIdPage({ params }: Props) {
     <main className="mx-auto max-w-[1240px] px-4 py-8 md:px-8">
       <h1 className="headline text-[36px] md:text-[48px]">Survival certificate</h1>
       <div className="mt-6">
-        <CertificateApp initialId={n} cox={loadBundle("cox_model")} lindy={loadBundle("lindy_weibull")} />
+        <CertificateApp initialId={n} cox={loadBundle("cox_model")} />
       </div>
     </main>
   );

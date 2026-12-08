@@ -368,7 +368,7 @@ export interface ProvenanceManifest {
     purpose: string;
     tier: "universe" | "snapshots" | "live";
   }[];
-  proofs: { file: string; endpoint: string; params: Record<string, unknown>; sha256: string; status_timestamp: string | null; credit_count: number | null; bytes: number }[];
+  proofs: { file: string; endpoint: string | null; params: Record<string, unknown>; sha256: string; status_timestamp: string | null; credit_count: number | null; bytes: number }[];
   totals: { calls: number; credits: number; errors: Record<string, number> };
   verify: { tests_passed: number | null; manifest_ok: boolean | null; at: string | null };
 }

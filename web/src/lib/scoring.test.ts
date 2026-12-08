@@ -13,6 +13,7 @@ import {
   rawFeature,
   scoreCoin,
   stepAt,
+  tailHazard,
   weightedDistance,
 } from "./scoring";
 
@@ -77,14 +78,27 @@ describe("stepAt", () => {
 describe("baselineAt", () => {
   const m = cox();
   it("does not extrapolate inside the horizon", () => expect(baselineAt(m, 2.5)).toEqual({ s0: 0.8, extrapolated: false }));
-  it("extends the tail with the Weibull hazard and flags it", () => {
-    const wb = { k: 1, lambda: 2 };
-    const r = baselineAt(m, 6, wb);
+  it("continues the baseline's own trailing hazard past the horizon and flags it", () => {
+    // window = min(4, tmax - t0) = 3 years: h = -ln(S0(4) / S0(1)) / 3 = ln(0.9 / 0.5) / 3
+    const h = Math.log(0.9 / 0.5) / 3;
+    expect(tailHazard(m)).toBeCloseTo(h, 12);
+    const r = baselineAt(m, 6);
     expect(r.extrapolated).toBe(true);
-    // S0(4) * exp(-((6/2) - (4/2))) = 0.5 * e^-1
-    expect(r.s0).toBeCloseTo(0.5 * Math.exp(-1), 10);
+    expect(r.s0).toBeCloseTo(0.5 * Math.exp(-h * 2), 12);
   });
-  it("holds flat (flagged) without a Weibull fit", () => expect(baselineAt(m, 10)).toEqual({ s0: 0.5, extrapolated: true }));
+  it("is continuous at the horizon", () => {
+    expect(baselineAt(m, 4).s0).toBe(0.5);
+    expect(baselineAt(m, 4 + 1e-9).s0).toBeCloseTo(0.5, 6);
+  });
+  it("holds flat when the curve shows no deaths in the window", () => {
+    const flat = cox({ baseline: { t: [1, 2, 3, 4], s0: [0.5, 0.5, 0.5, 0.5] } });
+    expect(baselineAt(flat, 10)).toEqual({ s0: 0.5, extrapolated: true });
+  });
+  it("matches the real model's late-life rate, not the population Weibull", () => {
+    // ages 10 -> 14 of the shipped model: S0 0.0375 -> 0.0214, about 0.14 deaths per year
+    const real = cox({ baseline: { t: [0, 10, 13, 14], s0: [1, 0.037549, 0.021418, 0.021418] } });
+    expect(tailHazard(real)).toBeCloseTo(Math.log(0.037549 / 0.021418) / 4, 10);
+  });
 });
 
 describe("conditionalSurvival", () => {
@@ -98,7 +112,7 @@ describe("conditionalSurvival", () => {
     expect(q.p).toBeCloseTo(Math.pow(0.6 / 0.9, 2), 12);
   });
   it("is monotone non-increasing in the horizon and bounded", () => {
-    const qs = conditionalSurvival(m, 0, 0.3, [0, 1, 2, 3, 5], { k: 0.8, lambda: 5 });
+    const qs = conditionalSurvival(m, 0, 0.3, [0, 1, 2, 3, 5]);
     for (let i = 1; i < qs.length; i++) expect(qs[i].p).toBeLessThanOrEqual(qs[i - 1].p + 1e-12);
     for (const q of qs) {
       expect(q.p).toBeGreaterThanOrEqual(0);
@@ -125,6 +139,8 @@ describe("features", () => {
   });
   it("maps platforms to model groups", () => {
     expect(platformGroup("BNB Smart Chain (BEP20)", "token")).toBe("BNB");
+    expect(platformGroup("BNB Beacon Chain (BEP2)", "token")).toBe("BNB");
+    expect(platformGroup("Binance Smart Chain", "token")).toBe("Other");
     expect(platformGroup("Ethereum", "coin")).toBe("Native");
     expect(platformGroup(null, "token")).toBe("Native");
     expect(platformGroup("Polygon", "token", ["Ethereum", "Other"])).toBe("Other");
@@ -156,8 +172,10 @@ describe("features", () => {
   });
   it("scores a coin end to end", () => {
     const m = cox({ covariates: [cov("is_token", 0.3, 0.5)] });
-    const s = scoreCoin(m, coin(), null, new Date("2021-01-01T00:00:00Z"));
+    const s = scoreCoin(m, coin(), new Date("2021-01-01T00:00:00Z"));
     expect(s.age).toBeCloseTo(1.0, 1);
+    expect(s.tmax).toBe(4);
+    expect(s.beyondArchive).toBe(false);
     expect(s.hr).toBeCloseTo(Math.exp(0.15), 10);
     expect(s.quotes.map((q) => q.horizon)).toEqual([1, 3, 5]);
     expect(s.path[0].p).toBeCloseTo(1, 12);
@@ -218,5 +236,14 @@ describe("portfolioQuote", () => {
     expect(q.expectedSurvivors[5]).toBe(0);
     expect(q.pLoseAtLeastOne[5]).toBe(0);
     expect(q.weakest).toBeNull();
+  });
+});
+
+describe("beyond the archive", () => {
+  it("flags coins older than the baseline and still scores their relative risk", () => {
+    const m = cox({ covariates: [cov("is_token", 0.3, 0.5)] });
+    const s = scoreCoin(m, coin({ date_added: "2010-07-13T00:00:00Z" }), new Date("2026-12-06T00:00:00Z"));
+    expect(s.beyondArchive).toBe(true);
+    expect(s.hr).toBeCloseTo(Math.exp(0.15), 10);
   });
 });

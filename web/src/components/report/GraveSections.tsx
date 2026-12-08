@@ -85,7 +85,7 @@ export function FamousDeaths({ rows, total }: { rows: GraveRow[]; total: number 
               <div className="num mt-0.5 text-[14px] text-ink-2">
                 {g.birth?.slice(0, 4)}–{g.death?.slice(0, 4)}, lived {fmtDuration(g.life)} · <span className={CAUSE_COLOR[g.cause].split(" ")[0]}>{CAUSE_LABEL[g.cause].toLowerCase()}</span>
               </div>
-              <p className="mt-2 text-[15px] leading-snug">{notice ? <>&ldquo;{/[.!?]$/.test(notice) ? notice : `${notice}…`}&rdquo;</> : <span className="text-ink-2">CoinMarketCap published no notice.</span>}</p>
+              <p className="mt-2 text-[15px] leading-snug">{notice ? <>&ldquo;{/[.!?]$/.test(notice) ? notice : `${notice}…`}&rdquo;</> : <span className="text-ink-2">CoinMarketCap published no notice for it. The cause comes from the hand-checked list in pipeline/curated.</span>}</p>
             </Link>
           );
         })}

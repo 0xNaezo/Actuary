@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { describeKey } from "@/lib/variants";
 
 /**
  * Shown wherever a bundle or a variant is not in the current dataset. Never replaced by made-up numbers.
@@ -32,7 +33,7 @@ export function VariantNote({ requested, shown }: { requested: string; shown: st
   if (!shown || shown === requested) return null;
   return (
     <div className="mb-2 border-l-2 border-ochre bg-ochre-soft/40 px-2 py-1 text-[12px] text-ink-2">
-      This chart is not available for the selected methodology; showing <code className="num">{shown}</code> instead.
+      This chart is not available for the selected methodology; showing <span className="num">{describeKey(shown)}</span> instead.
     </div>
   );
 }

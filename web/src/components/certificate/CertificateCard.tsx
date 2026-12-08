@@ -2,14 +2,14 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import type { CoxModel, KnnDeadTwins, LindyWeibull, LiveCoin, ProvenanceRef } from "@/lib/types";
+import type { CoxModel, KnnDeadTwins, LiveCoin, ProvenanceRef } from "@/lib/types";
 import { findDeadTwins, platformGroup, queryVector, scoreCoin } from "@/lib/scoring";
 import { SurvivalSparkline } from "@/components/charts/Sparkline";
 import { COLORS } from "@/components/charts/Axis";
 import { ProvenancePill } from "@/components/provenance/ProvenancePill";
 import { useProvenance } from "@/components/provenance/ProvenanceContext";
 import { Pending } from "@/components/ui/Pending";
-import { fmtDate, fmtDuration, fmtInt, fmtPct, fmtUsd, fmtYears } from "@/lib/format";
+import { fmtDate, fmtDuration, fmtInt, fmtOdds, fmtPct, fmtUsd, fmtYears } from "@/lib/format";
 import { describeKey } from "@/lib/variants";
 
 export function useLiveCoin(id: number | null) {
@@ -44,12 +44,12 @@ const LIVE_REFS = (id: number): ProvenanceRef[] => [
   { endpoint: "GET /v2/cryptocurrency/info", fields: `data["${id}"].{category,date_launched,tags,infinite_supply,notice,platform}`, mode: "live-keyless", params: { id, aux: "urls,logo,description,tags,platform,date_added,notice,status", skip_invalid: "true" } },
 ];
 
-export function CertificateCard({ id, cox, lindy, knn }: { id: number; cox: CoxModel | null; lindy: LindyWeibull | null; knn: KnnDeadTwins | null }) {
+export function CertificateCard({ id, cox, knn }: { id: number; cox: CoxModel | null; knn: KnnDeadTwins | null }) {
   const { coin, loading, error } = useLiveCoin(id);
   const { open } = useProvenance();
   const [origin, setOrigin] = useState("");
   useEffect(() => setOrigin(window.location.origin), []);
-  const score = useMemo(() => (coin && cox ? scoreCoin(cox, coin, lindy) : null), [coin, cox, lindy]);
+  const score = useMemo(() => (coin && cox ? scoreCoin(cox, coin) : null), [coin, cox]);
   const twins = useMemo(() => {
     if (!coin || !knn || !score) return [];
     const { z } = queryVector(knn, coin, cox);
@@ -80,15 +80,15 @@ export function CertificateCard({ id, cox, lindy, knn }: { id: number; cox: CoxM
 
   const year = new Date().getUTCFullYear();
   // the archive follows coins for at most tmax years; past that the odds would be pure extrapolation
-  const tmax = cox.baseline.t.length ? cox.baseline.t[cox.baseline.t.length - 1] : Infinity;
-  const beyond = score.age !== null && score.age >= tmax;
+  const tmax = score.tmax;
+  const beyond = score.beyondArchive;
   const riskPct = Math.round(Math.abs(score.hr - 1) * 100);
   const riskWord = score.hr < 1 ? "less" : "more";
   const live = coin.source === "live";
   const shareUrl = `${origin}/certificate/${coin.id}`;
   const tweet = beyond
     ? `${coin.name} (${coin.symbol}) is older than anything in CoinMarketCap's archive of dead coins: ${riskPct}% ${riskWord} risk than an average listing. Life tables from 13 years of CMC data. #BuildwithCMC`
-    : `${coin.name} (${coin.symbol}) actuarial certificate: ${fmtPct(score.quotes[0].p, 0)} chance to survive 1 year, ${fmtPct(score.quotes[2].p, 0)} for 5 years. Life tables from 13 years of CoinMarketCap data. #BuildwithCMC`;
+    : `${coin.name} (${coin.symbol}) actuarial certificate: ${fmtOdds(score.quotes[0].p)} chance to survive 1 year, ${fmtOdds(score.quotes[2].p)} for 5 years. Life tables from 13 years of CoinMarketCap data. #BuildwithCMC`;
   const parts = [...score.parts].sort((a, b) => Math.abs(b.contribution) - Math.abs(a.contribution)).slice(0, 8);
   const maxC = Math.max(0.05, ...parts.map((p) => Math.abs(p.contribution)));
   const birth = coin.first_historical_data ?? coin.date_added ?? coin.date_launched;
@@ -119,11 +119,11 @@ export function CertificateCard({ id, cox, lindy, knn }: { id: number; cox: CoxM
         <p className="mt-4 max-w-3xl text-[18px] leading-snug">
           {beyond ? (
             <>
-              Listed for <strong className="num">{fmtYears(score.age)}</strong>: older than anything in CoinMarketCap&apos;s archive, which follows coins for at most <span className="num">{Math.round(tmax)}</span> years. No survival odds are quoted beyond what has been observed.
+              Listed for <strong className="num">{fmtYears(score.age)}</strong>: older than any age the survival model has observed (up to <span className="num">{Math.round(tmax)}</span> years). No survival odds are quoted beyond what has been observed.
             </>
           ) : (
             <>
-              Chance it is still listed in five years: <strong className={`num ${score.quotes[2].p >= 0.5 ? "text-green" : "text-vermilion"}`}>{score.quotes[2].extrapolated ? "≈" : ""}{fmtPct(score.quotes[2].p, 0)}</strong>.
+              Chance it is still listed in five years: <strong className={`num ${score.quotes[2].p >= 0.5 ? "text-green" : "text-vermilion"}`}>{score.quotes[2].extrapolated ? "≈" : ""}{fmtOdds(score.quotes[2].p)}</strong>.
             </>
           )}{" "}
           Its traits carry{" "}
@@ -162,7 +162,7 @@ export function CertificateCard({ id, cox, lindy, knn }: { id: number; cox: CoxM
               <div className="mt-2 border-2 border-dashed border-ochre bg-ochre-soft/40 p-4">
                 <span className="stamp text-ochre">Beyond the archive</span>
                 <p className="mt-3 text-[15px] leading-snug">
-                  No coin in CoinMarketCap&apos;s history has been observed past <span className="num">{Math.round(tmax)}</span> years, so the certificate gives no odds for it. The risk breakdown below still compares its traits with an average coin.
+                  The life table covers ages up to <span className="num">{Math.round(tmax)}</span> years, so the certificate gives no odds for this coin. The risk breakdown below still compares its traits with an average coin.
                 </p>
               </div>
             ) : (
@@ -175,7 +175,7 @@ export function CertificateCard({ id, cox, lindy, knn }: { id: number; cox: CoxM
                       </div>
                       <div className={`figure mt-1 text-[38px] ${q.p >= 0.75 ? "text-green" : q.p >= 0.5 ? "text-ochre" : "text-vermilion"}`}>
                         {q.extrapolated ? "≈" : ""}
-                        {Math.round(q.p * 100)}%
+                        {fmtOdds(q.p)}
                       </div>
                       {q.extrapolated && <div className="text-[12px] text-ochre">estimate past {Math.round(tmax)} yrs of data</div>}
                     </div>

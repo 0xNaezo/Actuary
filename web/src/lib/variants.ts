@@ -14,7 +14,7 @@ export const SCOPES: { id: Scope; label: string; short: string }[] = [
 ];
 
 export const DEATH_DEFS: { id: DeathDef; label: string; short: string; rule: string }[] = [
-  { id: "hard", label: "Hard: Delisted", short: "Hard", rule: "Inactive in /v1/cryptocurrency/map; death date = last_historical_data." },
+  { id: "hard", label: "Hard: Delisted", short: "Hard", rule: "Inactive or untracked in /v1/cryptocurrency/map after trading. Death date: last_historical_data with a key; keyless, the top-level last_updated of /v3/cryptocurrency/quotes/latest." },
   { id: "rank", label: "Rank: 52w league exit", short: "Rank 52w", rule: "Left the league and did not return for 52 consecutive weeks." },
   { id: "economic", label: "Economic: −95%", short: "Econ −95%", rule: "Fell ≥95% from its peak and never recovered 2× off the low within 52 weeks." },
 ];

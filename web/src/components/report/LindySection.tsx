@@ -64,7 +64,7 @@ export function SurvivalSection({ summary, initialCurves }: { summary: Summary; 
     if (sv.value) series = [{ label: "Share still alive", color: COLORS.green, curve: sv.value.km, band: true }];
   } else {
     const gs = (groups[grouping as Exclude<Grouping, "overall">] ?? []) as NonNullable<typeof groups>["by_vintage"];
-    series = gs.filter((g) => g.n >= 5).map((g, i) => ({ label: `${g.label} (n=${g.n.toLocaleString()})`, color: SERIES[i % SERIES.length], curve: g, band: gs.length <= 2, n: g.n }));
+    series = gs.filter((g) => g.n >= 5).map((g, i) => ({ label: `${g.label} (n=${fmtInt(g.n)})`, color: SERIES[i % SERIES.length], curve: g, band: gs.length <= 2, n: g.n }));
   }
   const lr = groups?.logrank.find((l) => l.grouping === LR_NAME[grouping]);
   const groupRows = grouping !== "overall" && groups ? ((groups[grouping as Exclude<Grouping, "overall">] ?? []) as NonNullable<typeof groups>["by_vintage"]) : [];
@@ -143,8 +143,8 @@ export function SurvivalSection({ summary, initialCurves }: { summary: Summary; 
                     <span className="mr-1.5 inline-block h-2 w-2" style={{ background: SERIES[i % SERIES.length] }} />
                     {g.label}
                   </td>
-                  <td className="num text-right">{g.n.toLocaleString()}</td>
-                  <td className="num text-right">{g.deaths.toLocaleString()}</td>
+                  <td className="num text-right">{fmtInt(g.n)}</td>
+                  <td className="num text-right">{fmtInt(g.deaths)}</td>
                   <td className="num text-right">{g.median_years !== null ? fmtLife(g.median_years) : "not yet"}</td>
                   <td className="num text-right">{fmtPct(aliveAt(g, 3), 0)}</td>
                 </tr>

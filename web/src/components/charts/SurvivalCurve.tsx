@@ -50,11 +50,18 @@ export function SurvivalCurve({
   const y = useMemo(() => scaleLinear().domain([0, 1]).range([ih, 0]), [ih]);
 
   const extend = (c: Curve) => {
-    // extend the last step to the right edge of its follow-up
-    const t = [...c.t];
-    const s = [...c.s];
-    const lo = [...c.lo];
-    const hi = [...c.hi];
+    // keep the curve inside the x-axis: drop points past maxT and hold the last step up to the edge
+    const keep = c.t.map((_, i) => i).filter((i) => c.t[i] <= maxT);
+    const t = keep.map((i) => c.t[i]);
+    const s = keep.map((i) => c.s[i]);
+    const lo = keep.map((i) => c.lo[i]);
+    const hi = keep.map((i) => c.hi[i]);
+    if (t.length && c.t[c.t.length - 1] > maxT && t[t.length - 1] < maxT) {
+      t.push(maxT);
+      s.push(s[s.length - 1]);
+      lo.push(lo[lo.length - 1]);
+      hi.push(hi[hi.length - 1]);
+    }
     return { t, s, lo, hi };
   };
 
