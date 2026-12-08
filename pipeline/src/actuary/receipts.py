@@ -10,6 +10,8 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import re
+import subprocess
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -150,31 +152,79 @@ def build_manifest(proof_dir: Path = PROOF_DIR) -> dict[str, Any]:
 
 
 def verify_manifest(proof_dir: Path = PROOF_DIR) -> tuple[bool, list[str]]:
+    """Every receipt on disk is listed, every listed receipt is on disk with its hash, and
+    manifest.sha256 agrees with manifest.json. An empty manifest is a failure, not a pass."""
     mpath = proof_dir / "manifest.json"
     if not mpath.exists():
         return False, ["manifest.json missing"]
-    manifest = json.loads(mpath.read_text(encoding="utf-8"))
+    try:
+        manifest = json.loads(mpath.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return False, [f"manifest.json is not valid JSON: {exc}"]
+    files = manifest.get("files") if isinstance(manifest, dict) else None
+    if not files:
+        return False, ["manifest.json lists no receipts"]
     problems = []
-    for f in manifest.get("files", []):
-        p = proof_dir / f["file"]
+    listed = {f["file"]: f["sha256"] for f in files}
+    on_disk = {p.name for p in proof_dir.glob("*.json") if p.name != "manifest.json"}
+    for name in sorted(on_disk - set(listed)):
+        problems.append(f"unlisted receipt {name}")
+    for name, digest in listed.items():
+        p = proof_dir / name
         if not p.exists():
-            problems.append(f"missing {f['file']}")
-        elif sha256_file(p) != f["sha256"]:
-            problems.append(f"sha256 mismatch {f['file']}")
+            problems.append(f"missing {name}")
+        elif sha256_file(p) != digest:
+            problems.append(f"sha256 mismatch {name}")
+    spath = proof_dir / "manifest.sha256"
+    if not spath.exists():
+        problems.append("manifest.sha256 missing")
+    else:
+        pairs = {}
+        for line in spath.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                digest, _, name = line.partition("  ")
+                pairs[name.strip()] = digest.strip()
+        if pairs != listed:
+            problems.append("manifest.sha256 does not match manifest.json")
     return not problems, problems
 
 
+# A CMC key is a UUID. Match one written next to the variable or header name, in any quoting.
+_KEY_NEAR_NAME = re.compile(
+    r"(?:X-)?CMC_PRO_API_KEY[\"']?\s*[:=]\s*[\"']?([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})"
+)
+_SKIP_DIRS = {".git", "node_modules", ".venv", ".next", "raw_cache", "__pycache__", ".pytest_cache", "warehouse"}
+
+
+def repo_files(root: Path) -> list[Path]:
+    """Files git tracks or would add (git ls-files), else every file outside build and cache folders."""
+    try:
+        out = subprocess.run(
+            ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+            cwd=root, capture_output=True, check=True, timeout=60,
+        ).stdout.decode("utf-8", errors="replace")
+        return [root / f for f in out.split("\0") if f]
+    except (OSError, subprocess.SubprocessError):
+        return [p for p in root.rglob("*") if p.is_file() and not (set(p.relative_to(root).parts) & _SKIP_DIRS)]
+
+
 def scan_for_secrets(paths: list[Path], key: str | None) -> list[str]:
-    """Defense in depth: make sure no proof/export file contains the API key or its header."""
+    """Defense in depth: no file that would be committed may contain the API key. With a key in
+    .env its literal value is searched for; with or without it, a UUID written next to
+    CMC_PRO_API_KEY / X-CMC_PRO_API_KEY is flagged."""
     hits = []
     for root in paths:
-        for p in (root.rglob("*") if root.is_dir() else [root]):
-            if not p.is_file() or p.suffix not in {".json", ".jsonl", ".md", ".txt", ".sha256"}:
+        files = repo_files(root) if root.is_dir() and (root / ".git").exists() else (
+            [p for p in root.rglob("*") if p.is_file() and not (set(p.parts) & _SKIP_DIRS)] if root.is_dir() else [root]
+        )
+        for p in files:
+            if not p.is_file() or p.name == ".env" or p.stat().st_size > 50_000_000:
                 continue
-            text = p.read_text(encoding="utf-8", errors="ignore")
-            if "X-CMC_PRO_API_KEY\":" in text or "CMC_PRO_API_KEY=" in text.replace("CMC_PRO_API_KEY=your_key_here", ""):
-                hits.append(str(p))
-            if key and key in text:
+            try:
+                text = p.read_bytes().decode("utf-8")
+            except UnicodeDecodeError:
+                continue  # binary
+            if _KEY_NEAR_NAME.search(text) or (key and key in text):
                 hits.append(str(p))
     return hits
 

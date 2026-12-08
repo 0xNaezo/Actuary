@@ -4,6 +4,8 @@ the cutoff, score the next vintages 3 years ahead: Harrell's C and Brier score).
 
 from __future__ import annotations
 
+import logging
+
 import warnings
 from datetime import date
 
@@ -80,7 +82,8 @@ def cox_table(cph: CoxPHFitter, df: pd.DataFrame | None = None, ph_test: bool = 
                 sample = df.sample(min(len(df), 8000), random_state=42) if len(df) > 8000 else df
                 res = proportional_hazard_test(cph, sample[list(cph.params_.index) + ["duration", "event"]], time_transform="rank")
                 ph = {str(k if not isinstance(k, tuple) else k[0]): float(v) for k, v in res.summary["p"].items()}
-        except Exception:  # pragma: no cover - diagnostic only
+        except Exception as exc:  # pragma: no cover - diagnostic only, never blocks the export
+            logging.getLogger("actuary.cox").warning("Schoenfeld test skipped: %s: %s", type(exc).__name__, exc)
             ph = {}
     out = []
     for name, row in s.iterrows():

@@ -405,8 +405,9 @@ def export(n_boot: int = 1000, out: Path = WEB_DATA, warehouse: Path = WAREHOUSE
         wl, counts = pre_delisting.watchlist(active, dead_last)
         profile = pre_delisting.death_profile(dead_last)
     else:
-        # universe tier: CMC zeroes pairs/volume once a coin is inactive, so the last keyless quote
-        # carries no pre-death profile. Use the absolute zombie rule on the live universe instead.
+        # universe tier: the last keyless quote of a dead coin has price and market cap null and
+        # volume 0 (pairs are zeroed too for inactive coins), so it carries no pre-death profile.
+        # Use the absolute zombie rule on the live universe instead.
         a = active.copy()
         a["score"] = (
             (a.num_market_pairs.fillna(0) <= 1).astype(float)
@@ -547,6 +548,11 @@ def build_findings(stats: dict, headline_key: str, cox: dict, pre: dict, gy: dic
         q = v.get("risk_quintiles") or []
         rank_txt = (f" The safest fifth of test coins had {fmt_pct(q[0]['observed'])} alive after {v['horizon']:.0f} years, the riskiest fifth {fmt_pct(q[-1]['observed'])}."
                     if len(q) == 5 else "")
+        # "the ranking transfers" only when it does: C-index above chance and the risk quintiles ordered
+        obs_q = [r.get("observed") for r in q]
+        ordered = len(obs_q) == 5 and all(o is not None for o in obs_q) and obs_q[0] > obs_q[-1]
+        transfers = v.get("c_index") is not None and v["c_index"] > 0.55 and ordered
+        transfer_txt = " The ranking transfers." if transfers else " The ranking does not clearly transfer."
         beats = v["brier_3y"] is not None and v["brier_3y_null"] is not None and v["brier_3y"] < v["brier_3y_null"]
         if beats:
             level_txt = f" 3-year Brier score {v['brier_3y']:.3f} vs {v['brier_3y_null']:.3f} for the plain life table."
@@ -554,12 +560,12 @@ def build_findings(stats: dict, headline_key: str, cox: dict, pre: dict, gy: dic
             obs = v.get("s_test_observed")
             level_txt = (f" The level does not transfer: history up to the cutoff implied {fmt_pct(v['s_train'])} {v['horizon']:.0f}-year survival,"
                          f" the test cohort managed {fmt_pct(obs) if obs is not None else 'n/a'}, so the 3-year Brier score ({v['brier_3y']:.3f})"
-                         f" is no better than the plain life table's ({v['brier_3y_null']:.3f}). Newer vintages die faster; certificate odds use the full 2013–2026 table.")
+                         f" is worse than the plain life table's ({v['brier_3y_null']:.3f}). Newer vintages die faster; certificate odds use the full 2013–2026 table.")
         f.append({
             "id": "cox_validation",
             "title": "Out-of-sample model check",
             "value": f"C-index {v['c_index']:.2f}",
-            "detail": f"Cox model trained on coins listed up to {v['train_cutoff']} (follow-up cut at the cutoff), scored on {v['n_test']:,} coins listed {v['test_window']}. The ranking transfers.{rank_txt}{level_txt}",
+            "detail": f"Cox model trained on coins listed up to {v['train_cutoff']} (follow-up cut at the cutoff), scored on {v['n_test']:,} coins listed {v['test_window']}.{transfer_txt}{rank_txt}{level_txt}",
             "provenance": prov_u + [proof_ref("GET /v2/cryptocurrency/info", "category, tags", "keyless", "info_dead_coins_sample.json")],
         })
     if heat:

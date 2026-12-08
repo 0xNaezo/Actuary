@@ -40,6 +40,20 @@ def test_economic_death_with_and_without_recovery():
     assert be.economic_death(p[:40], 0, confirm=52) is None  # not confirmable yet
 
 
+def test_economic_death_counts_a_further_decline_as_no_recovery():
+    # crash 96%, then bleed 2% a week: the window's high (its first week) is far above its low,
+    # but the coin never bounces 2x off any low it has reached, so it is dead at the crash
+    n = 140
+    p = np.ones(n) * 100.0
+    p[10:] = 4.0 * 0.98 ** np.arange(n - 10)
+    assert be.economic_death(p, 0, confirm=52) == 10
+    # a coin that steps down again is dead at the first step, not at the second
+    s = np.ones(n) * 100.0
+    s[10:] = 4.0
+    s[40:] = 1.0
+    assert be.economic_death(s, 0, confirm=52) == 10
+
+
 def _coins():
     rows = [
         # id, active, birth, death, stable, mig_verified, mig_auto, traded

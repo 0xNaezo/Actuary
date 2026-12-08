@@ -2,6 +2,7 @@
 carries the key, the secret scanner finds a leaked key."""
 
 import json
+import pytest
 
 from actuary import receipts
 
@@ -79,3 +80,55 @@ def test_secret_scan(tmp_path):
     (tmp_path / "leak.json").write_text(json.dumps({"headers": {"X-CMC_PRO_API_KEY": key}}))
     hits = receipts.scan_for_secrets([tmp_path], key)
     assert any("leak.json" in h for h in hits)
+
+
+def test_secret_scan_without_a_configured_key(tmp_path):
+    # no .env: a UUID written next to the variable or header name is still caught, in any file type
+    fake = "9f8e7d6c-1234-4abc-8def-0123456789ab"  # kept apart from the name so this file does not trip the repo scan
+    (tmp_path / "client.ts").write_text(f'const headers = {{ "X-CMC_PRO_API_KEY": "{fake}" }};')
+    (tmp_path / "notes.txt").write_text(f"CMC_PRO_API_KEY='{fake}'")
+    (tmp_path / "fine.py").write_text('headers["X-CMC_PRO_API_KEY"] = settings.api_key')
+    hits = receipts.scan_for_secrets([tmp_path], None)
+    assert sorted(h.split("/")[-1] for h in hits) == ["client.ts", "notes.txt"]
+
+
+def _proof_dir(tmp_path):
+    d = tmp_path / "proof"
+    d.mkdir()
+    (d / "a.json").write_text('{"x": 1}')
+    (d / "b.json").write_text('{"y": 2}')
+    receipts.build_manifest(d)
+    return d
+
+
+def test_manifest_rejects_unlisted_and_removed_receipts(tmp_path):
+    d = _proof_dir(tmp_path)
+    assert receipts.verify_manifest(d) == (True, [])
+    (d / "forged.json").write_text('{"fake": true}')
+    ok, problems = receipts.verify_manifest(d)
+    assert not ok and "unlisted receipt forged.json" in problems
+    (d / "forged.json").unlink()
+    (d / "b.json").unlink()
+    ok, problems = receipts.verify_manifest(d)
+    assert not ok and "missing b.json" in problems
+
+
+def test_manifest_rejects_empty_and_inconsistent_manifests(tmp_path):
+    d = _proof_dir(tmp_path)
+    (d / "manifest.sha256").write_text("0" * 64 + "  a.json\n")
+    ok, problems = receipts.verify_manifest(d)
+    assert not ok and "manifest.sha256 does not match manifest.json" in problems
+    for body in ('{"files": []}', "{}"):
+        (d / "manifest.json").write_text(body)
+        assert receipts.verify_manifest(d) == (False, ["manifest.json lists no receipts"])
+
+
+def test_make_proofs_refuses_without_a_raw_cache(tmp_path):
+    from actuary.proofs import make_proofs
+
+    proof = tmp_path / "proof"
+    proof.mkdir()
+    (proof / "credit_ledger.json").write_text('{"totals": {"calls": 287}}')
+    with pytest.raises(SystemExit):
+        make_proofs(proof, ledger_path=tmp_path / "no-cache" / "ledger.jsonl")
+    assert json.loads((proof / "credit_ledger.json").read_text())["totals"]["calls"] == 287

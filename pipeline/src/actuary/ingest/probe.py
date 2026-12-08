@@ -21,7 +21,7 @@ import httpx
 from ..cmc_client import CmcClient, payload_of
 from ..config import BASE_URL, KEYLESS_PREFIX, PROOF_DIR, load_api_settings
 from ..normalize import CmcApiError, as_list, extract_usd_quote
-from ..receipts import write_proof
+from ..receipts import build_manifest, write_proof
 
 log = logging.getLogger("actuary.probe")
 
@@ -113,6 +113,8 @@ async def run_probe() -> dict[str, Any]:
     await probe_keyed(report)
     PROOF_DIR.mkdir(parents=True, exist_ok=True)
     (PROOF_DIR / "probe_report.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    # the probe rewrites receipts: re-hash them so `make verify` keeps passing
+    build_manifest(PROOF_DIR)
     return report
 
 

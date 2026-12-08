@@ -22,7 +22,8 @@ async def fetch_global_history(client: CmcClient) -> int:
         rec = await client.get(
             "/v1/global-metrics/quotes/historical",
             {"time_start": start.isoformat(), "time_end": end.isoformat(), "interval": "daily", "aux": GLOBAL_AUX},
-            name=f"daily_{year}",
+            # the name carries both ends so a later freeze date refetches the current year
+            name=f"daily_{start.isoformat()}_{end.isoformat()}",
         )
         n += len((payload_of(rec).get("data") or {}).get("quotes") or [])
     return n

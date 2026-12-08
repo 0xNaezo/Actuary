@@ -8,7 +8,7 @@ Order (most valuable first):
   2. /v3/cryptocurrency/listings/latest  current rank / pairs / mcap of every active coin
   3. /v3/cryptocurrency/quotes/latest    last quote of inactive coins (last_updated = death proxy)
   4. /v2/cryptocurrency/info             date_added, date_launched, notice, tags, category, urls
-  5. /v3/fear-and-greed/historical, /v3/index/cmc100-historical,
+  5. /v3/fear-and-greed/historical, /v3/index/cmc100-latest,
      /v1/altcoin-season-index/historical, /v1/global-metrics/quotes/latest
 """
 
@@ -62,7 +62,11 @@ async def fetch_listings_latest(client: CmcClient, page: int = 5000) -> list[dic
         start += page
 
 
-async def fetch_by_ids(client: CmcClient, path: str, ids: list[int], batch: int, extra: dict[str, Any], label: str) -> list[dict[str, Any]]:
+async def fetch_by_ids(
+    client: CmcClient, path: str, ids: list[int], batch: int, extra: dict[str, Any], label: str, failed: list[int] | None = None
+) -> list[dict[str, Any]]:
+    """Fetch ids in batches. A batch that still fails after the client's retries is logged and its
+    ids are appended to `failed`, so the caller can report an incomplete harvest."""
     done = 0
     i = 0
     records: list[dict[str, Any]] = []
@@ -77,6 +81,8 @@ async def fetch_by_ids(client: CmcClient, path: str, ids: list[int], batch: int,
                 log.warning("%s: 400 with batch=%d, halving", label, batch * 2)
                 continue
             log.error("%s: giving up on chunk %d: %s", label, i, exc)
+            if failed is not None:
+                failed.extend(chunk)
         done += len(chunk)
         i += len(chunk)
         log.info("%s: %d/%d ids", label, done, len(ids))
@@ -100,6 +106,7 @@ def ids_with_history(records: list[dict[str, Any]]) -> list[int]:
 
 async def harvest(stages: set[str], batch: int = 200, big_batch: int = 400) -> None:
     settings = load_api_settings(force_keyless=True)
+    failed: list[int] = []
     async with CmcClient(settings) as client:
         maps: dict[str, list[dict[str, Any]]] = {}
         if stages & {"map", "quotes", "info", "uquotes", "uinfo"}:
@@ -123,23 +130,26 @@ async def harvest(stages: set[str], batch: int = 200, big_batch: int = 400) -> N
                     log.warning("macro %s failed: %s", path, exc)
         if "quotes" in stages:
             inactive = sorted(int(r["id"]) for r in maps.get("inactive", []))
-            await fetch_by_ids(client, "/v3/cryptocurrency/quotes/latest", inactive, batch, {}, "quotes(inactive)")
+            await fetch_by_ids(client, "/v3/cryptocurrency/quotes/latest", inactive, batch, {}, "quotes(inactive)", failed)
         if "info" in stages:
             inactive = sorted(int(r["id"]) for r in maps.get("inactive", []))
             active = sorted(int(r["id"]) for r in maps.get("active", []))
-            await fetch_by_ids(client, "/v2/cryptocurrency/info", inactive + active, batch, {"aux": INFO_AUX}, "info")
+            await fetch_by_ids(client, "/v2/cryptocurrency/info", inactive + active, batch, {"aux": INFO_AUX}, "info", failed)
         untracked = sorted(int(r["id"]) for r in maps.get("untracked", []))
         uq: list[dict[str, Any]] = []
         if stages & {"uquotes", "uinfo"}:
             # uinfo needs the untracked quotes to know which ids ever traded (cached after uquotes)
-            uq = await fetch_by_ids(client, "/v3/cryptocurrency/quotes/latest", untracked, big_batch, {}, "quotes(untracked)")
+            uq = await fetch_by_ids(client, "/v3/cryptocurrency/quotes/latest", untracked, big_batch, {}, "quotes(untracked)", failed)
         if "uinfo" in stages:
             # metadata only for untracked coins with market history: the rest never traded on CMC
             # and are dropped from the life tables anyway (dropped.never_traded)
             traded = ids_with_history(uq)
             log.info("untracked with market history: %d of %d", len(traded), len(untracked))
-            await fetch_by_ids(client, "/v2/cryptocurrency/info", traded, big_batch, {"aux": INFO_AUX}, "info(untracked)")
+            await fetch_by_ids(client, "/v2/cryptocurrency/info", traded, big_batch, {"aux": INFO_AUX}, "info(untracked)", failed)
         log.info("harvest done: %s", client.stats)
+    if failed:
+        # finished batches are cached, so a rerun only refetches what is missing
+        raise SystemExit(f"harvest incomplete: {len(set(failed))} ids failed after retries (first: {sorted(set(failed))[:10]}). Run it again.")
 
 
 def main(argv: list[str] | None = None) -> None:

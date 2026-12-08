@@ -141,7 +141,8 @@ def rank_exit(ranks: np.ndarray, start: int, league: int, confirm: int = RANK_EX
 
 def economic_death(prices: np.ndarray, start: int, drawdown: float = ECON_DRAWDOWN, recovery: float = ECON_RECOVERY_MULT, confirm: int = ECON_CONFIRM_WEEKS) -> int | None:
     """First index where price <= (1-drawdown) * running max (since entry) and, over the next
-    `confirm` weeks, the price never reaches `recovery` x the minimum of that window.
+    `confirm` weeks, the price never reaches `recovery` x the lowest price seen so far in that
+    window (a bounce off a later low counts; a further decline does not).
     Missing prices count as 'no recovery observed'."""
     p = prices.astype(float)
     n = len(p)
@@ -155,8 +156,10 @@ def economic_death(prices: np.ndarray, start: int, drawdown: float = ECON_DRAWDO
             if i + confirm >= n:
                 return None  # cannot be confirmed yet (censored)
             window = p[i : i + confirm + 1]
-            mn = np.nanmin(window)
-            if not np.any(window[np.isfinite(window)] >= recovery * mn):
+            running_low = np.fmin.accumulate(window)  # NaN-skipping running minimum
+            with np.errstate(invalid="ignore"):
+                recovered = np.any(window >= recovery * running_low)
+            if not recovered:
                 return i
     return None
 

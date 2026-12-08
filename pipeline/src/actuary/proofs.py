@@ -25,7 +25,14 @@ def _param(rec, k):
     return str((rec.get("request") or {}).get("params", {}).get(k, ""))
 
 
-def make_proofs(proof_dir: Path = PROOF_DIR) -> list[str]:
+def make_proofs(proof_dir: Path = PROOF_DIR, ledger_path: Path = RAW_CACHE / "ledger.jsonl") -> list[str]:
+    # Without the raw cache there is nothing to rebuild from: refuse rather than overwrite the
+    # committed receipts with an empty ledger (a clean clone has no raw_cache/).
+    if not ledger_path.exists():
+        raise SystemExit(
+            f"{ledger_path} not found. Receipts are rebuilt from the raw cache written by `make harvest` / "
+            "`make ingest`; the committed docs/proof was left untouched. `make verify` checks it as is."
+        )
     written: list[str] = []
 
     def put(rec, name, **kw):
@@ -71,7 +78,7 @@ def make_proofs(proof_dir: Path = PROOF_DIR) -> list[str]:
         if p.exists():
             import gzip, json
             put(json.load(gzip.open(p, "rt")), f"key_info_{label}.json")
-    write_credit_ledger(proof_dir)
+    write_credit_ledger(proof_dir, ledger_path)
     written.append("credit_ledger.json")
     build_manifest(proof_dir)
     log.info("proofs: %s", written)

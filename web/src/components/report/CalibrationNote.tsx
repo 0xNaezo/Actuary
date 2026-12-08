@@ -28,7 +28,7 @@ export function CalibrationNote({ validation }: { validation: CoxModel["validati
           <>
             {" "}
             It is too optimistic about how many survive: data up to {validation.train_cutoff} implied {pct(validation.s_train)} alive after {h} years, and the test coins managed{" "}
-            {pct(validation.s_test_observed)}. Newer coins die faster, so on the {h}-year Brier score it does no better than the plain life table. For recent listings, treat certificate odds as too
+            {pct(validation.s_test_observed)}. Newer coins die faster, so on the {h}-year Brier score it does worse than the plain life table. For recent listings, treat certificate odds as too
             high.
           </>
         )}
