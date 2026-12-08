@@ -21,7 +21,7 @@ export function SurvivalSparkline({ path, width = 260, height = 70, color = COLO
     .y0(y(0))
     .y1((d) => y(d.p));
   return (
-    <svg width={width} height={height} role="img" aria-label="Conditional survival curve">
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="h-auto max-w-full" role="img" aria-label="Conditional survival curve">
       <path d={a(path) ?? ""} fill={color} opacity={0.08} />
       <path d={l(solid) ?? ""} fill="none" stroke={color} strokeWidth={2} />
       {extra.length > 1 && <path d={l(extra) ?? ""} fill="none" stroke={color} strokeWidth={2} strokeDasharray="3 3" />}

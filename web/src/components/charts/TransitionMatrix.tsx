@@ -6,8 +6,8 @@ import type { MigrationMatrix } from "@/lib/types";
 
 export type MatrixMode = "p1" | "p3_emp" | "p3_markov" | "memory_gap";
 
-const seq = interpolateRgbBasis(["#FFFFFF", "#D9E4EE", "#7EA3C0", "#27567A", "#13314A"]);
-const div = interpolateRgbBasis(["#C43B2B", "#F3DCD6", "#FFFFFF", "#D8E9E1", "#1B6B50"]);
+const seq = interpolateRgbBasis(["#F2F6EC", "#D3DCEE", "#8098CC", "#2A4B9B", "#16243A"]);
+const div = interpolateRgbBasis(["#B3271E", "#ECD3CA", "#F2F6EC", "#C9E0CB", "#1E5E3F"]);
 
 export function TransitionMatrix({ mm, mode }: { mm: MigrationMatrix; mode: MatrixMode }) {
   const [hover, setHover] = useState<[number, number] | null>(null);
@@ -34,12 +34,12 @@ export function TransitionMatrix({ mm, mode }: { mm: MigrationMatrix; mode: Matr
           <tbody>
             {mm.states.map((from, i) => (
               <tr key={from}>
-                <td className={`num whitespace-nowrap p-1 pr-2 text-[11.5px] ${from === "Dead" ? "text-vermilion" : ""}`}>{from}</td>
+                <td className={`num whitespace-nowrap p-1 pr-2 text-[12.5px] ${from === "Dead" ? "text-vermilion" : ""}`}>{from}</td>
                 {mat[i].map((v, j) => (
                   <td key={j} className="p-[1.5px]" onMouseEnter={() => setHover([i, j])} onMouseLeave={() => setHover(null)}>
                     <div
-                      className={`num flex h-10 items-center justify-center text-[11px] ${i === j ? "outline outline-1 outline-ink/40" : ""}`}
-                      style={{ background: color(v), color: dark(v) ? "#fff" : "#161615" }}
+                      className={`num flex h-10 items-center justify-center text-[12px] ${i === j ? "outline outline-1 outline-ink/40" : ""}`}
+                      style={{ background: color(v), color: dark(v) ? "#fff" : "#16243A" }}
                     >
                       {isGap ? `${v > 0 ? "+" : ""}${(v * 100).toFixed(1)}` : `${(v * 100).toFixed(v < 0.1 ? 1 : 0)}`}
                     </div>
@@ -50,7 +50,7 @@ export function TransitionMatrix({ mm, mode }: { mm: MigrationMatrix; mode: Matr
           </tbody>
         </table>
       </div>
-      <div className="num mt-2 min-h-[2.4em] text-[11.5px] text-ink-2">
+      <div className="num mt-2 min-h-[2.4em] text-[12.5px] text-ink-2">
         {hover && hv !== null ? (
           <>
             {mm.states[hover[0]]} → {mm.states[hover[1]]}: {isGap ? `${hv > 0 ? "+" : ""}${(hv * 100).toFixed(2)} pp (empirical − Markov)` : `${(hv * 100).toFixed(2)}%`}

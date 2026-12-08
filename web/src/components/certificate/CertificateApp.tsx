@@ -8,12 +8,12 @@ import { CertificateCard } from "./CertificateCard";
 import { PortfolioBuilder } from "./PortfolioBuilder";
 
 const QUICK: [number, string][] = [
-  [1, "BTC"],
-  [1027, "ETH"],
-  [5426, "SOL"],
-  [74, "DOGE"],
-  [1975, "LINK"],
   [24478, "PEPE"],
+  [5426, "SOL"],
+  [1975, "LINK"],
+  [74, "DOGE"],
+  [1027, "ETH"],
+  [1, "BTC"],
 ];
 
 export function CertificateApp({ initialId, cox, lindy, initialTab = "single" }: { initialId: number; cox: CoxModel | null; lindy: LindyWeibull | null; initialTab?: "single" | "portfolio" }) {
@@ -52,8 +52,8 @@ export function CertificateApp({ initialId, cox, lindy, initialTab = "single" }:
               </div>
             </div>
             <div className="border-l-2 border-slate pl-3 text-[12.5px] text-ink-2">
-              The coin&apos;s live rank, pairs, category and birth date come from the keyless CoinMarketCap API through this site&apos;s proxy; the survival maths runs in your browser using the model weights shipped in{" "}
-              <code className="num">cox_model.json</code>.
+              The coin&apos;s rank, market pairs, type and listing date are fetched live from the keyless CoinMarketCap API. The survival maths runs in your browser from the model in{" "}
+              <code className="num">cox_model.json</code>. Not investment advice.
             </div>
           </aside>
           <CertificateCard key={id} id={id} cox={cox} lindy={lindy} knn={knn} />

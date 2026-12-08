@@ -6,7 +6,7 @@ import type { CohortHeatmap as CH } from "@/lib/types";
 
 type V = CH["variants"][string];
 
-const ramp = interpolateRgbBasis(["#C43B2B", "#E7A58A", "#F3E8D2", "#9CC5B2", "#1B6B50"]);
+const ramp = interpolateRgbBasis(["#B3271E", "#DC9A8B", "#EFE9C9", "#8FBF9D", "#1E5E3F"]);
 const REGIME_STYLE: Record<string, string> = {
   Euphoria: "bg-vermilion-soft text-vermilion",
   Transition: "bg-paper-deep text-ink-2",
@@ -38,7 +38,7 @@ export function CohortHeatmap({ v, onSelect, selected }: { v: V; onSelect?: (yea
             >
               <td className="whitespace-nowrap px-2 py-[3px]">
                 <span className="num mr-2 font-medium">{r.year}</span>
-                {r.regime && <span className={`num px-1 py-[1px] text-[9.5px] uppercase tracking-wider ${REGIME_STYLE[r.regime] ?? "bg-paper-deep"}`}>{r.regime}</span>}
+                {r.regime && <span className={`num px-1 py-[1px] text-[11px] uppercase tracking-wider ${REGIME_STYLE[r.regime] ?? "bg-paper-deep"}`}>{r.regime}</span>}
               </td>
               <td className="num px-1 text-right text-ink-2">{r.n.toLocaleString()}</td>
               {r.retention.map((val, i) => (
@@ -49,10 +49,10 @@ export function CohortHeatmap({ v, onSelect, selected }: { v: V; onSelect?: (yea
                   onMouseLeave={() => setHover(null)}
                 >
                   <div
-                    className="num flex h-7 items-center justify-center text-[10.5px]"
+                    className="num flex h-7 items-center justify-center text-[11.5px]"
                     style={{
-                      background: val === null ? "repeating-linear-gradient(135deg,#f1ede4 0 4px,#faf8f3 4px 8px)" : ramp(Math.max(0, Math.min(1, val))),
-                      color: val !== null && (val < 0.25 || val > 0.8) ? "#fff" : "#161615",
+                      background: val === null ? "repeating-linear-gradient(135deg,#DCE7D5 0 4px,#F2F6EC 4px 8px)" : ramp(Math.max(0, Math.min(1, val))),
+                      color: val !== null && (val < 0.25 || val > 0.8) ? "#fff" : "#16243A",
                     }}
                   >
                     {val === null ? "" : `${Math.round(val * 100)}`}
@@ -63,12 +63,12 @@ export function CohortHeatmap({ v, onSelect, selected }: { v: V; onSelect?: (yea
           ))}
         </tbody>
       </table>
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-ink-2">
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-ink-2">
         <div className="flex items-center gap-2">
           <span>Share alive (%)</span>
-          <span className="inline-block h-2.5 w-40" style={{ background: "linear-gradient(90deg,#C43B2B,#E7A58A,#F3E8D2,#9CC5B2,#1B6B50)" }} />
+          <span className="inline-block h-2.5 w-40" style={{ background: "linear-gradient(90deg,#B3271E,#DC9A8B,#EFE9C9,#8FBF9D,#1E5E3F)" }} />
           <span className="num">0 → 100</span>
-          <span className="ml-2 inline-block h-2.5 w-5" style={{ background: "repeating-linear-gradient(135deg,#f1ede4 0 4px,#faf8f3 4px 8px)" }} /> not yet observable
+          <span className="ml-2 inline-block h-2.5 w-5" style={{ background: "repeating-linear-gradient(135deg,#DCE7D5 0 4px,#F2F6EC 4px 8px)" }} /> not yet observable
         </div>
         <div className="num min-h-[1.2em]">
           {hover && (hover.val === null ? `${hover.year} cohort at +${hover.age}y: not yet observable` : `${hover.year} cohort: ${(hover.val * 100).toFixed(1)}% alive after ${hover.age} yrs`)}

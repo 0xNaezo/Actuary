@@ -6,7 +6,7 @@
  */
 import { asList, extractUsdQuote, keylessGet, type FetchLike, type KeylessResult } from "./cmcKeyless";
 import type { BundleMap, BundleName } from "./data";
-import type { DeathDelta, LiveCoin, LiveCoins, LiveTicker } from "./types";
+import type { LiveCoin, LiveCoins, LiveTicker } from "./types";
 
 export interface LiveDeps {
   fetchImpl?: FetchLike;
@@ -239,83 +239,6 @@ export async function getLiveCoins(ids: number[], deps: LiveDeps): Promise<LiveC
   return cached(`coins:${uniq.join(",")}`, 60_000, now, async () => {
     const { coins, missing, anyLive } = await fetchCoins(uniq, deps);
     return { cacheable: anyLive, value: { source: anyLive ? "live" : coins.length ? "cached_snapshot" : "error", coins, missing } };
-  });
-}
-
-/* ------------------------------------------------------------------ death delta */
-export async function getDeathDelta(deps: LiveDeps): Promise<DeathDelta> {
-  const now = deps.now?.() ?? Date.now();
-  return cached("death-delta", 600_000, now, async () => {
-    const summary = deps.load("summary");
-    const pre = deps.load("pre_delisting");
-    const ticker = await getLiveTicker(deps);
-    const snap = summary?.universe.live_snapshot;
-    const atFreeze =
-      snap && Number.isFinite(snap.total_cryptocurrencies) && Number.isFinite(snap.active_cryptocurrencies)
-        ? snap.total_cryptocurrencies - snap.active_cryptocurrencies
-        : summary
-          ? summary.universe.total - summary.universe.active
-          : null;
-    const inactiveNow =
-      ticker.source === "live" && ticker.total_cryptocurrencies !== null && ticker.active_cryptocurrencies !== null
-        ? ticker.total_cryptocurrencies - ticker.active_cryptocurrencies
-        : null;
-    const statuses: DeathDelta["status"] = [
-      {
-        endpoint: "GET /v1/global-metrics/quotes/latest",
-        timestamp: ticker.source === "live" ? ticker.timestamp : null,
-        credit_count: ticker.credit_count,
-        http_status: ticker.source === "live" ? 200 : 0,
-        error_code: ticker.source === "live" ? "0" : "cached_snapshot",
-      },
-    ];
-    const watch = (pre?.watchlist ?? []).slice(0, 100).map((w) => w.id);
-    const newly: DeathDelta["newly_inactive"] = [];
-    let live = ticker.source === "live";
-    if (watch.length) {
-      const r = await keylessGet("/v3/cryptocurrency/quotes/latest", { id: watch.join(","), skip_invalid: "true" }, { fetchImpl: deps.fetchImpl });
-      statuses.push({
-        endpoint: "GET /v3/cryptocurrency/quotes/latest",
-        timestamp: s(r.status?.timestamp),
-        credit_count: n(r.status?.credit_count),
-        http_status: r.httpStatus,
-        error_code: r.errorCode,
-      });
-      if (r.ok) {
-        live = true;
-        for (const it of asList(r.data)) {
-          const isActive = it.is_active === 1 || it.is_active === true;
-          const pairs = n(it.num_market_pairs);
-          if (!isActive || pairs === 0) {
-            newly.push({
-              id: n(it.id) ?? 0,
-              name: s(it.name) ?? "",
-              symbol: s(it.symbol) ?? "",
-              num_market_pairs: pairs,
-              is_active: isActive,
-              last_updated: s(it.last_updated),
-            });
-          }
-        }
-      }
-    }
-    const value: DeathDelta = {
-      source: live ? "live" : "cached_snapshot",
-      checked_at: new Date(now).toISOString(),
-      freeze_date: summary?.freeze_date ?? null,
-      inactive_at_freeze: atFreeze,
-      inactive_now: inactiveNow,
-      delta_inactive: atFreeze !== null && inactiveNow !== null ? inactiveNow - atFreeze : null,
-      watchlist_checked: watch.length,
-      newly_inactive: newly,
-      status: statuses,
-      note: live
-        ? "Non-active count = total_cryptocurrencies − active_cryptocurrencies (includes untracked). Watchlist coins re-checked live via keyless quotes."
-        : statuses.some((st) => st.http_status === 429 || st.error_code === "1022")
-          ? "The anonymous keyless pool is busy (HTTP 429 / error_code 1022); showing the frozen snapshot. Retry in a minute."
-          : "The keyless API could not be reached from this server; showing the frozen snapshot.",
-    };
-    return { cacheable: live, value };
   });
 }
 

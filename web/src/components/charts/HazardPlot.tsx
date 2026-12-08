@@ -51,11 +51,11 @@ export function HazardPlot({ v, height = 340 }: { v: V; height?: number }) {
     <div ref={ref} className="relative w-full">
       <svg width={width} height={height} role="img" aria-label="Annual probability of death by age">
         <g transform={`translate(${m.l},${m.t})`}>
-          <AxisLeft scale={y} x={0} format={(t) => `${Math.round(t * 100)}%`} gridWidth={iw} label="P(DIE IN NEXT YEAR)" />
-          <AxisBottom scale={x} y={ih} ticks={Array.from({ length: maxAge + 1 }, (_, i) => i).filter((i) => i % (iw < 420 ? 2 : 1) === 0)} format={(t) => `${t}`} label="AGE (YEARS)" width={iw} />
+          <AxisLeft scale={y} x={0} format={(t) => `${Math.round(t * 100)}%`} gridWidth={iw} label="CHANCE OF DYING WITHIN THE YEAR" />
+          <AxisBottom scale={x} y={ih} ticks={Array.from({ length: maxAge + 1 }, (_, i) => i).filter((i) => i % (iw < 420 ? 2 : 1) === 0)} format={(t) => `${t}`} label="AGE OF THE COIN (YEARS)" width={iw} />
           {lt.map((r) => (
             <g key={r.age} onMouseEnter={() => setHoverAge(r.age)} onMouseLeave={() => setHoverAge(null)}>
-              <rect x={x(r.age) + 3} width={bw} y={y(r.q)} height={Math.max(0, ih - y(r.q))} fill={hoverAge === r.age ? "#d9c9a8" : "#ebe3d2"} />
+              <rect x={x(r.age) + 3} width={bw} y={y(r.q)} height={Math.max(0, ih - y(r.q))} fill={hoverAge === r.age ? COLORS.rule : COLORS.grid} />
               <line x1={x(r.age) + 3 + bw / 2} x2={x(r.age) + 3 + bw / 2} y1={y(r.q_lo)} y2={y(r.q_hi)} stroke={COLORS.ink2} strokeWidth={1} />
             </g>
           ))}
@@ -64,12 +64,12 @@ export function HazardPlot({ v, height = 340 }: { v: V; height?: number }) {
           <path d={wl(widx) ?? ""} fill="none" stroke={COLORS.ink} strokeWidth={1.4} strokeDasharray="5 4" />
           <line x1={0} x2={iw} y1={y(toP(constH))} y2={y(toP(constH))} stroke={COLORS.slate} strokeWidth={1.4} strokeDasharray="2 3" />
           <text x={iw - 4} y={y(toP(constH)) - 6} textAnchor="end" className="num" style={{ fontSize: 10.5, fill: COLORS.slate }}>
-            k = 1 · no Lindy effect ({(toP(constH) * 100).toFixed(1)}%/yr)
+            if age did not matter: {(toP(constH) * 100).toFixed(0)}% a year
           </text>
         </g>
       </svg>
       {hovered && (
-        <div className="pointer-events-none absolute right-3 top-3 border border-ink bg-card px-2.5 py-1.5 text-[12px] shadow">
+        <div className="pointer-events-none absolute right-3 top-3 border border-ink bg-card px-2.5 py-1.5 text-[12px]">
           <div className="num text-ink-2">
             Age {hovered.age}–{hovered.age + 1}
           </div>

@@ -72,7 +72,7 @@ export function PreDelistingChart({ es, height = 320 }: { es: ES; height?: numbe
         </g>
       </svg>
       {hi !== null && (
-        <div className="pointer-events-none absolute right-3 top-3 border border-ink bg-card px-2.5 py-1.5 text-[12px] shadow">
+        <div className="pointer-events-none absolute right-3 top-3 border border-ink bg-card px-2.5 py-1.5 text-[12px]">
           <div className="num text-ink-2">τ = {es.tau_weeks[hi]} weeks</div>
           <div>
             Dying coins: <span className="num">{es.pairs_median[hi].toFixed(0)}</span> <span className="num text-ink-3">(IQR {es.pairs_p25[hi].toFixed(0)}–{es.pairs_p75[hi].toFixed(0)})</span>

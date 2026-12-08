@@ -33,10 +33,9 @@ honest, survivorship-free life table.
 
 | Page | What it shows |
 |---|---|
-| `/` | Survival curves (Kaplan–Meier with 95% bands) by vintage, type and chain; the Lindy test; the cohort heat map; the robustness switch (3 death definitions × migrations × stablecoins) |
+| `/` | The findings, one per section in plain English: survival curves (Kaplan–Meier with 95% bands), the Lindy test with its robustness check, listing-year vintages, births vs deaths per year, the zombie watchlist, famous graves, the Cox model's accuracy, and the API receipts |
 | `/certificate` | Pick any living coin and get its Actuarial Certificate: conditional survival odds from the Cox model, its life-table position and three dead twins. Shareable, with an OG card for X |
 | `/graveyard` | Every dead coin with its birth, death and cause (migration, exploit or collapse, liquidity dry-up, silent delisting), searchable |
-| `/judge` | A 90-second guided tour: headline finding → autopsy with the raw JSON receipt → robustness → a **live keyless call right now** → endpoints, credits and API feedback |
 | `/methodology` | Formulas, definitions and limitations (also in [`docs/methodology.md`](docs/methodology.md)) |
 
 Each number links to the CMC response it came from (Provenance drawer → `docs/proof/*.json`,

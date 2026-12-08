@@ -84,3 +84,26 @@ export function fmtDuration(years: number | null | undefined): string {
   if (years < 1) return `${Math.max(1, Math.round(years * 12))} mo`;
   return `${years.toFixed(1)} yrs`;
 }
+
+/** CMC notice text without markdown links or HTML tags, for plain display. */
+export function cleanNotice(s: string | null | undefined): string {
+  if (!s) return "";
+  // notices in the bundle are cut at a fixed length, so a link or tag can be left open at the end
+  return s
+    .replace(/\[([^\]]+)\]\([^)]*(\)|$)/g, "$1")
+    .replace(/<[^>]*(>|$)/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** A share as "1 in N" (0.1447 -> "1 in 7"). */
+export function oneIn(p: number | null | undefined): string {
+  if (!isNum(p) || p <= 0) return NA;
+  return `1 in ${Math.round(1 / p)}`;
+}
+
+/** Years as whole months when under three years ("1.407" -> "17 months"). */
+export function fmtLife(years: number | null | undefined): string {
+  if (!isNum(years)) return NA;
+  return years < 3 ? `${Math.round(years * 12)} months` : `${years.toFixed(1)} years`;
+}

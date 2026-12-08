@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { clearLiveCache, coinFromBundles, getDeathDelta, getLiveCoin, getLiveCoins, getLiveTicker, normalizeLiveCoin, cacheHeaders } from "./live";
+import { clearLiveCache, coinFromBundles, getLiveCoin, getLiveCoins, getLiveTicker, normalizeLiveCoin, cacheHeaders } from "./live";
 import { fakeLoad, json, router, SUMMARY } from "./testHelpers";
 import type { BundleMap } from "./data";
 
@@ -105,49 +105,6 @@ describe("getLiveCoin / getLiveCoins", () => {
     expect(r.coins.map((c) => c.id)).toEqual([1]);
     expect(r.missing).toEqual([424242]);
     expect((await getLiveCoins([], { load: fakeLoad({}) })).source).toBe("error");
-  });
-});
-
-describe("getDeathDelta", () => {
-  const PRE = {
-    death_profile: { n: 0, pairs_median: null, pairs_share_le1: null, volume_median: null, volume_share_lt_1k: null, mcap_median: null, last_rank_median: null },
-    watchlist: [
-      { id: 50, name: "Zombie", symbol: "ZMB", rank: 3000, pairs: 1, volume_24h: 10, market_cap: 1000, age_years: 4, score: 0.9 },
-      { id: 51, name: "Alive", symbol: "ALV", rank: 2000, pairs: 3, volume_24h: 100, market_cap: 10000, age_years: 2, score: 0.8 },
-    ],
-    watchlist_counts: { active_total: 9000, zombie_profile: 2, pairs_le1: 1, volume_lt_1k: 1 },
-  } as unknown as BundleMap["pre_delisting"];
-
-  it("computes the delta and flags watchlist coins that lost all pairs", async () => {
-    const f = router([
-      ["global-metrics", () => OK({ active_cryptocurrencies: 8990, total_cryptocurrencies: 30005, quote: { USD: {} } })],
-      [
-        "/v3/cryptocurrency/quotes/latest",
-        () =>
-          OK([
-            { id: 50, name: "Zombie", symbol: "ZMB", is_active: 1, num_market_pairs: 0, last_updated: "2026-12-10" },
-            { id: 51, name: "Alive", symbol: "ALV", is_active: 1, num_market_pairs: 3 },
-          ]),
-      ],
-    ]);
-    const d = await getDeathDelta({ load: fakeLoad({ summary: SUMMARY, pre_delisting: PRE }), fetchImpl: f });
-    expect(d.source).toBe("live");
-    expect(d.inactive_at_freeze).toBe(21000);
-    expect(d.inactive_now).toBe(21015);
-    expect(d.delta_inactive).toBe(15);
-    expect(d.watchlist_checked).toBe(2);
-    expect(d.newly_inactive.map((x) => x.symbol)).toEqual(["ZMB"]);
-    expect(d.status.map((s) => s.error_code)).toEqual(["0", "0"]);
-    expect(f.calls.length).toBe(2);
-  });
-  it("degrades to the snapshot when the pool is busy", async () => {
-    const d = await getDeathDelta({ load: fakeLoad({ summary: SUMMARY, pre_delisting: PRE }), fetchImpl: router([]) });
-    expect(d.source).toBe("cached_snapshot");
-    expect(d.inactive_now).toBeNull();
-    expect(d.delta_inactive).toBeNull();
-    expect(d.status[1].http_status).toBe(429);
-    expect(d.status[1].error_code).toBe("1022");
-    expect(d.note).toMatch(/1022/);
   });
 });
 

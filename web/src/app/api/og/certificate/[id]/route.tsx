@@ -9,13 +9,16 @@ import type { LiveCoin } from "@/lib/types";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const PAPER = "#F6F1E7";
-const INK = "#161615";
-const INK2 = "#5B5852";
-const RULE = "#D9D1C1";
-const RED = "#C43B2B";
-const GREEN = "#1B6B50";
-const OCHRE = "#B87314";
+// Ledger palette, mirrors the @theme tokens in globals.css.
+// ponytail: next/og default face. To match the site, bundle Barlow Condensed and Courier Prime .ttf files and pass them in `fonts`.
+const PAPER = "#E6EEDF";
+const INK = "#16243A";
+const INK2 = "#4A5A52";
+const RULE = "#8FB09A";
+const RED = "#B3271E";
+const GREEN = "#1E5E3F";
+const OCHRE = "#835307";
+const BLUE = "#2A4B9B";
 
 function pct(p: number): string {
   if (p >= 0.995) return "> 99%";
@@ -66,7 +69,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const ageTxt = score?.age !== null && score?.age !== undefined ? `${score.age.toFixed(1)} years old` : null;
   const rankTxt = coin?.cmc_rank ? `Rank #${coin.cmc_rank}` : null;
   const stamp = coin?.source === "live" ? "LIVE KEYLESS VERIFIED" : coin ? "FROZEN SNAPSHOT" : "NOT FOUND";
-  const stampColor = coin?.source === "live" ? GREEN : OCHRE;
+  const stampColor = coin?.source === "live" ? BLUE : OCHRE;
   const year = (summary?.freeze_date ?? new Date().toISOString()).slice(0, 4);
   const firstYear = summary?.universe.first_listing?.slice(0, 4) ?? "2013";
   const W = 380;
@@ -85,6 +88,14 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     );
   } else if (!score) {
     body = <div style={{ display: "flex", fontSize: 30, color: INK2, marginTop: 40 }}>Survival model pending: the Cox model bundle is not in this dataset yet.</div>;
+  } else if (cox && score.age !== null && score.age >= cox.baseline.t[cox.baseline.t.length - 1]) {
+    // older than anything the archive has followed: quote the relative risk, not invented odds
+    body = (
+      <div style={{ display: "flex", flexDirection: "column", marginTop: 30 }}>
+        <div style={{ display: "flex", fontSize: 60, color: OCHRE, fontWeight: 700 }}>Beyond the archive</div>
+        <div style={{ display: "flex", fontSize: 28, color: INK2, marginTop: 12 }}>{`Older than any coin CoinMarketCap has followed. Its traits carry ${Math.round(Math.abs(score.hr - 1) * 100)}% ${score.hr < 1 ? "less" : "more"} risk than an average listing.`}</div>
+      </div>
+    );
   } else {
     body = (
       <div style={{ display: "flex", flexDirection: "row", marginTop: 18, alignItems: "flex-end" }}>
@@ -92,8 +103,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
           {score.quotes.map((q) => (
             <div key={q.horizon} style={{ display: "flex", flexDirection: "column", width: 200, borderLeft: `3px solid ${INK}`, paddingLeft: 16, marginRight: 14 }}>
               <div style={{ display: "flex", fontSize: 20, letterSpacing: 2, color: INK2, textTransform: "uppercase" }}>{`${q.horizon}-year survival`}</div>
-              <div style={{ display: "flex", fontSize: 76, fontWeight: 700, color: q.p >= 0.5 ? GREEN : RED, lineHeight: 1.05 }}>{pct(q.p)}</div>
-              {q.extrapolated ? <div style={{ display: "flex", fontSize: 15, color: OCHRE }}>Weibull tail extrapolation</div> : <div style={{ display: "flex", fontSize: 15, color: PAPER }}>.</div>}
+              <div style={{ display: "flex", fontSize: 76, fontWeight: 700, color: q.p >= 0.5 ? GREEN : RED, lineHeight: 1.05 }}>{`${q.extrapolated ? "≈" : ""}${pct(q.p)}`}</div>
+              {q.extrapolated ? <div style={{ display: "flex", fontSize: 15, color: OCHRE }}>estimate past the archive</div> : <div style={{ display: "flex", fontSize: 15, color: PAPER }}>.</div>}
             </div>
           ))}
         </div>
@@ -101,7 +112,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
           <svg width={W} height={H + 4} viewBox={`0 -2 ${W} ${H + 4}`}>
             <line x1="0" y1={H / 2} x2={W} y2={H / 2} stroke={RULE} strokeWidth="1" />
             <line x1="0" y1={H} x2={W} y2={H} stroke={INK} strokeWidth="1.5" />
-            <path d={d} fill="none" stroke={GREEN} strokeWidth="4" />
+            <path d={d} fill="none" stroke={INK} strokeWidth="4" />
           </svg>
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: 16, color: INK2 }}>
             <span>today</span>
@@ -117,7 +128,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: PAPER, color: INK, padding: "40px 56px", fontFamily: "serif", border: `14px solid ${INK}` }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: PAPER, color: INK, padding: "40px 56px", fontFamily: "sans-serif", border: `14px solid ${INK}` }}>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 17, letterSpacing: 3, color: INK2, borderBottom: `2px solid ${INK}`, paddingBottom: 10 }}>
           <span>{`ACTUARY · CRYPTO LIFE TABLE CERTIFICATE · POWERED BY COINMARKETCAP DATA (${firstYear}–${year})`}</span>
         </div>

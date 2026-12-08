@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { feedbackHeadlines } from "./docs";
 import { defaultState, optionAvailable, parseVariantKey, pickVariant, resolveState, variantKey } from "./variants";
 import { fmtPct, fmtUsd, fmtDuration } from "./format";
 import { SUMMARY } from "./testHelpers";
@@ -32,19 +31,28 @@ describe("variants", () => {
   });
 });
 
-describe("docs", () => {
-  it("extracts feedback headlines in several markdown styles", () => {
-    const md = "# API feedback\n\n## Summary\n\n## 1. `quote` shape differs between v1 and v3\nbody\n### Missing deactivation_reason field\n\n1. **Three birth dates:** body\n2. **Billing batches.** body";
-    expect(feedbackHeadlines(md)).toEqual(["quote shape differs between v1 and v3", "Missing deactivation_reason field", "Three birth dates", "Billing batches"]);
-    expect(feedbackHeadlines(null)).toEqual([]);
-  });
-});
-
 describe("format never invents numbers", () => {
   it("renders missing values as a dash", () => {
     expect(fmtPct(null)).toBe("—");
     expect(fmtUsd(undefined)).toBe("—");
     expect(fmtDuration(null)).toBe("—");
     expect(fmtPct(0.123)).toBe("12.3%");
+  });
+});
+
+describe("plain-language formatting", () => {
+  it("strips markdown links and HTML from CMC notices", async () => {
+    const { cleanNotice } = await import("./format");
+    expect(cleanNotice('Has [ceased its operations](https://x.y/z). See <a href="https://a.b">here</a>.')).toBe("Has ceased its operations. See here.");
+    expect(cleanNotice(null)).toBe("");
+    expect(cleanNotice("see the [SEC press release](https://www.sec.gov/l")).toBe("see the SEC press release");
+    expect(cleanNotice('please navigate <a href=" https://medium.com/oy')).toBe("please navigate");
+  });
+  it("writes shares and lifetimes the way people say them", async () => {
+    const { oneIn, fmtLife } = await import("./format");
+    expect(oneIn(0.1447)).toBe("1 in 7");
+    expect(oneIn(0)).toBe("—");
+    expect(fmtLife(1.407)).toBe("17 months");
+    expect(fmtLife(4.25)).toBe("4.3 years");
   });
 });

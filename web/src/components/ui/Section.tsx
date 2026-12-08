@@ -1,16 +1,15 @@
 import type { ReactNode } from "react";
 
-export function Section({ id, number, kicker, title, dek, children, aside }: { id?: string; number?: string; kicker?: string; title: string; dek?: ReactNode; children: ReactNode; aside?: ReactNode }) {
+export function Section({ id, number, title, dek, children, aside }: { id?: string; number?: string; title: ReactNode; dek?: ReactNode; children: ReactNode; aside?: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-28 border-t border-ink pt-6 pb-14">
+    <section id={id} className="scroll-mt-28 border-t-2 border-ink pt-6 pb-14">
       <div className="mb-6 grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
         <div>
-          <div className="kicker">
-            {number && <span className="mr-2 text-vermilion">§{number}</span>}
-            {kicker}
-          </div>
-          <h2 className="headline mt-1 text-[30px] md:text-[38px]">{title}</h2>
-          {dek && <div className="mt-2 max-w-3xl font-serif text-[17px] leading-relaxed text-ink-2">{dek}</div>}
+          <h2 className="headline text-[32px] md:text-[42px]">
+            {number && <span className="mr-3 text-ink-3">{number}.</span>}
+            {title}
+          </h2>
+          {dek && <div className="mt-3 max-w-3xl text-[17px] leading-relaxed text-ink">{dek}</div>}
         </div>
         {aside && <div className="md:text-right">{aside}</div>}
       </div>
@@ -34,7 +33,7 @@ export function Stat({ label, value, sub, tone = "ink", big = false }: { label: 
   return (
     <div>
       <div className="kicker">{label}</div>
-      <div className={`headline ${big ? "text-[52px] md:text-[68px]" : "text-[30px]"} ${color} mt-1 leading-none`}>{value}</div>
+      <div className={`figure ${big ? "text-[40px] md:text-[52px]" : "text-[28px]"} ${color} mt-1`}>{value}</div>
       {sub && <div className="mt-1.5 text-[13px] text-ink-2">{sub}</div>}
     </div>
   );
@@ -42,7 +41,7 @@ export function Stat({ label, value, sub, tone = "ink", big = false }: { label: 
 
 export function LegendSwatch({ color, label, dashed = false, band = false }: { color: string; label: string; dashed?: boolean; band?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-1.5 text-[12px] text-ink-2">
+    <span className="num inline-flex items-center gap-1.5 text-[13px] text-ink">
       {band ? (
         <span className="inline-block h-2.5 w-5" style={{ background: color, opacity: 0.25 }} />
       ) : (

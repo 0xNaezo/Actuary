@@ -25,8 +25,8 @@ function renderMd(md: string): string {
 
 function Formula({ children, note }: { children: ReactNode; note?: ReactNode }) {
   return (
-    <div className="my-3 border-l-2 border-ink bg-card px-4 py-3">
-      <div className="font-serif text-[19px] italic">{children}</div>
+    <div className="my-3 border border-ink bg-card px-4 py-3">
+      <div className="num text-[17px]">{children}</div>
       {note && <div className="mt-1 text-[13px] text-ink-2">{note}</div>}
     </div>
   );
@@ -34,8 +34,8 @@ function Formula({ children, note }: { children: ReactNode; note?: ReactNode }) 
 
 function H2({ id, n, children }: { id: string; n: string; children: ReactNode }) {
   return (
-    <h2 id={id} className="headline mt-12 scroll-mt-20 border-t border-ink pt-5 text-[30px]">
-      <span className="mr-2 text-vermilion">§{n}</span>
+    <h2 id={id} className="headline mt-12 scroll-mt-20 border-t-2 border-ink pt-5 text-[32px]">
+      <span className="mr-3 text-ink-3">{n}.</span>
       {children}
     </h2>
   );
@@ -52,21 +52,20 @@ export default function MethodologyPage() {
 
   return (
     <main className="mx-auto max-w-[980px] px-4 py-8 md:px-8">
-      <div className="kicker">Methodology · how every number is made</div>
-      <h1 className="headline mt-1 text-[40px] md:text-[54px]">The actuarial method, applied to crypto</h1>
+      <h1 className="headline text-[40px] md:text-[54px]">Methodology</h1>
       <p className="prose-ledger mt-3 text-ink-2">
-        Each listing is a life: it is born on its first CoinMarketCap record and dies when it meets one of the death definitions below. Coins still alive at the freeze date are right-censored, exactly as living policyholders are in an
-        insurer&apos;s life table. No number on this site is typed in by hand; each one is computed from the bundles in <code className="num">web/public/data</code> and traced to a CMC endpoint.
+        Each listing is treated as a life. It starts on the coin&apos;s first CoinMarketCap record and ends when the coin meets one of the death definitions below. Coins still alive at the freeze date are right-censored, as living policyholders are in an
+        insurer&apos;s life table. Every number on the site is computed from the bundles in <code className="num">web/public/data</code>, and each traces back to a CMC endpoint.
       </p>
       <nav className="num mt-5 flex flex-wrap gap-x-4 gap-y-1 border-y border-rule py-2 text-[12px] text-ink-2">
-        <a href="#deaths">§1 Death</a>
-        <a href="#estimators">§2 Estimators</a>
-        <a href="#cox">§3 Cox &amp; certificates</a>
-        <a href="#twins">§4 Dead twins</a>
-        <a href="#portfolio">§5 Portfolio</a>
-        <a href="#endpoints">§6 Endpoints &amp; credits</a>
-        <a href="#notes">§7 Full notes</a>
-        <a href="#feedback">§8 API feedback</a>
+        <a href="#deaths">1. Death</a>
+        <a href="#estimators">2. Estimators</a>
+        <a href="#cox">3. Cox &amp; certificates</a>
+        <a href="#twins">4. Dead twins</a>
+        <a href="#portfolio">5. Portfolio</a>
+        <a href="#endpoints">6. Endpoints &amp; credits</a>
+        <a href="#notes">7. Full notes</a>
+        <a href="#feedback">8. API feedback</a>
       </nav>
 
       <H2 id="deaths" n="1">
@@ -158,7 +157,7 @@ export default function MethodologyPage() {
               {cox.covariates.map((c) => (
                 <tr key={c.name}>
                   <td>
-                    {c.label} <code className="num block text-[10.5px] text-ink-3">{c.name}</code>
+                    {c.label} <code className="num block text-[11.5px] text-ink-3">{c.name}</code>
                   </td>
                   <td className="num text-right">
                     {fmtHr(c.hr)} ({fmtHr(c.hr_lo)}–{fmtHr(c.hr_hi)})

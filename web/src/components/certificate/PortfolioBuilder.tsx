@@ -103,8 +103,8 @@ export function PortfolioBuilder({ cox, lindy }: { cox: CoxModel | null; lindy: 
                 <tr key={r.id}>
                   <td>
                     <span className="font-medium">{name}</span> <span className="num text-ink-2">{sym}</span>
-                    {p && !p.active && <span className="ml-1 text-[11px] text-vermilion">† inactive</span>}
-                    {p?.source === "cached_snapshot" && <span className="ml-1 text-[10px] text-ochre">snapshot</span>}
+                    {p && !p.active && <span className="ml-1 text-[12px] text-vermilion">† inactive</span>}
+                    {p?.source === "cached_snapshot" && <span className="ml-1 text-[11px] text-ochre">snapshot</span>}
                   </td>
                   <td className="text-right">
                     <input
@@ -138,32 +138,32 @@ export function PortfolioBuilder({ cox, lindy }: { cox: CoxModel | null; lindy: 
           <div className="mt-3 grid grid-cols-2 gap-4">
             <div>
               <div className="text-[12px] text-ink-2">Expected surviving capital, 3y / 5y</div>
-              <div className="headline text-[34px] leading-tight">
+              <div className="figure text-[28px] leading-tight">
                 <span className="text-green">{fmtPct(quote.expectedSurvivingWeight[3], 0)}</span> / <span>{fmtPct(quote.expectedSurvivingWeight[5], 0)}</span>
               </div>
             </div>
             <div>
               <div className="text-[12px] text-ink-2">Expected survivors, 3y / 5y</div>
-              <div className="headline text-[34px] leading-tight">
+              <div className="figure text-[28px] leading-tight">
                 {quote.expectedSurvivors[3].toFixed(1)} / {quote.expectedSurvivors[5].toFixed(1)} <span className="text-base text-ink-2">of {positions.length}</span>
               </div>
             </div>
             <div>
               <div className="text-[12px] text-ink-2">P(lose ≥ 1 position), 5y</div>
-              <div className="headline text-[34px] leading-tight text-vermilion">{fmtPct(quote.pLoseAtLeastOne[5], 0)}</div>
+              <div className="figure text-[28px] leading-tight text-vermilion">{fmtPct(quote.pLoseAtLeastOne[5], 0)}</div>
             </div>
             <div>
               <div className="text-[12px] text-ink-2">Actuarial net mortality rate</div>
-              <div className="headline text-[34px] leading-tight">{fmtPct(quote.netMortalityRate, 1)}</div>
-              <div className="text-[11px] text-ink-3">weighted 1-year death probability</div>
+              <div className="figure text-[28px] leading-tight">{fmtPct(quote.netMortalityRate, 1)}</div>
+              <div className="text-[12px] text-ink-3">weighted 1-year death probability</div>
             </div>
           </div>
           {quote.weakest && (
             <p className="mt-4 border-t border-rule pt-3 text-[13px]">
-              Weakest link: <strong>{quote.weakest.name}</strong> — {fmtPct(quote.weakest.p5, 0)} chance to survive five years.
+              Weakest holding: <strong>{quote.weakest.name}</strong>, with a {fmtPct(quote.weakest.p5, 0)} chance to survive five years.
             </p>
           )}
-          <p className="mt-2 text-[11px] leading-snug text-ink-3">
+          <p className="mt-2 text-[12px] leading-snug text-ink-3">
             P(lose ≥ 1) assumes independent deaths. In a crypto winter deaths are correlated, so the true tail risk is higher than shown.
           </p>
         </div>

@@ -22,8 +22,11 @@ export function MigrationSection({ mm }: { mm: MigrationMatrix | null }) {
     <Section
       id="migration"
       number="3"
-      kicker="Rating migration, S&P style"
-      title="Once you fall out of the Top-100, do you come back?"
+      title={
+        <>
+          Once you fall out of the <span className="whitespace-nowrap">Top-100</span>, do you come back?
+        </>
+      }
       dek={
         mm ? (
           <>
@@ -65,7 +68,7 @@ export function MigrationSection({ mm }: { mm: MigrationMatrix | null }) {
           <div className="space-y-4">
             <div className="border border-ink bg-ink p-5 text-paper">
               <div className="kicker text-paper/70">Comeback rate</div>
-              <div className="headline mt-1 text-[56px] leading-none">{fmtPct(mm.comeback_rate)}</div>
+              <div className="figure mt-1 text-[44px]">{fmtPct(mm.comeback_rate)}</div>
               <div className="num mt-2 text-[12px] text-paper/80">
                 95% CI {fmtPct(mm.comeback_ci[0])}–{fmtPct(mm.comeback_ci[1])} · n = {mm.comeback_n.toLocaleString()} durable exits from the Top-100
               </div>
@@ -94,7 +97,7 @@ export function MigrationSection({ mm }: { mm: MigrationMatrix | null }) {
                   ))}
                 </tbody>
               </table>
-              <p className="num mt-2 text-[11px] text-ink-3">
+              <p className="num mt-2 text-[12px] text-ink-3">
                 {mm.pairs_1y.toLocaleString()} one-year and {mm.pairs_3y.toLocaleString()} three-year coin-transitions.
               </p>
             </div>
