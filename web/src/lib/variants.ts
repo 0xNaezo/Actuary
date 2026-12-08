@@ -19,7 +19,7 @@ export const DEATH_DEFS: { id: DeathDef; label: string; short: string; rule: str
   { id: "economic", label: "Economic: −95%", short: "Econ −95%", rule: "Fell ≥95% from its peak and never recovered 2× off the low within 52 weeks." },
 ];
 
-export const BACKFILL_HINT = "Requires the Startup historical backfill (listings/historical 2013–2026)";
+export const BACKFILL_HINT = "Needs paid-plan historical snapshots (listings/historical); not in this keyless build";
 
 export function variantKey(s: MethodologyState): VariantKey {
   return `${s.scope}|${s.def}|m${s.exMig ? 1 : 0}|s${s.exStables ? 1 : 0}`;

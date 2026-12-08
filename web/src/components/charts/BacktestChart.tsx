@@ -68,7 +68,7 @@ export function BacktestChart({ s, height = 340 }: { s: S; height?: number }) {
         </g>
       </svg>
       {hover !== null && (
-        <div className="pointer-events-none absolute left-16 top-3 border border-ink bg-card px-2.5 py-1.5 text-[12px] shadow">
+        <div className="pointer-events-none absolute left-16 top-3 border border-ink bg-card px-2.5 py-1.5 text-[12px]">
           <div className="num text-ink-2">{s.dates[hover]}</div>
           {series.map((se) => (
             <div key={se.key} className="flex justify-between gap-4">

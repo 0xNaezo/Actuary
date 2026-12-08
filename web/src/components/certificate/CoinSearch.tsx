@@ -40,7 +40,7 @@ export function searchCoins(all: CoinHit[], q: string, limit = 8): CoinHit[] {
   return scored.slice(0, limit).map((x) => x.h);
 }
 
-export function CoinSearch({ onPick, placeholder = "Search any coin: name, ticker or CMC ID…", autoFocus = false }: { onPick: (h: CoinHit) => void; placeholder?: string; autoFocus?: boolean }) {
+export function CoinSearch({ onPick, placeholder = "Name, ticker or CMC ID", autoFocus = false, id }: { onPick: (h: CoinHit) => void; placeholder?: string; autoFocus?: boolean; id?: string }) {
   const { hits, loading } = useDirectory();
   const [q, setQ] = useState("");
   const [hi, setHi] = useState(0);
@@ -54,6 +54,7 @@ export function CoinSearch({ onPick, placeholder = "Search any coin: name, ticke
     <div className="relative">
       <input
         className="input"
+        id={id}
         value={q}
         autoFocus={autoFocus}
         placeholder={loading ? "Loading coin directory…" : placeholder}
@@ -72,14 +73,14 @@ export function CoinSearch({ onPick, placeholder = "Search any coin: name, ticke
         aria-label="Search coins"
       />
       {q && (results.length > 0 || asId) && (
-        <ul className="absolute z-30 mt-1 max-h-80 w-full overflow-y-auto border border-ink bg-card shadow-lg" role="listbox">
+        <ul className="absolute z-30 mt-1 max-h-80 w-full overflow-y-auto border border-ink bg-card" role="listbox">
           {results.map((h, i) => (
             <li key={h.id} role="option" aria-selected={i === hi}>
               <button className={`flex w-full items-center justify-between gap-3 px-3 py-1.5 text-left text-[13px] ${i === hi ? "bg-paper-deep" : ""}`} onMouseEnter={() => setHi(i)} onClick={() => pick(h)}>
                 <span>
                   <span className="font-medium">{h.name}</span> <span className="num text-ink-2">{h.symbol}</span>
                 </span>
-                <span className="num text-[11px] text-ink-3">
+                <span className="num text-[12px] text-ink-3">
                   {h.active ? (h.rank ? `#${h.rank}` : "active") : "† inactive"} · id {h.id}
                 </span>
               </button>
@@ -88,7 +89,7 @@ export function CoinSearch({ onPick, placeholder = "Search any coin: name, ticke
           {asId && !results.some((r) => r.id === asId) && (
             <li>
               <button className="w-full px-3 py-1.5 text-left text-[13px] text-slate" onClick={() => pick({ id: asId, name: `CMC #${asId}`, symbol: "", slug: "", rank: null, active: true })}>
-                Look up CMC ID {asId} live via the keyless API →
+                Look up CMC ID {asId}
               </button>
             </li>
           )}

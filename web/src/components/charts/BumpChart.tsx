@@ -7,7 +7,7 @@ import type { BumpChart as BC } from "@/lib/types";
 import { useWidth } from "@/lib/useWidth";
 import { COLORS } from "./Axis";
 
-const REGIME_FILL: Record<string, string> = { Euphoria: "rgba(196,59,43,0.07)", Winter: "rgba(39,86,122,0.08)", Transition: "transparent" };
+const REGIME_FILL: Record<string, string> = { Euphoria: "rgba(179,39,30,0.08)", Winter: "rgba(42,75,155,0.09)", Transition: "transparent" };
 
 /** "River of tombstones": every coin that ever reached the Top-20, 2013–2026. */
 export function BumpChart({ data, onTombstone, height = 460 }: { data: BC; onTombstone?: (coin: BC["coins"][number]) => void; height?: number }) {
@@ -61,7 +61,7 @@ export function BumpChart({ data, onTombstone, height = 460 }: { data: BC; onTom
             ))}
           {[1, 5, 10, 15, 20].map((r) => (
             <g key={r} className="chart-axis">
-              <line x1={0} x2={iw} y1={y(r)} y2={y(r)} stroke="#ece7dc" style={{ stroke: "#ece7dc" }} />
+              <line x1={0} x2={iw} y1={y(r)} y2={y(r)} stroke={COLORS.grid} style={{ stroke: COLORS.grid }} />
               <text x={-8} y={y(r)} dy="0.32em" textAnchor="end">
                 #{r}
               </text>
@@ -121,7 +121,7 @@ export function BumpChart({ data, onTombstone, height = 460 }: { data: BC; onTom
         </g>
       </svg>
       {hover !== null && (
-        <div className="pointer-events-none absolute left-12 top-8 border border-ink bg-card px-2.5 py-1.5 text-[12px] shadow">
+        <div className="pointer-events-none absolute left-12 top-8 border border-ink bg-card px-2.5 py-1.5 text-[12px]">
           <div className="font-medium">
             {data.coins[hover].name} <span className="num text-ink-2">{data.coins[hover].symbol}</span>
           </div>
@@ -129,7 +129,7 @@ export function BumpChart({ data, onTombstone, height = 460 }: { data: BC; onTom
             best rank #{Math.min(...(data.coins[hover].ranks.filter((r) => r !== null) as number[]))} ·{" "}
             {data.coins[hover].status === "dead" ? `† ${data.coins[hover].death_date?.slice(0, 7) ?? ""}` : data.coins[hover].status === "alive" ? "alive" : "left the Top-20"}
           </div>
-          {data.coins[hover].status === "dead" && <div className="text-[11px] text-ink-3">click the † for the autopsy</div>}
+          {data.coins[hover].status === "dead" && <div className="text-[12px] text-ink-3">click the † for the autopsy</div>}
         </div>
       )}
     </div>

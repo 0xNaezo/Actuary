@@ -25,7 +25,7 @@ export function EndpointTable({ m, showDates = false }: { m: Pick<ProvenanceMani
             <td className="num text-right">{fmtInt(e.calls)}</td>
             <td className="num text-right">{fmtInt(e.credits)}</td>
             {showDates && (
-              <td className="num text-[11px] text-ink-2">
+              <td className="num text-[12px] text-ink-2">
                 {e.first_ts ? fmtDate(e.first_ts) : "—"} – {e.last_ts ? fmtDate(e.last_ts) : "—"}
               </td>
             )}

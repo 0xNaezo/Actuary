@@ -9,7 +9,6 @@ vi.mock("@/lib/liveServer", () => ({ serverDeps: deps }));
 const coinRoute = await import("../app/api/cmc/coin/[id]/route");
 const coinsRoute = await import("../app/api/cmc/coins/route");
 const tickerRoute = await import("../app/api/cmc/live-ticker/route");
-const deltaRoute = await import("../app/api/cmc/death-delta/route");
 
 const ctx = (id: string) => ({ params: Promise.resolve({ id }) });
 
@@ -50,13 +49,10 @@ describe("/api/cmc/coins", () => {
   });
 });
 
-describe("/api/cmc/live-ticker and /api/cmc/death-delta", () => {
+describe("/api/cmc/live-ticker", () => {
   it("never fail when the keyless pool answers 429 / 1022", async () => {
     const t = await tickerRoute.GET();
     expect(t.status).toBe(200);
     expect(((await t.json()) as { source: string }).source).toBe("cached_snapshot");
-    const d = await deltaRoute.GET();
-    expect(d.status).toBe(200);
-    expect(((await d.json()) as { source: string }).source).toBe("cached_snapshot");
   });
 });

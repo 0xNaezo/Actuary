@@ -26,7 +26,7 @@ export function CoxForestPlot({ covariates }: { covariates: CoxCovariate[] }) {
         <g transform={`translate(${labelW},${m.t})`}>
           {ticks.map((t) => (
             <g key={t} transform={`translate(${x(t)},0)`}>
-              <line y1={-6} y2={rowH * covariates.length} stroke={t === 1 ? COLORS.ink : "#ece7dc"} strokeWidth={t === 1 ? 1.2 : 1} />
+              <line y1={-6} y2={rowH * covariates.length} stroke={t === 1 ? COLORS.ink : COLORS.grid} strokeWidth={t === 1 ? 1.2 : 1} />
               <text y={rowH * covariates.length + 16} textAnchor="middle" className="num" style={{ fontSize: 10.5, fill: COLORS.ink2 }}>
                 ×{t}
               </text>
@@ -44,13 +44,13 @@ export function CoxForestPlot({ covariates }: { covariates: CoxCovariate[] }) {
             const cy = i * rowH + rowH / 2;
             return (
               <g key={c.name}>
-                {i % 2 === 0 && <rect x={-labelW} y={i * rowH} width={width} height={rowH} fill="#faf8f3" />}
+                {i % 2 === 0 && <rect x={-labelW} y={i * rowH} width={width} height={rowH} fill={COLORS.paper} />}
                 <text x={-10} y={cy} dy="0.32em" textAnchor="end" style={{ fontSize: 12, fill: COLORS.ink }}>
                   <title>{c.label}</title>
                   {c.label.length > maxChars ? c.label.slice(0, maxChars - 1) + "…" : c.label}
                 </text>
                 <line x1={x(Math.max(x.domain()[0], c.hr_lo))} x2={x(Math.min(x.domain()[1], c.hr_hi))} y1={cy} y2={cy} stroke={color} strokeWidth={2} />
-                <rect x={x(c.hr) - 4.5} y={cy - 4.5} width={9} height={9} fill={sig ? color : "#fff"} stroke={color} strokeWidth={1.5} />
+                <rect x={x(c.hr) - 4.5} y={cy - 4.5} width={9} height={9} fill={sig ? color : COLORS.sheet} stroke={color} strokeWidth={1.5} />
                 {statW > 0 && (
                   <text x={plotW + 12} y={cy} dy="0.32em" className="num" style={{ fontSize: 11, fill: COLORS.ink2 }}>
                     ×{c.hr.toFixed(2)} [{c.hr_lo.toFixed(2)}–{c.hr_hi.toFixed(2)}]{c.p < 0.001 ? " ***" : c.p < 0.01 ? " **" : c.p < 0.05 ? " *" : ""}

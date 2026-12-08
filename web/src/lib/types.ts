@@ -434,17 +434,3 @@ export interface LiveCoins {
   coins: LiveCoin[];
   missing: number[];
 }
-
-/** /api/cmc/death-delta */
-export interface DeathDelta {
-  source: "live" | "cached_snapshot";
-  checked_at: string;
-  freeze_date: string | null;
-  inactive_at_freeze: number | null;
-  inactive_now: number | null;
-  delta_inactive: number | null;
-  watchlist_checked: number;
-  newly_inactive: { id: number; name: string; symbol: string; num_market_pairs: number | null; is_active: boolean; last_updated: string | null }[];
-  status: { endpoint: string; timestamp: string | null; credit_count: number | null; http_status: number; error_code: string }[];
-  note?: string;
-}

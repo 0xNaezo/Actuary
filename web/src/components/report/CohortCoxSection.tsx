@@ -6,116 +6,139 @@ import { useMethodology } from "@/components/controls/MethodologyContext";
 import { CohortHeatmap } from "@/components/charts/CohortHeatmap";
 import { CoxForestPlot } from "@/components/charts/CoxForestPlot";
 import { Panel, Section } from "@/components/ui/Section";
-import { Pending, VariantNote } from "@/components/ui/Pending";
+import { VariantNote } from "@/components/ui/Pending";
+import { Term } from "@/components/ui/Term";
 import { ProvenancePill } from "@/components/provenance/ProvenancePill";
 import { describeKey, pickVariant } from "@/lib/variants";
-import { fmtPct } from "@/lib/format";
+import { fmtInt, fmtPct } from "@/lib/format";
 import { CalibrationNote } from "./CalibrationNote";
 
-export function CohortCoxSection({ summary, heatmap, cox }: { summary: Summary; heatmap: CH | null; cox: CoxModel | null }) {
+const REFS: ProvenanceRef[] = [
+  { endpoint: "GET /v1/cryptocurrency/map", fields: "data[].{first_historical_data,last_historical_data,platform}", mode: "keyless" },
+  { endpoint: "GET /v2/cryptocurrency/info", fields: 'data["<id>"].{category,tags,platform,date_added,notice}', mode: "keyless" },
+];
+
+/** Finding 3: survival by listing year. The title is computed from the best and worst vintage at age three. */
+export function VintageSection({ summary, heatmap }: { summary: Summary; heatmap: CH | null }) {
   const { key } = useMethodology();
   const [sel, setSel] = useState<number | null>(null);
   const hv = pickVariant(heatmap?.variants, key, summary.headline_key);
-  const selRow = hv.value?.rows.find((r) => r.year === sel) ?? null;
-  const refs: ProvenanceRef[] = [
-    { endpoint: "GET /v1/cryptocurrency/map", fields: "data[].{first_historical_data,last_historical_data,platform}", mode: "keyless" },
-    { endpoint: "GET /v2/cryptocurrency/info", fields: 'data["<id>"].{category,tags,platform,date_added,notice}', mode: "keyless" },
-    ...(cox?.tier === "snapshots"
-      ? [
-          { endpoint: "GET /v1/cryptocurrency/listings/historical", fields: "data[].{cmc_rank,num_market_pairs,quote.USD.volume_24h,quote.USD.market_cap}", mode: "startup" as const },
-          { endpoint: "GET /v1/global-metrics/quotes/historical", fields: "data.quotes[].quote.USD.total_market_cap → c(t)", mode: "startup" as const },
-        ]
-      : []),
-  ];
-  const strongest = cox ? [...cox.covariates].filter((c) => c.p < 0.05).sort((a, b) => Math.abs(b.beta) - Math.abs(a.beta))[0] : null;
+  if (!hv.value) return null;
+  const rows = hv.value.rows;
+  const i3 = hv.value.ages.indexOf(3);
+  const at3 = rows.filter((r) => r.n >= 100 && i3 >= 0 && r.retention[i3] !== null);
+  const best = at3.length ? at3.reduce((a, b) => ((b.retention[i3] as number) > (a.retention[i3] as number) ? b : a)) : null;
+  const worst = at3.length ? at3.reduce((a, b) => ((b.retention[i3] as number) < (a.retention[i3] as number) ? b : a)) : null;
+  const ratio = best && worst ? Math.round((best.retention[i3] as number) / (worst.retention[i3] as number)) : null;
+  const selRow = rows.find((r) => r.year === sel) ?? null;
+  const known = selRow ? selRow.retention.filter((x) => x !== null) : [];
 
   return (
     <Section
       id="vintage"
-      number="2"
-      kicker="Vintage effects & the Cox model"
-      title="Children of the bubble"
+      number="3"
+      title={best && worst && ratio && ratio >= 2 ? `A coin listed in ${worst.year} was ${ratio}× less likely to reach age three than one listed in ${best.year}` : "Survival by listing year"}
       dek={
-        strongest ? (
+        best && worst ? (
           <>
-            Retention by year of entry, and what each trait does to the hazard holding the others fixed. The largest significant association:{" "}
-            <strong className={strongest.hr > 1 ? "text-vermilion" : "text-green"}>
-              {strongest.label} ×{strongest.hr.toFixed(2)}
-            </strong>{" "}
-            on the risk of death. Hazard ratios are associations, not causes.
+            Each row is a listing year; each cell is the share of that year&apos;s coins still alive N years later. Green means most survived, red means most died. Of the <span className="num">{fmtInt(best.n)}</span> coins listed in {best.year},{" "}
+            <strong className="num text-green">{fmtPct(best.retention[i3], 0)}</strong> were alive three years on; of the <span className="num">{fmtInt(worst.n)}</span> listed in {worst.year}, only <strong className="num text-vermilion">{fmtPct(worst.retention[i3], 0)}</strong>.
           </>
-        ) : (
-          "Retention by year of entry and a multivariate Cox proportional-hazards model. Hazard ratios are associations, not causes."
-        )
+        ) : undefined
       }
-      aside={<ProvenancePill refs={refs} title="Cohorts & Cox model" />}
+      aside={<ProvenancePill refs={REFS} title="Survival by listing year" />}
     >
-      <div className="grid gap-5 xl:grid-cols-[1.15fr_1fr]">
-        <Panel title={<div className="kicker">Cohort retention — share alive N years after entry</div>}>
-          <VariantNote requested={key} shown={hv.key} />
-          {hv.value ? (
+      <Panel
+        title={
+          <>
+            <div className="kicker">Share alive N years after listing</div>
+            <div className="text-[13px] text-ink-2">Click a year for detail. Boom and lull describe how many new coins were being listed that year.</div>
+          </>
+        }
+      >
+        <VariantNote requested={key} shown={hv.key} />
+        <CohortHeatmap v={hv.value} onSelect={setSel} selected={sel} />
+        {selRow && (
+          <p className="mt-3 border-t border-rule pt-2 text-[14px]">
+            <strong className="num">{selRow.year}</strong>: {selRow.n.toLocaleString()} coins listed, {selRow.deaths.toLocaleString()} dead so far.
+            {selRow.retention[0] !== null && <> After one year {fmtPct(selRow.retention[0])} were alive</>}
+            {known.length > 2 && (
+              <>
+                ; after {known.length} years, {fmtPct(known[known.length - 1] as number)}.
+              </>
+            )}
+          </p>
+        )}
+      </Panel>
+    </Section>
+  );
+}
+
+/** The model behind the certificate, with its honest out-of-sample check. */
+export function ModelSection({ cox }: { cox: CoxModel | null }) {
+  if (!cox) return null;
+  const val = cox.validation;
+  const q = val?.risk_quintiles ?? [];
+  const safest = q[0];
+  const riskiest = q[q.length - 1];
+  const strongest = [...cox.covariates].filter((c) => c.p < 0.05).sort((a, b) => Math.abs(b.beta) - Math.abs(a.beta))[0];
+  return (
+    <Section
+      id="model"
+      number="6"
+      title="Traits at listing predict which coins die, but only weakly"
+      dek={
+        <>
+          A <Term k="cox">Cox model</Term> estimates how each trait a coin has when it is listed changes its risk of dying.
+          {strongest && (
             <>
-              <CohortHeatmap v={hv.value} onSelect={setSel} selected={sel} />
-              {selRow && (
-                <p className="mt-3 border-t border-rule pt-2 text-[13px]">
-                  <strong className="num">{selRow.year}</strong> entrants: {selRow.n.toLocaleString()} coins, {selRow.deaths.toLocaleString()} dead so far.
-                  {selRow.retention[0] !== null && <> After one year {fmtPct(selRow.retention[0])} were alive</>}
-                  {selRow.retention.filter((x) => x !== null).length > 2 && (
-                    <>
-                      ; after {selRow.retention.filter((x) => x !== null).length} years, {fmtPct(selRow.retention.filter((x) => x !== null).slice(-1)[0] as number)}.
-                    </>
-                  )}
-                  {selRow.regime && <> Entry regime: {selRow.regime}.</>}
-                </p>
-              )}
+              {" "}
+              The largest effect is {strongest.label.toLowerCase()}, with {strongest.hr > 1 ? `${Math.round((strongest.hr - 1) * 100)}% more` : `${Math.round((1 - strongest.hr) * 100)}% less`} risk.
             </>
-          ) : (
-            <Pending compact title="Cohort heatmap pending" unlockedBy={["GET /v1/cryptocurrency/map"]} />
           )}
-        </Panel>
+          {safest && riskiest && (
+            <>
+              {" "}
+              Fitted on coins listed up to {val?.train_cutoff.slice(0, 4)} and tested on later ones, it put the right coin of a pair first {Math.round(val!.c_index * 100)}% of the time (guessing gives 50%). Of the fifth it rated safest,{" "}
+              <strong className="num">{fmtPct(safest.observed, 0)}</strong> were alive after three years; of the riskiest fifth, <strong className="num">{fmtPct(riskiest.observed, 0)}</strong>.
+            </>
+          )}
+        </>
+      }
+      aside={<ProvenancePill refs={REFS} title="Cox model" />}
+    >
+      <div className="grid gap-5 xl:grid-cols-[1fr_1fr]">
         <Panel
           title={
             <>
-              <div className="kicker">Cox proportional hazards · hazard ratio (log scale)</div>
-              {cox && <span className="num text-[11px] text-ink-2">{describeKey(cox.key)}</span>}
+              <div className="kicker">What each trait does to the risk of dying</div>
+              <span className="num text-[12px] text-ink-2">{describeKey(cox.key)}</span>
             </>
           }
           footer={
-            cox ? (
-              <span>
-                n = {cox.n.toLocaleString()}, deaths = {cox.deaths.toLocaleString()}. Filled squares: p &lt; 0.05. Reference platform: {cox.reference_platform}. Covariates measured at entry only (no look-ahead).
-              </span>
-            ) : undefined
+            <span>
+              Left of ×1: lower risk; right: higher. Filled squares are statistically significant (p &lt; 0.05). {fmtInt(cox.n)} coins, {fmtInt(cox.deaths)} deaths. Traits are measured at listing, so the model sees nothing from later. These are associations and do not show cause.
+            </span>
           }
         >
-          {cox ? (
-            <>
-              <CoxForestPlot covariates={cox.covariates} />
-              <div className="mt-4 grid grid-cols-2 gap-px border border-ink bg-ink md:grid-cols-4">
-                <div className="bg-paper p-3">
-                  <div className="kicker">C-index (train)</div>
-                  <div className="headline text-2xl">{cox.concordance_train.toFixed(3)}</div>
-                </div>
-                <div className="bg-paper p-3">
-                  <div className="kicker">C-index (out of sample)</div>
-                  <div className="headline text-2xl text-slate">{cox.validation ? cox.validation.c_index.toFixed(3) : "—"}</div>
-                </div>
-                <div className="bg-paper p-3">
-                  <div className="kicker">Brier 3y (model / null)</div>
-                  <div className="num mt-1 text-[15px]">
-                    {cox.validation?.brier_3y !== null && cox.validation?.brier_3y !== undefined ? cox.validation.brier_3y.toFixed(3) : "—"} / {cox.validation?.brier_3y_null !== null && cox.validation?.brier_3y_null !== undefined ? cox.validation.brier_3y_null.toFixed(3) : "—"}
-                  </div>
-                </div>
-                <div className="bg-paper p-3">
-                  <div className="kicker">Temporal split</div>
-                  <div className="mt-1 text-[12px] leading-snug">{cox.validation ? `train ≤ ${cox.validation.train_cutoff}; test ${cox.validation.test_window}` : "—"}</div>
-                </div>
+          <CoxForestPlot covariates={cox.covariates} />
+        </Panel>
+        <Panel title={<div className="kicker">Test on coins listed after the training period</div>}>
+          <div className="grid grid-cols-2 gap-px border border-ink bg-ink">
+            <div className="bg-card p-3">
+              <div className="kicker">
+                Ranking accuracy (<Term k="cindex">C-index</Term>)
               </div>
-              <CalibrationNote validation={cox.validation} />
-            </>
-          ) : (
-            <Pending compact title="Cox model pending" unlockedBy={["GET /v2/cryptocurrency/info", "GET /v1/cryptocurrency/listings/historical"]} />
-          )}
+              <div className="figure text-3xl text-slate">{val ? val.c_index.toFixed(2) : cox.concordance_train.toFixed(2)}</div>
+              <div className="text-[12px] text-ink-2">0.50 is guessing, 1.00 is perfect</div>
+            </div>
+            <div className="bg-card p-3">
+              <div className="kicker">Test coins</div>
+              <div className="figure text-3xl">{val ? fmtInt(val.n_test) : "—"}</div>
+              <div className="text-[12px] text-ink-2">{val ? `listed ${val.test_window.replace("..", " to ")}` : "in-sample only"}</div>
+            </div>
+          </div>
+          <CalibrationNote validation={val} />
         </Panel>
       </div>
     </Section>

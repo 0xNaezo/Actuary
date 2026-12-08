@@ -52,7 +52,7 @@ export function YearBars({ data, selected, onSelect, height = 220 }: { data: { y
         </g>
       </svg>
       {h && (
-        <div className="pointer-events-none absolute top-0 right-2 border border-ink bg-card px-2 py-1 text-[12px] shadow">
+        <div className="pointer-events-none absolute top-0 right-2 border border-ink bg-card px-2 py-1 text-[12px]">
           <span className="num font-semibold">{h.year}</span> · <span className="text-green">{fmtInt(h.births)} born</span> · <span className="text-vermilion">{fmtInt(h.deaths)} died</span>
         </div>
       )}

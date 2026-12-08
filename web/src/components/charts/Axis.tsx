@@ -32,7 +32,7 @@ export function AxisLeft({ scale, x, ticks, format, label, gridWidth }: { scale:
     <g className="chart-axis" transform={`translate(${x},0)`}>
       {ts.map((t) => (
         <g key={t} transform={`translate(0,${scale(t)})`}>
-          {gridWidth ? <line x2={gridWidth} stroke="#ece7dc" style={{ stroke: "#ece7dc" }} /> : <line x2={-4} />}
+          {gridWidth ? <line x2={gridWidth} stroke={COLORS.grid} style={{ stroke: COLORS.grid }} /> : <line x2={-4} />}
           <text x={-7} dy="0.32em" textAnchor="end">
             {format ? format(t) : t}
           </text>
@@ -47,17 +47,20 @@ export function AxisLeft({ scale, x, ticks, format, label, gridWidth }: { scale:
   );
 }
 
+/** Ledger palette for SVG marks; mirrors the @theme tokens in globals.css. */
 export const COLORS = {
-  ink: "#161615",
-  ink2: "#5C5952",
-  ink3: "#8A857B",
-  rule: "#E2DDD2",
-  red: "#C43B2B",
-  green: "#1B6B50",
-  ochre: "#B87314",
-  slate: "#27567A",
-  paper: "#F7F4ED",
+  ink: "#16243A",
+  ink2: "#4A5A52",
+  ink3: "#5E6E65",
+  rule: "#8FB09A",
+  grid: "#BFD3C2",
+  red: "#B3271E",
+  green: "#1E5E3F",
+  ochre: "#835307",
+  slate: "#2A4B9B",
+  paper: "#E6EEDF",
+  sheet: "#F2F6EC",
 };
 
 /** Categorical palette for grouped curves, editorial and colour-blind aware. */
-export const SERIES = ["#1B6B50", "#C43B2B", "#27567A", "#B87314", "#6B4E9B", "#161615", "#4F8F7A", "#9C6B54"];
+export const SERIES = ["#1E5E3F", "#B3271E", "#2A4B9B", "#835307", "#6A3D8F", "#16243A", "#2F7F86", "#8A5A44"];

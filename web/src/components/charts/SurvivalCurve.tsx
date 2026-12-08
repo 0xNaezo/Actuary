@@ -30,8 +30,11 @@ export function SurvivalCurve({
   xMax,
   height = 340,
   showMedian = true,
+  marks,
 }: {
   series: CurveSeries[];
+  /** labelled points drawn on the chart, e.g. the median and the 5-year mark */
+  marks?: { t: number; s: number; label: string }[];
   weibull?: { t: number[]; s: number[] } | null;
   xMax?: number;
   height?: number;
@@ -72,7 +75,7 @@ export function SurvivalCurve({
       <svg width={width} height={height} role="img" aria-label="Kaplan–Meier survival curves">
         <g transform={`translate(${m.l},${m.t})`}>
           <AxisLeft scale={y} x={0} ticks={[0, 0.25, 0.5, 0.75, 1]} format={(v) => `${Math.round(v * 100)}%`} gridWidth={iw} label="SHARE STILL ALIVE" />
-          <AxisBottom scale={x} y={ih} format={(v) => `${v}y`} label="YEARS SINCE ENTRY" width={iw} />
+          <AxisBottom scale={x} y={ih} format={(v) => `${v}y`} label="YEARS SINCE LISTING ON CMC" width={iw} />
           {showMedian && <line x1={0} x2={iw} y1={y(0.5)} y2={y(0.5)} stroke={COLORS.ink} strokeDasharray="2 3" strokeWidth={0.8} opacity={0.5} />}
           {series.map((s, si) => {
             const c = extend(s.curve);
@@ -98,11 +101,21 @@ export function SurvivalCurve({
               strokeDasharray="5 4"
             />
           )}
+          {marks
+            ?.filter((mk) => mk.t <= maxT)
+            .map((mk) => (
+              <g key={mk.label} transform={`translate(${x(mk.t)},${y(mk.s)})`} pointerEvents="none">
+                <circle r={4.5} fill={COLORS.sheet} stroke={COLORS.ink} strokeWidth={1.8} />
+                <text x={9} y={-9} className="num" style={{ fontSize: 13, fontWeight: 700, fill: COLORS.ink, paintOrder: "stroke", stroke: COLORS.sheet, strokeWidth: 4 }}>
+                  {mk.label}
+                </text>
+              </g>
+            ))}
           {hoverT !== null && hoverT >= 0 && hoverT <= maxT && (
             <g>
               <line x1={x(hoverT)} x2={x(hoverT)} y1={0} y2={ih} stroke={COLORS.ink} strokeWidth={0.7} />
               {series.map((s, si) => (
-                <circle key={si} cx={x(hoverT)} cy={y(stepValue(s.curve.t, s.curve.s, hoverT))} r={3.5} fill={s.color} stroke="#fff" />
+                <circle key={si} cx={x(hoverT)} cy={y(stepValue(s.curve.t, s.curve.s, hoverT))} r={3.5} fill={s.color} stroke={COLORS.sheet} />
               ))}
             </g>
           )}
@@ -120,7 +133,7 @@ export function SurvivalCurve({
       </svg>
       {hoverT !== null && hoverT >= 0 && hoverT <= maxT && (
         <div
-          className="pointer-events-none absolute top-2 z-10 min-w-[160px] border border-ink bg-card px-2.5 py-1.5 text-[12px] shadow"
+          className="pointer-events-none absolute top-2 z-10 min-w-[160px] border border-ink bg-card px-2.5 py-1.5 text-[12px]"
           style={{ left: Math.min(width - 190, Math.max(0, m.l + (hover ?? 0) + 12)) }}
         >
           <div className="num text-ink-2">t = {hoverT.toFixed(2)} yrs</div>

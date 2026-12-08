@@ -17,12 +17,11 @@ export function BacktestSection({ bt }: { bt: SurvivorshipBacktest | null }) {
     <Section
       id="survivorship"
       number="5"
-      kicker="Survivorship-bias premium"
       title="The return that never existed"
       dek={
         s ? (
           <>
-            Buying today&apos;s Top-20 &ldquo;in {start}&rdquo; looks like a <span className="num">{fmtPct(s.cagr.lookahead)}</span> CAGR. Buying the Top-20 that actually existed on 1 January {start} — dead coins included — returns{" "}
+            Buying today&apos;s Top-20 &ldquo;in {start}&rdquo; looks like a <span className="num">{fmtPct(s.cagr.lookahead)}</span> CAGR. Buying the Top-20 that existed on 1 January {start}, dead coins included, returns{" "}
             <span className="num">{fmtPct(s.cagr.honest_liquidation)}</span> (or <span className="num">{fmtPct(s.cagr.honest_zero)}</span> if the dead are written to zero). The illusion is worth{" "}
             <strong className="text-vermilion">{s.premium_pp.toFixed(1)} pp</strong> a year.
           </>
@@ -88,8 +87,8 @@ export function BacktestSection({ bt }: { bt: SurvivorshipBacktest | null }) {
               ].map(([l, v, c]) => (
                 <div key={l as string} className="bg-paper p-3">
                   <div className="kicker">{l as string}</div>
-                  <div className={`headline text-2xl ${c as string}`}>{fmtPct(v as number)}</div>
-                  <div className="num text-[10.5px] text-ink-3">CAGR</div>
+                  <div className={`figure text-2xl ${c as string}`}>{fmtPct(v as number)}</div>
+                  <div className="num text-[11.5px] text-ink-3">CAGR</div>
                 </div>
               ))}
             </div>
@@ -109,7 +108,7 @@ export function BacktestSection({ bt }: { bt: SurvivorshipBacktest | null }) {
                       <td className="num">{r.year}</td>
                       <td className={`num text-right ${r.honest_liquidation < 0 ? "text-vermilion" : ""}`}>{fmtPct(r.honest_liquidation, 0)}</td>
                       <td className={`num text-right ${r.lookahead < 0 ? "text-vermilion" : ""}`}>{fmtPct(r.lookahead, 0)}</td>
-                      <td className="num text-[11px] text-vermilion">{r.dead_in_year.join(", ")}</td>
+                      <td className="num text-[12px] text-vermilion">{r.dead_in_year.join(", ")}</td>
                     </tr>
                   ))}
                 </tbody>

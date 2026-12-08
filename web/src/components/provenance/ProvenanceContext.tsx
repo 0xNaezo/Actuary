@@ -58,10 +58,10 @@ export function ProvenanceProvider({ children, repoUrl }: { children: ReactNode;
       {cur && (
         <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Data provenance">
           <button className="absolute inset-0 bg-ink/25" aria-label="Close provenance drawer" onClick={close} />
-          <aside className="relative h-full w-full max-w-[560px] overflow-y-auto border-l border-ink bg-paper shadow-2xl">
+          <aside className="relative h-full w-full max-w-[560px] overflow-y-auto border-l border-ink bg-paper">
             <header className="sticky top-0 flex items-start justify-between gap-4 border-b border-ink bg-paper px-6 py-4">
               <div>
-                <div className="kicker">Provenance · CoinMarketCap API</div>
+                <div className="kicker">Source: CoinMarketCap API</div>
                 <h2 className="headline mt-1 text-2xl">{cur.title}</h2>
               </div>
               <button className="btn" onClick={close}>
@@ -78,7 +78,7 @@ export function ProvenanceProvider({ children, repoUrl }: { children: ReactNode;
                 return (
                   <section key={i} className="card p-4">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="num bg-ink px-1.5 py-0.5 text-[11px] text-paper">{method}</span>
+                      <span className="num bg-ink px-1.5 py-0.5 text-[12px] text-paper">{method}</span>
                       <code className="num text-[13px]">{path}</code>
                     </div>
                     <dl className="mt-3 grid grid-cols-[120px_1fr] gap-x-3 gap-y-1.5 text-[13px]">
@@ -148,7 +148,7 @@ export function ProvenanceProvider({ children, repoUrl }: { children: ReactNode;
                     <div className="mt-3">
                       <div className="kicker mb-1">{keyless ? "Reproduce (no key needed)" : "Reproduce (your own key, never ours)"}</div>
                       <div className="flex items-start gap-2">
-                        <pre className="num flex-1 overflow-x-auto bg-ink p-2.5 text-[11.5px] leading-snug text-paper">{curl}</pre>
+                        <pre className="num flex-1 overflow-x-auto bg-ink p-2.5 text-[12.5px] leading-snug text-paper">{curl}</pre>
                         <button
                           className="btn shrink-0"
                           onClick={() => {
@@ -167,7 +167,7 @@ export function ProvenanceProvider({ children, repoUrl }: { children: ReactNode;
               {cur.raw !== undefined && (
                 <section>
                   <div className="kicker mb-1">Raw response excerpt</div>
-                  <pre className="num max-h-[420px] overflow-auto bg-ink p-3 text-[11px] leading-snug text-paper">{JSON.stringify(cur.raw, null, 2)}</pre>
+                  <pre className="num max-h-[420px] overflow-auto bg-ink p-3 text-[12px] leading-snug text-paper">{JSON.stringify(cur.raw, null, 2)}</pre>
                 </section>
               )}
               <p className="text-xs text-ink-3">
