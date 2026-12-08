@@ -10,7 +10,6 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 // Ledger palette, mirrors the @theme tokens in globals.css.
-// ponytail: next/og default face. To match the site, bundle Barlow Condensed and Courier Prime .ttf files and pass them in `fonts`.
 const PAPER = "#E6EEDF";
 const INK = "#16243A";
 const INK2 = "#4A5A52";
@@ -41,7 +40,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const id = Number(raw);
   const summary = loadBundle("summary");
   const cox = loadBundle("cox_model");
-  const lindy = loadBundle("lindy_weibull");
   const knn = loadBundle("knn_dead_twins");
 
   let coin: LiveCoin | null = null;
@@ -57,7 +55,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   let twins: Twin[] = [];
   try {
     if (coin && cox && coin.is_active) {
-      score = scoreCoin(cox, coin, lindy);
+      score = scoreCoin(cox, coin);
       if (knn) twins = findDeadTwins(knn, queryVector(knn, coin, cox).z, score.age ?? 0, 3);
     }
   } catch {
@@ -88,7 +86,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     );
   } else if (!score) {
     body = <div style={{ display: "flex", fontSize: 30, color: INK2, marginTop: 40 }}>Survival model pending: the Cox model bundle is not in this dataset yet.</div>;
-  } else if (cox && score.age !== null && score.age >= cox.baseline.t[cox.baseline.t.length - 1]) {
+  } else if (score.beyondArchive) {
     // older than anything the archive has followed: quote the relative risk, not invented odds
     body = (
       <div style={{ display: "flex", flexDirection: "column", marginTop: 30 }}>
@@ -103,7 +101,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
           {score.quotes.map((q) => (
             <div key={q.horizon} style={{ display: "flex", flexDirection: "column", width: 200, borderLeft: `3px solid ${INK}`, paddingLeft: 16, marginRight: 14 }}>
               <div style={{ display: "flex", fontSize: 20, letterSpacing: 2, color: INK2, textTransform: "uppercase" }}>{`${q.horizon}-year survival`}</div>
-              <div style={{ display: "flex", fontSize: 76, fontWeight: 700, color: q.p >= 0.5 ? GREEN : RED, lineHeight: 1.05 }}>{`${q.extrapolated ? "≈" : ""}${pct(q.p)}`}</div>
+              <div style={{ display: "flex", fontSize: q.extrapolated ? 62 : 76, fontWeight: 700, color: q.p >= 0.5 ? GREEN : RED, lineHeight: 1.05, minHeight: 80, alignItems: "flex-end" }}>{`${q.extrapolated ? "~" : ""}${pct(q.p)}`}</div>
               {q.extrapolated ? <div style={{ display: "flex", fontSize: 15, color: OCHRE }}>estimate past the archive</div> : <div style={{ display: "flex", fontSize: 15, color: PAPER }}>.</div>}
             </div>
           ))}

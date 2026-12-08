@@ -11,7 +11,12 @@ export function fetchBundle<K extends BundleName>(name: K): Promise<BundleMap[K]
       name,
       fetch(`/api/data/${name}`)
         .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null),
+        .catch(() => null)
+        .then((d) => {
+          // do not pin a failure for the whole session: the next caller retries
+          if (d === null) promises.delete(name);
+          return d;
+        }),
     );
   }
   return promises.get(name) as Promise<BundleMap[K] | null>;

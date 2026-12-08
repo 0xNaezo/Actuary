@@ -20,7 +20,23 @@ function renderMd(md: string): string {
   return html
     .replace(/<\s*(script|iframe|object|embed|style)[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, "")
     .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
-    .replace(/(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '$1="#"');
+    .replace(/(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '$1="#"')
+    .replace(/href="(?![a-z][\w+.-]*:|\/|#)([^"]+)"/gi, (_m, rel: string) => `href="${docHref(rel)}"`);
+}
+
+/** Links in docs/*.md are relative to docs/: receipts open on this site, everything else on GitHub. */
+function docHref(rel: string): string {
+  const proofFile = /^proof\/([\w.-]+)$/.exec(rel);
+  if (proofFile) return `/api/proof/${proofFile[1]}`;
+  if (/^proof\/?$/.test(rel)) return `${REPO_URL}/tree/main/docs/proof`;
+  if (rel === "methodology.md") return "/methodology";
+  return `${REPO_URL}/blob/main/docs/${rel.replace(/^\.\//, "")}`;
+}
+
+/** Notes are keyed by covariate, with one shared entry for the platform one-hots. */
+function featureNote(notes: Record<string, string>, name: string): string {
+  const n = notes[name] ?? (name.startsWith("platform_") ? notes["platform_*"] : undefined);
+  return n ? n.replace(/\s*\(boom_index lookup below\)/, "") : "—";
 }
 
 function Formula({ children, note }: { children: ReactNode; note?: ReactNode }) {
@@ -112,8 +128,8 @@ export default function MethodologyPage() {
       </table>
       </div>
       <p className="mt-3 text-[13px] text-ink-2">
-        Toggles: <strong>exclude migrations</strong> treats a token swap or rebrand (CMC <code className="num">notice</code> text) as censoring rather than death; <strong>exclude stablecoins</strong> removes assets tagged{" "}
-        <code className="num">stablecoin</code>. The headline variant is <span className="num">{summary ? describeKey(summary.headline_key) : "—"}</span>.
+        Toggles: <strong>exclude migrations</strong> treats a token swap or rebrand (CMC <code className="num">notice</code> text) as censoring rather than death; <strong>exclude stablecoins</strong> removes stablecoins, wrapped and bridged assets, liquid-staking tokens and tokenised
+        stocks, funds, gold and treasuries (<code className="num">pipeline/curated/exclusions.json</code>): they are claims on something else, not independent lives. The headline variant is <span className="num">{summary ? describeKey(summary.headline_key) : "—"}</span>.
       </p>
 
       <H2 id="estimators" n="2">
@@ -139,7 +155,7 @@ export default function MethodologyPage() {
       <Formula note="Proportional hazards with covariates centred at their means x̄, so S₀ is the baseline survival of an average listing.">
         h(t | x) = h₀(t) · exp(β·(x − x̄))
       </Formula>
-      <Formula note="A coin aged a survives the next Δ years with this probability. S₀ is read as a step function; past the last observed baseline time the tail is extended with the fitted Weibull and the figure is flagged as extrapolated.">
+      <Formula note="A coin aged a survives the next Δ years with this probability. S₀ is read as a step function. Past the last observed baseline time the tail continues at the constant hazard the baseline shows over its last four years, and the figure is flagged with ≈. A coin already older than the baseline gets no odds, only its relative risk.">
         P(T &gt; a + Δ | T &gt; a, x) = [S₀(a + Δ) / S₀(a)]<sup>exp(β·(x − x̄))</sup>
       </Formula>
       {cox ? (
@@ -163,7 +179,7 @@ export default function MethodologyPage() {
                     {fmtHr(c.hr)} ({fmtHr(c.hr_lo)}–{fmtHr(c.hr_hi)})
                   </td>
                   <td className="num text-right">{fmtP(c.p)}</td>
-                  <td className="text-[12px] text-ink-2">{cox.feature_notes[c.name] ?? "—"}</td>
+                  <td className="text-[12px] text-ink-2">{featureNote(cox.feature_notes, c.name)}</td>
                 </tr>
               ))}
             </tbody>
@@ -185,14 +201,14 @@ export default function MethodologyPage() {
         </div>
       )}
       <p className="mt-3 text-[13px] text-ink-2">
-        Live inputs (rank, market pairs, category, platform, tags, launch date) come from the keyless endpoints <code className="num">/v3/cryptocurrency/quotes/latest</code> and <code className="num">/v2/cryptocurrency/info</code> through this
+        Live inputs (category, platform, tags and listing date) come from the keyless endpoints <code className="num">/v3/cryptocurrency/quotes/latest</code> and <code className="num">/v2/cryptocurrency/info</code> through this
         site&apos;s server proxy. Missing inputs are set to the training mean (no effect on risk) and labelled as imputed on the certificate.
       </p>
 
       <H2 id="twins" n="4">
         Dead twins
       </H2>
-      <Formula note="Features are standardised with the centre and scale the pipeline used; weights wⱼ come from the absolute Cox coefficients. Candidates are dead coins observed at a comparable age (universe tier: a dead coin qualifies when it lived longer than the query coin's current age).">
+      <Formula note="Features are standardised with the centre and scale the pipeline used; weights wⱼ are fixed per feature (1.5 for token vs coin, 1 for birth year, mineable and boom index, 0.75 per platform). Candidates are dead coins observed at a comparable age (universe tier: a dead coin qualifies when it lived longer than the query coin's current age).">
         d(x, y) = √( Σⱼ wⱼ (zⱼ(x) − zⱼ(y))² ), &nbsp; similarity = 1 / (1 + d)
       </Formula>
 

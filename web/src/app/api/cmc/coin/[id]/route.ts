@@ -10,6 +10,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const n = Number(id);
   if (!Number.isInteger(n) || n <= 0) return Response.json({ error: "id must be a positive CoinMarketCap id" }, { status: 400 });
   const coin = await getLiveCoin(n, serverDeps);
-  if (!coin) return Response.json({ source: "error", id: n, error: "unknown id and keyless API unavailable" }, { status: 404, headers: cacheHeaders("error", 0, 0) });
+  if (!coin) return Response.json({ source: "error", id: n, error: "No coin with this id, live on CoinMarketCap or in the frozen dataset." }, { status: 404, headers: cacheHeaders("error", 0, 0) });
   return Response.json(coin, { headers: cacheHeaders(coin.source, 60, 300) });
 }

@@ -23,6 +23,7 @@ from .detect_migrations import apply_migrations
 
 log = logging.getLogger("actuary.warehouse")
 
+# Mirrored by PLATFORM_ALIASES in web/src/lib/scoring.ts (the browser scorer); keep the two identical.
 PLATFORM_GROUPS = {
     "Ethereum": "Ethereum",
     "BNB Smart Chain (BEP20)": "BNB",

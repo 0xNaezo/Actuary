@@ -14,7 +14,8 @@ export function ProofSection({ manifest, feedbackCount, repoUrl }: { manifest: P
   const rows: [string, string, string, boolean?][] = [
     ["CoinMarketCap endpoints used", manifest ? `${fmtInt(manifest.endpoints.length)}${keyless ? ", all keyless" : ""}` : "n/a", "/methodology#endpoints"],
     ["API calls to build the dataset", manifest ? `${fmtInt(manifest.totals.calls)} (${fmtInt(manifest.totals.credits)} credits)` : "n/a", "/methodology#endpoints"],
-    ["Raw responses committed with SHA-256", manifest ? fmtInt(manifest.proofs.length) : "n/a", `${repoUrl}/tree/main/docs/proof`, true],
+    // receipts that are API responses (the credit ledger and probe report are summaries, not responses)
+    ["Raw API responses committed with SHA-256", manifest ? fmtInt(manifest.proofs.filter((p) => p.endpoint).length) : "n/a", `${repoUrl}/tree/main/docs/proof`, true],
     ["API problems reported to CoinMarketCap", fmtInt(feedbackCount), "/methodology#feedback"],
   ];
   return (

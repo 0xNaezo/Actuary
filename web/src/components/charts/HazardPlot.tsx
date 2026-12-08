@@ -6,6 +6,7 @@ import { area, curveMonotoneX, line } from "d3-shape";
 import type { LindyWeibull } from "@/lib/types";
 import { useWidth } from "@/lib/useWidth";
 import { AxisBottom, AxisLeft, COLORS } from "./Axis";
+import { fmtInt } from "@/lib/format";
 
 type V = LindyWeibull["variants"][string];
 
@@ -77,7 +78,7 @@ export function HazardPlot({ v, height = 340 }: { v: V; height?: number }) {
             q = <span className="num">{(hovered.q * 100).toFixed(1)}%</span> <span className="num text-ink-3">[{(hovered.q_lo * 100).toFixed(1)}–{(hovered.q_hi * 100).toFixed(1)}]</span>
           </div>
           <div className="num text-ink-2">
-            {hovered.deaths.toLocaleString()} deaths / {hovered.at_risk.toLocaleString()} at risk
+            {fmtInt(hovered.deaths)} deaths / {fmtInt(hovered.at_risk)} at risk
           </div>
         </div>
       )}

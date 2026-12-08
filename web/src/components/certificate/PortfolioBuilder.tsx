@@ -1,21 +1,28 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import type { CoxModel, LindyWeibull, LiveCoin, LiveCoins } from "@/lib/types";
+import type { CoxModel, LiveCoin, LiveCoins } from "@/lib/types";
 import { portfolioQuote, scoreCoin, type Position } from "@/lib/scoring";
 import { CoinSearch, useDirectory, type CoinHit } from "./CoinSearch";
 import { Pending } from "@/components/ui/Pending";
 import { ProvenancePill } from "@/components/provenance/ProvenancePill";
-import { fmtPct } from "@/lib/format";
+import { fmtOdds, fmtPct } from "@/lib/format";
 import { COLORS } from "@/components/charts/Axis";
 
 const PRESETS: { label: string; ids: [number, number][] }[] = [
-  { label: "Classic BTC + ETH", ids: [[1, 60], [1027, 40]] },
+  { label: "Large caps", ids: [[1027, 30], [5426, 20], [52, 20], [74, 15], [1975, 15]] },
   { label: "2021 altcoin bag", ids: [[5426, 20], [5805, 20], [6636, 15], [6783, 15], [6210, 15], [1966, 15]] },
   { label: "2024–25 new narratives", ids: [[24478, 20], [23095, 15], [28752, 15], [22861, 15], [29210, 15], [30171, 20]] },
 ];
 
-type PosRow = Position & { active: boolean; source: LiveCoin["source"] };
+type PosRow = Position & {
+  active: boolean;
+  source: LiveCoin["source"];
+  /** older than the archive: no odds are quoted, so the position is left out of the quote */
+  beyond: boolean;
+  /** per horizon (1y, 3y, 5y): the figure extends the baseline past the observed ages */
+  approx: [boolean, boolean, boolean];
+};
 
 interface Row {
   id: number;
@@ -23,7 +30,7 @@ interface Row {
   hit?: CoinHit;
 }
 
-export function PortfolioBuilder({ cox, lindy }: { cox: CoxModel | null; lindy: LindyWeibull | null }) {
+export function PortfolioBuilder({ cox }: { cox: CoxModel | null }) {
   const { byId } = useDirectory();
   const [rows, setRows] = useState<Row[]>(PRESETS[0].ids.map(([id, weight]) => ({ id, weight })));
   const [live, setLive] = useState<LiveCoins | null>(null);
@@ -53,13 +60,17 @@ export function PortfolioBuilder({ cox, lindy }: { cox: CoxModel | null; lindy: 
       .map((r): PosRow | null => {
         const c = live.coins.find((x) => x.id === r.id);
         if (!c) return null;
-        const s = scoreCoin(cox, c, lindy);
+        const s = scoreCoin(cox, c);
+        const beyond = c.is_active && s.beyondArchive;
         const [p1, p3, p5] = c.is_active ? s.quotes.map((q) => q.p) : [0, 0, 0];
-        return { id: c.id, name: c.name, symbol: c.symbol, weight: r.weight, p1, p3, p5, active: c.is_active, source: c.source };
+        const approx = (c.is_active ? s.quotes.map((q) => q.extrapolated) : [false, false, false]) as [boolean, boolean, boolean];
+        return { id: c.id, name: c.name, symbol: c.symbol, weight: r.weight, p1, p3, p5, active: c.is_active, source: c.source, beyond, approx };
       })
       .filter((x): x is PosRow => x !== null);
-  }, [rows, live, cox, lindy]);
-  const quote = useMemo(() => portfolioQuote(positions), [positions]);
+  }, [rows, live, cox]);
+  const quoted = useMemo(() => positions.filter((p) => !p.beyond), [positions]);
+  const excluded = positions.filter((p) => p.beyond);
+  const quote = useMemo(() => portfolioQuote(quoted), [quoted]);
 
   if (!cox) return <Pending title="Cox model not in this dataset" unlockedBy={["GET /v2/cryptocurrency/info", "GET /v1/cryptocurrency/map"]} />;
 
@@ -105,6 +116,7 @@ export function PortfolioBuilder({ cox, lindy }: { cox: CoxModel | null; lindy: 
                     <span className="font-medium">{name}</span> <span className="num text-ink-2">{sym}</span>
                     {p && !p.active && <span className="ml-1 text-[12px] text-vermilion">† inactive</span>}
                     {p?.source === "cached_snapshot" && <span className="ml-1 text-[11px] text-ochre">snapshot</span>}
+                    {p?.beyond && <span className="ml-1 text-[11px] text-ochre">beyond the archive</span>}
                   </td>
                   <td className="text-right">
                     <input
@@ -117,9 +129,15 @@ export function PortfolioBuilder({ cox, lindy }: { cox: CoxModel | null; lindy: 
                       aria-label={`Weight of ${name}`}
                     />
                   </td>
-                  <td className="num text-right">{p ? fmtPct(p.p1, 0) : loading ? "…" : "—"}</td>
-                  <td className="num text-right">{p ? fmtPct(p.p3, 0) : loading ? "…" : "—"}</td>
-                  <td className={`num text-right ${p && p.p5 < 0.5 ? "text-vermilion" : ""}`}>{p ? fmtPct(p.p5, 0) : loading ? "…" : "—"}</td>
+                  {([0, 1, 2] as const).map((k) => {
+                    const v = p ? [p.p1, p.p3, p.p5][k] : null;
+                    const cls = k === 2 && p && !p.beyond && p.p5 < 0.5 ? "text-vermilion" : "";
+                    return (
+                      <td key={k} className={`num text-right ${cls}`} title={p?.beyond ? "Older than the archive: no odds quoted" : p?.approx[k] ? `Estimate past ${Math.round(cox.baseline.t[cox.baseline.t.length - 1] ?? 0)} years of data` : undefined}>
+                        {p ? (p.beyond ? "—" : `${p.approx[k] ? "≈" : ""}${fmtOdds(v)}`) : loading ? "…" : "—"}
+                      </td>
+                    );
+                  })}
                   <td className="text-right">
                     <button className="text-[12px] text-ink-3 hover:text-vermilion" onClick={() => setRows(rows.filter((_, j) => j !== i))} aria-label={`Remove ${name}`}>
                       ✕
@@ -145,7 +163,7 @@ export function PortfolioBuilder({ cox, lindy }: { cox: CoxModel | null; lindy: 
             <div>
               <div className="text-[12px] text-ink-2">Expected survivors, 3y / 5y</div>
               <div className="figure text-[28px] leading-tight">
-                {quote.expectedSurvivors[3].toFixed(1)} / {quote.expectedSurvivors[5].toFixed(1)} <span className="text-base text-ink-2">of {positions.length}</span>
+                {quote.expectedSurvivors[3].toFixed(1)} / {quote.expectedSurvivors[5].toFixed(1)} <span className="text-base text-ink-2">of {quoted.length}</span>
               </div>
             </div>
             <div>
@@ -160,7 +178,19 @@ export function PortfolioBuilder({ cox, lindy }: { cox: CoxModel | null; lindy: 
           </div>
           {quote.weakest && (
             <p className="mt-4 border-t border-rule pt-3 text-[13px]">
-              Weakest holding: <strong>{quote.weakest.name}</strong>, with a {fmtPct(quote.weakest.p5, 0)} chance to survive five years.
+              Weakest holding: <strong>{quote.weakest.name}</strong>, with a {quoted.find((p) => p.id === quote.weakest?.id)?.approx[2] ? "≈" : ""}
+              {fmtOdds(quote.weakest.p5)} chance to survive five years.
+            </p>
+          )}
+          {excluded.length > 0 && (
+            <p className="mt-2 text-[12.5px] leading-snug text-ochre">
+              Left out of the quote: {excluded.map((p) => p.name).join(", ")}. {excluded.length > 1 ? "They are" : "It is"} older than any coin the archive has
+              followed, so no odds are quoted.
+            </p>
+          )}
+          {quoted.some((p) => p.approx[1] || p.approx[2]) && (
+            <p className="mt-2 text-[12px] leading-snug text-ink-3">
+              ≈ marks odds that reach past the {Math.round(cox.baseline.t[cox.baseline.t.length - 1] ?? 0)} years the archive covers. They continue the model&apos;s own late-life death rate.
             </p>
           )}
           <p className="mt-2 text-[12px] leading-snug text-ink-3">
@@ -170,13 +200,16 @@ export function PortfolioBuilder({ cox, lindy }: { cox: CoxModel | null; lindy: 
         <div className="card p-4">
           <div className="kicker mb-2">Risk by position (5-year survival)</div>
           <ul className="space-y-1.5">
-            {positions.map((p) => (
+            {quoted.map((p) => (
               <li key={p.id} className="grid grid-cols-[90px_1fr_44px] items-center gap-2 text-[12.5px]">
                 <span className="num truncate">{p.symbol || p.name}</span>
                 <span className="h-2.5 bg-vermilion-soft">
                   <span className="block h-2.5" style={{ width: `${p.p5 * 100}%`, background: p.p5 >= 0.5 ? COLORS.green : COLORS.ochre }} />
                 </span>
-                <span className="num text-right">{fmtPct(p.p5, 0)}</span>
+                <span className="num text-right">
+                  {p.approx[2] ? "≈" : ""}
+                  {fmtOdds(p.p5)}
+                </span>
               </li>
             ))}
           </ul>

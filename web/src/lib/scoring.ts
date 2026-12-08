@@ -2,18 +2,20 @@
  * Client-side actuarial scoring.
  *  - Cox PH conditional survival: P(survive Δ | age a) = (S0(a+Δ)/S0(a))^exp(Σ β_j (x_j − mean_j))
  *  - "Dead twins": weighted k-NN over standardized feature vectors of dead coins.
- *  - Portfolio quote (spec 6.8).
+ *  - Portfolio quote: joint survival of a basket, assuming independent deaths.
  * Pure functions: shared by the certificate page, the portfolio builder and the OG image route.
  */
-import type { CoxModel, KnnDeadTwins, LindyWeibull, LiveCoin } from "./types";
+import type { CoxModel, KnnDeadTwins, LiveCoin } from "./types";
 
+/**
+ * Must stay identical to PLATFORM_GROUPS in pipeline/src/actuary/transform/build_warehouse.py:
+ * the model was trained with exactly this mapping, and any other name falls into "Other".
+ */
 export const PLATFORM_ALIASES: Record<string, string> = {
   ethereum: "Ethereum",
   "bnb smart chain (bep20)": "BNB",
-  "bnb smart chain": "BNB",
-  "bnb chain": "BNB",
+  "bnb beacon chain (bep2)": "BNB",
   bnb: "BNB",
-  "binance smart chain": "BNB",
   solana: "Solana",
   base: "Base",
 };
@@ -151,18 +153,41 @@ export interface BaselineEval {
   extrapolated: boolean;
 }
 
-/** S0(t) with Weibull tail extrapolation beyond the observed horizon (flagged). */
-export function baselineAt(cox: Pick<CoxModel, "baseline">, t: number, weibull?: { k: number; lambda: number } | null): BaselineEval {
+/** Years of baseline used to estimate the tail hazard beyond the observed horizon. */
+export const TAIL_WINDOW_YEARS = 4;
+
+/** Last time on the baseline curve: the oldest age the archive has observed. */
+export function baselineHorizon(cox: Pick<CoxModel, "baseline">): number {
+  const T = cox.baseline.t;
+  return T.length ? T[T.length - 1] : 0;
+}
+
+/**
+ * Constant hazard the baseline itself shows over its last TAIL_WINDOW_YEARS:
+ * h = -ln(S0(tmax) / S0(tmax - w)) / w. It continues the model's own late-life mortality instead of
+ * borrowing the whole-population Weibull, whose hazard at old ages is about twice as high.
+ */
+export function tailHazard(cox: Pick<CoxModel, "baseline">): number {
   const T = cox.baseline.t;
   const S = cox.baseline.s0;
-  const tmax = T.length ? T[T.length - 1] : 0;
+  if (T.length < 2) return 0;
+  const tmax = T[T.length - 1];
+  const w = Math.min(TAIL_WINDOW_YEARS, tmax - T[0]);
+  if (!(w > 0)) return 0;
+  const sEnd = S[S.length - 1];
+  const sStart = stepAt(T, S, tmax - w);
+  if (!(sEnd > 0) || !(sStart > 0)) return 0;
+  return Math.max(0, -Math.log(sEnd / sStart) / w);
+}
+
+/** S0(t); beyond the observed horizon the baseline's trailing hazard is continued and the value is flagged. */
+export function baselineAt(cox: Pick<CoxModel, "baseline">, t: number): BaselineEval {
+  const T = cox.baseline.t;
+  const S = cox.baseline.s0;
+  const tmax = baselineHorizon(cox);
   if (t <= tmax || !T.length) return { s0: Math.max(0, Math.min(1, stepAt(T, S, t))), extrapolated: false };
   const sEnd = S[S.length - 1];
-  if (weibull && weibull.k > 0 && weibull.lambda > 0) {
-    const H = Math.pow(t / weibull.lambda, weibull.k) - Math.pow(tmax / weibull.lambda, weibull.k);
-    return { s0: Math.max(0, sEnd * Math.exp(-H)), extrapolated: true };
-  }
-  return { s0: sEnd, extrapolated: true };
+  return { s0: Math.max(0, sEnd * Math.exp(-tailHazard(cox) * (t - tmax))), extrapolated: true };
 }
 
 export interface CovariateContribution {
@@ -205,31 +230,24 @@ export function conditionalSurvival(
   age: number,
   lp: number,
   horizons: number[] = [1, 3, 5],
-  weibull?: { k: number; lambda: number } | null,
 ): SurvivalQuote[] {
-  const sa = baselineAt(cox, age, weibull);
+  const sa = baselineAt(cox, age);
   const hr = Math.exp(lp);
   return horizons.map((h) => {
-    const sb = baselineAt(cox, age + h, weibull);
+    const sb = baselineAt(cox, age + h);
     const ratio = sa.s0 > 1e-12 ? Math.min(1, sb.s0 / sa.s0) : sb.s0 > 0 ? 1 : 0;
     return { horizon: h, p: Math.max(0, Math.min(1, Math.pow(ratio, hr))), extrapolated: sa.extrapolated || sb.extrapolated };
   });
 }
 
 /** Conditional survival curve for the certificate sparkline (0..maxH years ahead). */
-export function survivalPath(cox: CoxModel, age: number, lp: number, maxH = 5, step = 0.25, weibull?: { k: number; lambda: number } | null) {
+export function survivalPath(cox: CoxModel, age: number, lp: number, maxH = 5, step = 0.25) {
   const out: { t: number; p: number; extrapolated: boolean }[] = [];
   for (let h = 0; h <= maxH + 1e-9; h += step) {
-    const q = conditionalSurvival(cox, age, lp, [h], weibull)[0];
+    const q = conditionalSurvival(cox, age, lp, [h])[0];
     out.push({ t: h, p: q.p, extrapolated: q.extrapolated });
   }
   return out;
-}
-
-export function weibullFor(lindy: LindyWeibull | null | undefined, key: string | null | undefined): { k: number; lambda: number } | null {
-  if (!lindy || !key) return null;
-  const v = lindy.variants[key];
-  return v ? { k: v.fit.k, lambda: v.fit.lambda } : null;
 }
 
 export interface CoinScore {
@@ -240,21 +258,27 @@ export interface CoinScore {
   quotes: SurvivalQuote[];
   path: { t: number; p: number; extrapolated: boolean }[];
   ageUnknown: boolean;
+  /** Oldest age the archive has observed (end of the baseline curve). */
+  tmax: number;
+  /** The coin is already older than tmax: no odds are quoted, only its relative risk. */
+  beyondArchive: boolean;
 }
 
-export function scoreCoin(cox: CoxModel, coin: LiveCoin, lindy?: LindyWeibull | null, asOf: Date = new Date()): CoinScore {
+export function scoreCoin(cox: CoxModel, coin: LiveCoin, asOf: Date = new Date()): CoinScore {
   const a0 = ageYears(coin, asOf);
   const age = a0 ?? 0;
   const { lp, parts } = linearPredictor(cox, coin, { asOf });
-  const wb = weibullFor(lindy, cox.key);
+  const tmax = baselineHorizon(cox);
   return {
     age: a0,
     lp,
     hr: Math.exp(lp),
     parts,
-    quotes: conditionalSurvival(cox, age, lp, [1, 3, 5], wb),
-    path: survivalPath(cox, age, lp, 5, 0.25, wb),
+    quotes: conditionalSurvival(cox, age, lp, [1, 3, 5]),
+    path: survivalPath(cox, age, lp, 5, 0.25),
     ageUnknown: a0 === null,
+    tmax,
+    beyondArchive: a0 !== null && tmax > 0 && a0 >= tmax,
   };
 }
 

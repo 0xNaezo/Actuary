@@ -6,7 +6,7 @@ import { TransitionMatrix, type MatrixMode } from "@/components/charts/Transitio
 import { Panel, Section } from "@/components/ui/Section";
 import { Pending } from "@/components/ui/Pending";
 import { ProvenancePill } from "@/components/provenance/ProvenancePill";
-import { fmtPct } from "@/lib/format";
+import { fmtPct, fmtInt } from "@/lib/format";
 
 const MODES: { id: MatrixMode; label: string; explain: string }[] = [
   { id: "p1", label: "1-year empirical", explain: "Probability of moving from one rank band to another over 52 weeks, from every pair of weekly snapshots." },
@@ -70,7 +70,7 @@ export function MigrationSection({ mm }: { mm: MigrationMatrix | null }) {
               <div className="kicker text-paper/70">Comeback rate</div>
               <div className="figure mt-1 text-[44px]">{fmtPct(mm.comeback_rate)}</div>
               <div className="num mt-2 text-[12px] text-paper/80">
-                95% CI {fmtPct(mm.comeback_ci[0])}–{fmtPct(mm.comeback_ci[1])} · n = {mm.comeback_n.toLocaleString()} durable exits from the Top-100
+                95% CI {fmtPct(mm.comeback_ci[0])}–{fmtPct(mm.comeback_ci[1])} · n = {fmtInt(mm.comeback_n)} durable exits from the Top-100
               </div>
             </div>
             <div className="card p-4">
@@ -98,7 +98,7 @@ export function MigrationSection({ mm }: { mm: MigrationMatrix | null }) {
                 </tbody>
               </table>
               <p className="num mt-2 text-[12px] text-ink-3">
-                {mm.pairs_1y.toLocaleString()} one-year and {mm.pairs_3y.toLocaleString()} three-year coin-transitions.
+                {fmtInt(mm.pairs_1y)} one-year and {fmtInt(mm.pairs_3y)} three-year coin-transitions.
               </p>
             </div>
             {deadIdx >= 0 && (

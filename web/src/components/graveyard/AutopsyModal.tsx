@@ -18,7 +18,7 @@ export const CAUSE_LABEL: Record<CauseTag, string> = {
 /** One line per cause, in the words a judge would use. Mirrors cause_tag() in pipeline/transform/build_warehouse.py. */
 export const CAUSE_HELP: Record<CauseTag, string> = {
   migration: "Moved to a new token or contract. Not a real death; left out of the headline numbers by default.",
-  exploit_collapse: "CMC's notice reports a hack, rug pull, scam, legal action or shutdown.",
+  exploit_collapse: "CMC's notice reports a hack, rug pull, scam, legal action or shutdown, or the collapse is on the hand-checked list (pipeline/curated).",
   liquidity_dryup: "Went inactive after trading dried up: one market pair or under $1,000 a day.",
   silent_delisting: "Went inactive with no notice and no sign of a liquidity collapse.",
   untracked: "CMC moved it to 'untracked' without a notice: no reliable price or volume any more.",
@@ -137,7 +137,7 @@ export function AutopsyModal({ row, onClose, extra }: { row: GraveRow; onClose: 
               onClick={() => {
                 setLoading(true);
                 fetch(`/api/cmc/coin/${g.id}`)
-                  .then((r) => r.json())
+                  .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
                   .then((d: LiveCoin) => setLive(d))
                   .catch(() => undefined)
                   .finally(() => setLoading(false));
@@ -153,7 +153,7 @@ export function AutopsyModal({ row, onClose, extra }: { row: GraveRow; onClose: 
             <div className="md:col-span-2">
               <div className="kicker mb-1">
                 Live keyless response · source: <span className={live.source === "live" ? "text-green" : "text-ochre"}>{live.source}</span>
-                {live.status[0]?.timestamp ? ` · status.timestamp ${live.status[0].timestamp}` : ""}
+                {live.status?.[0]?.timestamp ? ` · status.timestamp ${live.status[0].timestamp}` : ""}
               </div>
               <pre className="num max-h-72 overflow-auto bg-ink p-3 text-[12px] text-paper">{JSON.stringify(live.raw ?? live, null, 2)}</pre>
             </div>

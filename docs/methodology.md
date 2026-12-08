@@ -113,6 +113,11 @@ Epanechnikov kernel (bandwidth 0.5 years, renormalised near age 0) with a log-sc
 
 The certificate for an asset of age a with covariates x uses
 `P(survive Delta) = (S_0(a + Delta) / S_0(a))^{exp(beta'(x - xbar))}` from the Breslow baseline.
+The baseline is exported up to age 14. Past that, `S_0` continues at the constant hazard the
+baseline itself shows over its last four years (`h = -ln(S_0(14) / S_0(10)) / 4`, about 0.14 a
+year), and every figure that reaches past age 14 is marked with ≈. An asset already older than 14
+(Bitcoin, listed by CMC since 2010) gets no odds at all, only its relative risk; the portfolio quote
+leaves such positions out.
 
 ## 6. Rank migration matrix (snapshots tier)
 

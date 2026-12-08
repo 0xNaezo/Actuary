@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { defaultState, optionAvailable, parseVariantKey, pickVariant, resolveState, variantKey } from "./variants";
-import { fmtPct, fmtUsd, fmtDuration } from "./format";
+import { fmtDuration, fmtOdds, fmtPct, fmtUsd } from "./format";
 import { SUMMARY } from "./testHelpers";
 import type { Summary } from "./types";
 
@@ -54,5 +54,14 @@ describe("plain-language formatting", () => {
     expect(oneIn(0)).toBe("—");
     expect(fmtLife(1.407)).toBe("17 months");
     expect(fmtLife(4.25)).toBe("4.3 years");
+  });
+});
+
+describe("fmtOdds", () => {
+  it("never shows certainty", () => {
+    expect(fmtOdds(0.9999)).toBe(">99%");
+    expect(fmtOdds(0.001)).toBe("<1%");
+    expect(fmtOdds(0.674)).toBe("67%");
+    expect(fmtOdds(null)).toBe("—");
   });
 });

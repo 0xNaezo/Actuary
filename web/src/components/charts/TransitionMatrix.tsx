@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { interpolateRgbBasis } from "d3-interpolate";
 import type { MigrationMatrix } from "@/lib/types";
+import { fmtInt } from "@/lib/format";
 
 export type MatrixMode = "p1" | "p3_emp" | "p3_markov" | "memory_gap";
 
@@ -57,7 +58,7 @@ export function TransitionMatrix({ mm, mode }: { mm: MigrationMatrix; mode: Matr
             {mode === "p1" && (
               <>
                 {" "}
-                · Wilson 95% CI [{(mm.p1_lo[hover[0]][hover[1]] * 100).toFixed(2)}–{(mm.p1_hi[hover[0]][hover[1]] * 100).toFixed(2)}] · n = {mm.n1[hover[0]][hover[1]].toLocaleString()}
+                · Wilson 95% CI [{(mm.p1_lo[hover[0]][hover[1]] * 100).toFixed(2)}–{(mm.p1_hi[hover[0]][hover[1]] * 100).toFixed(2)}] · n = {fmtInt(mm.n1[hover[0]][hover[1]])}
               </>
             )}
           </>
