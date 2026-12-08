@@ -1,8 +1,9 @@
 # CMC API feedback
 
 Written while building Actuary: a survival analysis of every asset CoinMarketCap has listed since
-2013. Every point below was hit in practice. Each one lists the exact request, what we expected,
-what we got, and a suggestion. Raw responses for the observations are committed in
+2013. Every point in section A was hit in practice on the live API. Each one lists the request, what
+we expected, what we got, and a suggestion. Section B comes from reading the documentation and the
+plan matrix while designing the keyed backfill, which this submission did not run. Raw responses for the observations are committed in
 [`docs/proof/`](proof/) (SHA-256 in `manifest.json`), and every call is in
 [`credit_ledger.json`](proof/credit_ledger.json).
 
@@ -15,9 +16,16 @@ Legend: 🔴 blocks or silently corrupts an analysis · 🟠 costs real engineer
 ### A1. 🔴 Keyless `map` silently drops `first_historical_data` / `last_historical_data` for dead coins
 
 ```
-GET /public-api/v1/cryptocurrency/map?listing_status=inactive&limit=5000&sort=id
+GET /public-api/v1/cryptocurrency/map?listing_status=active&start=1&limit=5000&sort=id
     &aux=platform,first_historical_data,last_historical_data,is_active,status
+GET /public-api/v1/cryptocurrency/map?listing_status=untracked&start=1&limit=5000&sort=id
+    &aux=platform,first_historical_data,last_historical_data,is_active,status
+GET /public-api/v1/cryptocurrency/map?listing_status=inactive&limit=100
+    &aux=first_historical_data,last_historical_data,is_active,status
 ```
+
+The `inactive` sample is a separate 100-row call; the full `inactive` harvest used the same
+parameters as the other two.
 
 * **Expected:** the two dates on every row: they are the only structured "birth" and "death"
   timestamps CMC has. The keyed docs show them for inactive coins.
@@ -33,15 +41,20 @@ GET /public-api/v1/cryptocurrency/map?listing_status=inactive&limit=5000&sort=id
 ### A2. 🔴 `v3/quotes/latest` for inactive coins: `quote[].last_updated` is "now" and `price` is null
 
 ```
-GET /public-api/v3/cryptocurrency/quotes/latest?id=3473,...&skip_invalid=true
+GET /public-api/v3/cryptocurrency/quotes/latest?id=21821,21823,...,22312&skip_invalid=true
 ```
 
 ```json
-{"id": 3473, "name": "OBXcoin", "is_active": 0, "num_market_pairs": 0,
- "last_updated": "2019-04-16T22:12:09.000Z",
+{"id": 21821, "name": "ScarFace Lion", "is_active": 0, "num_market_pairs": 1,
+ "last_updated": "2023-05-22T18:30:00.000Z",
  "quote": [{"symbol": "USD", "price": null, "market_cap": null, "volume_24h": 0,
-            "last_updated": "2026-12-06T21:18:05.000Z"}]}
+            "last_updated": "2026-12-06T22:08:02.000Z"}]}
 ```
+
+All 40 rows kept in `quotes_latest_inactive_sample.json` look like this: a stale top-level
+`last_updated`, `price: null`, and a quote stamped with the request time. These ids are mostly
+`untracked`; `inactive` ids such as OBXcoin (id 3473, last update 2019-04-16, see
+`graveyard_index.json`) come back the same way, with `num_market_pairs: 0` as well.
 
 * The changelog (v1.17.0) promises that quotes/latest "will continue to return the last updated
   price data for cryptocurrency that have transitioned to an inactive state ... identified as
@@ -110,16 +123,18 @@ document the bound and allow `time_start` / `time_end` paging like the other his
 * **Suggestion:** one id space (and one type) for `platform.id` everywhere, and `platform: null`
   for native assets in `v2/info`.
 
-### A7. 🟡 `price-performance-stats/latest` is keyless-blocked (403 1005)
+### A7. 🟡 `price-performance-stats/latest` is not available keyless
 
-It is not in the keyless list, which is fine. But it is the only endpoint that gives an
+It is not in the keyless endpoint list (we did not call it), which is fine. But it is the only endpoint that gives an
 all-time high, which is the most natural "is this coin dying?" signal. A keyless ATH (even just
 the `all_time` period) would make zombie screens possible without a key.
 
 ### A8. 🟡 A dead coin's pre-death profile is unrecoverable from `quotes/latest`
 
-For inactive coins, `num_market_pairs` and `volume_24h` are zeroed and `price` and `market_cap` are
-null (A2). The last *real* liquidity of a coin before it died is only available from the weekly
+For every dead coin, `price` and `market_cap` are null and `volume_24h` is almost always 0 (A2).
+For `inactive` coins `num_market_pairs` is zeroed too (1,539 of the 1,571 we class as
+`liquidity_dryup`); `untracked` coins keep their last pair count (only 362 of 24,003 show 0). The
+last *real* price and volume of a coin before it died are only available from the weekly
 `listings/historical` snapshots, which are keyed. The keyless tier therefore cannot answer "what
 did coins look like right before they died?". Our keyless watchlist falls back to absolute rules.
 
@@ -131,6 +146,9 @@ did coins look like right before they died?". Our keyless watchlist falls back t
 GET /public-api/v3/cryptocurrency/quotes/latest?id=<dead ids>   (31,664 inactive/untracked rows)
 GET /public-api/v3/cryptocurrency/listings/latest               (7,766 active rows)
 ```
+
+(`listings/latest` was paged six minutes after `map` counted 7,756 active ids, so the two counts
+differ by ten.)
 
 | | `infinite_supply: true` | `false` with `max_supply: null` |
 |---|---|---|
@@ -193,11 +211,12 @@ GET /public-api/v3/cryptocurrency/listings/latest               (7,766 active ro
 8. 🟡 **Copy-paste error in `/v3/cryptocurrency/quotes/historical`.** `market_cap` is described as
    "Number of market pairs available at the current historical interval".
 9. 🟠 **Track brief vs plan.** The Data & Visualisation track suggests `exchange listings`
-   (`/v1/exchange/listings/latest`), which returns `403 (1006)` on the Startup plan issued for the
-   hackathon.
+   (`/v1/exchange/listings/latest`), which the plan matrix does not include in the Startup plan
+   issued for the hackathon.
 10. 🟠 **Startup keys revert to Basic before judging (10–25 December).** A project that calls Startup
-    endpoints at demo time breaks exactly while it is being judged. Actuary avoids this: the backfill
-    runs once, and the live demo uses only keyless endpoints. Suggestion: keep hackathon keys
+    endpoints at demo time breaks exactly while it is being judged. Actuary avoids this: the keyed
+    backfill is a one-off batch job (not run for this submission), and the live demo uses only
+    keyless endpoints. Suggestion: keep hackathon keys
     read-only until judging ends, or say so prominently in the brief.
 
 ---

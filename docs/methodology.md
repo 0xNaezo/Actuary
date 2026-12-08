@@ -64,7 +64,11 @@ inside [0, 1]. Tested against `lifelines.KaplanMeierFitter` to 1e-6.
 * **Conditional survival** `S(a + Delta | T > a) = S(a + Delta) / S(a)`, and the remaining
   restricted life expectancy `e(a)`.
 * **Life table**: per integer age, at-risk, deaths, censored and the actuarial
-  `q(a) = d / (n - c/2)` with a Wilson 95% interval.
+  `q(a) = d / (n - c/2)` with a Wilson 95% interval (the hazard chart).
+* **Yearly death rate from Kaplan–Meier**: `q_KM(a) = 1 - S(a + 1) / S(a)`. The per-1,000 life
+  table and the headline numbers use this one, because it handles censoring exactly instead of
+  counting coins censored during the year as half-exposed. The two differ slightly: at age 5 the
+  headline variant gives 23.4% (Kaplan–Meier) against 22.8% (actuarial).
 
 ## 4. Lindy test
 
@@ -91,7 +95,8 @@ Epanechnikov kernel (bandwidth 0.5 years, renormalised near age 0) with a log-sc
   at entry only. Universe model: token vs native coin, platform group (Ethereum, BNB, Solana, Base,
   Other vs native), mineable, boom/lull birth. Snapshots model adds log entry rank,
   log(1 + pairs), log turnover (`ln(1e-6 + volume/market cap)` clipped to [-14, 3]) and
-  Euphoria/Winter birth. Schoenfeld residual tests (rank time transform) are reported per covariate.
+  Euphoria/Winter birth. Schoenfeld residual tests (rank time transform) run per covariate as a
+  diagnostic: the pipeline logs a warning when one fails, and the result is not exported to the site.
 * **Excluded on purpose: `infinite_supply`.** CMC keeps this flag current only for live listings.
   In every listing year 2013–2023 it is True for 1.8–10.3% of living coins and at most 0.1% of dead ones,
   and 10,802 dead coins report `infinite_supply: false` next to `max_supply: null`. As a covariate
@@ -107,9 +112,9 @@ Epanechnikov kernel (bandwidth 0.5 years, renormalised near age 0) with a log-sc
   and the safest fifth of 2022–23 listings had 28% alive after 3 years against 8% for the riskiest
   fifth. The level does not: history up to 2021 implied 46% 3-year survival, and the 2022–23 cohort
   managed 18.5%. The plain life table trained on the same data misses by the same amount, and the
-  Brier score of the model (0.245) is no better than the table's (0.225). Adding birth year as a
-  covariate does not fix it out of sample (0.250). Certificate odds are therefore relative to the
-  full 2013–2026 table and likely optimistic for recent listings; the certificate says so.
+  Brier score of the model (0.245) is worse than the table's (0.225). Certificate odds are
+  therefore relative to the full 2013–2026 table and likely optimistic for recent listings; the
+  certificate says so.
 
 The certificate for an asset of age a with covariates x uses
 `P(survive Delta) = (S_0(a + Delta) / S_0(a))^{exp(beta'(x - xbar))}` from the Breslow baseline.
@@ -137,8 +142,11 @@ left the Top-100 for at least 52 weeks and later came back for at least 4 consec
   below 50% of its yearly maximum.
 * **Zombie watchlist**: with snapshots, living assets are scored by the share of dead assets that
   were at least as liquid at death (pairs, volume, and ATH drawdown when available). Without
-  snapshots CMC gives no pre-death profile (see the API feedback), so the universe watchlist uses
-  absolute rules: <= 1 market pair, < $1,000 of 24h volume, < $100k market cap, age >= 1 year.
+  snapshots CMC gives no pre-death profile (see the API feedback), so the universe tier uses
+  absolute rules. The zombie count (538 of 7,756 living coins on 6 December 2026) is every living
+  coin with <= 1 market pair and < $1,000 of 24h volume. The 100-row watchlist ranks coins aged
+  >= 1 year by how many of three flags they raise (<= 1 pair, < $1,000 volume, < $100k market cap),
+  then by lowest 24h volume, then by CMC rank.
 
 ## 8. Survivorship-bias premium (snapshots tier)
 

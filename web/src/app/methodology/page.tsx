@@ -145,8 +145,11 @@ export default function MethodologyPage() {
       <Formula note="Weibull fit by maximum likelihood with censoring. k < 1: hazard falls with age (Lindy); k = 1: memoryless (exponential); k > 1: ageing. Tested against k = 1 with a likelihood-ratio test on 1 degree of freedom.">
         S(t) = exp(−(t/λ)<sup>k</sup>), &nbsp; h(t) = (k/λ)(t/λ)<sup>k−1</sup>
       </Formula>
-      <Formula note="Life-table annual death probability at integer age a, with Wilson confidence bands; the smoothed Nelson–Aalen hazard is converted to an annual probability as 1 − e^(−h).">
-        q(a) = deaths in [a, a+1) / at risk at a
+      <Formula note="Actuarial annual death probability at integer age a: deaths d over the n at risk, with the c coins censored during the year counted as half-exposed; Wilson confidence bands. This is the hazard chart. The smoothed Nelson–Aalen hazard is converted to an annual probability as 1 − e^(−h).">
+        q(a) = d / (n − c/2)
+      </Formula>
+      <Formula note="The per-1,000 life table and the headline yearly death rates read the same quantity off the Kaplan–Meier curve, which handles censoring exactly. The two versions differ by a fraction of a point.">
+        q<sub>KM</sub>(a) = 1 − Ŝ(a + 1) / Ŝ(a)
       </Formula>
 
       <H2 id="cox" n="3">

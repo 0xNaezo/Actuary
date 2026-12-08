@@ -11,7 +11,8 @@ from .config import PROOF_DIR, REPO_ROOT, WEB_DATA, load_api_settings
 from .receipts import scan_for_secrets, verify_manifest
 
 REQUIRED = ["summary.json", "survival_curves.json", "lindy_weibull.json", "cox_model.json", "cohort_heatmap.json",
-            "pre_delisting.json", "graveyard_index.json", "knn_dead_twins.json", "coin_directory.json", "provenance_manifest.json"]
+            "pre_delisting.json", "graveyard_index.json", "knn_dead_twins.json", "coin_directory.json", "coin_features.json",
+            "provenance_manifest.json"]
 
 
 def _no_nan(obj, path="$") -> list[str]:
@@ -71,8 +72,8 @@ def main() -> int:
     for i in issues:
         print("   -", i)
     key = load_api_settings().api_key
-    leaks = scan_for_secrets([PROOF_DIR, WEB_DATA, REPO_ROOT / "docs"], key)
-    print(f"[secrets] {'clean' if not leaks else 'LEAK: ' + ', '.join(leaks)}")
+    leaks = scan_for_secrets([REPO_ROOT], key)
+    print(f"[secrets] {'clean' if not leaks else 'LEAK: ' + ', '.join(leaks)} (every file git would commit)")
     probs = check_bundles()
     print(f"[bundles] {'OK' if not probs else 'FAILED'} ({WEB_DATA})")
     for p in probs:
