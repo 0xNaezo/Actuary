@@ -19,7 +19,7 @@ export function ProofSection({ manifest, feedbackCount, repoUrl }: { manifest: P
     ["API problems reported to CoinMarketCap", fmtInt(feedbackCount), "/methodology#feedback"],
   ];
   return (
-    <section id="receipts" className="scroll-mt-8 border-t-2 border-ink pb-4 pt-6">
+    <section id="receipts" className="scroll-mt-28 border-t-2 border-ink pb-4 pt-6">
       <h2 className="headline text-[32px] md:text-[42px]">Data sources</h2>
       <p className="mt-3 max-w-3xl text-[17px] leading-relaxed">
         All data comes from CoinMarketCap&apos;s keyless API, which needs no account or key. The <span className="num text-slate">ⓘ CMC</span> badge next to each chart opens the call behind it, with its parameters and the raw response.

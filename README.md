@@ -1,3 +1,5 @@
+<img src="web/src/app/icon.svg" width="72" height="72" alt="Actuary logo: four rows of a coin cohort, the living share in ink shrinking as the dead share in red grows">
+
 # Actuary: life tables for crypto
 
 **Every coin CoinMarketCap ever listed, treated as a life.** Actuary builds the mortality

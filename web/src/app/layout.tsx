@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <TelemetryRibbon summary={summary} />
             <SiteHeader />
             {children}
-            <SiteFooter repoUrl={REPO_URL} datasetHash={summary?.dataset_sha256} freezeDate={summary?.freeze_date} mode={summary?.mode} />
+            <SiteFooter repoUrl={REPO_URL} />
           </MethodologyProvider>
         </ProvenanceProvider>
       </body>

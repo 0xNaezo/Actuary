@@ -50,7 +50,7 @@ function Formula({ children, note }: { children: ReactNode; note?: ReactNode }) 
 
 function H2({ id, n, children }: { id: string; n: string; children: ReactNode }) {
   return (
-    <h2 id={id} className="headline mt-12 scroll-mt-20 border-t-2 border-ink pt-5 text-[32px]">
+    <h2 id={id} className="headline mt-12 scroll-mt-28 border-t-2 border-ink pt-5 text-[32px]">
       <span className="mr-3 text-ink-3">{n}.</span>
       {children}
     </h2>
