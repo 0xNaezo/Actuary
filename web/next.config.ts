@@ -10,6 +10,14 @@ const nextConfig: NextConfig = {
   },
   outputFileTracingRoot: path.join(process.cwd(), ".."),
   images: { remotePatterns: [{ protocol: "https", hostname: "s2.coinmarketcap.com" }] },
+  // Demo video link for the hackathon form: the file lives in the GitHub release, not in git.
+  async redirects() {
+    return [{
+      source: "/demo.mp4",
+      destination: "https://github.com/0xNaezo/Actuary/releases/download/demo/actuary-demo.mp4",
+      permanent: false,
+    }];
+  },
 };
 
 export default nextConfig;

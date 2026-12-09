@@ -65,7 +65,7 @@ https://github.com/user-attachments/assets/c263c254-30a4-4df8-926e-4a8b0bd517b4
 | | |
 |---|---|
 | Live demo | [actuary-omega.vercel.app](https://actuary-omega.vercel.app/) |
-| Demo video | [Watch](https://github.com/user-attachments/assets/c263c254-30a4-4df8-926e-4a8b0bd517b4) (plays in the [Demo](#demo) section above) |
+| Demo video | [actuary-demo.mp4](https://github.com/0xNaezo/Actuary/releases/download/demo/actuary-demo.mp4) (plays in the [Demo](#demo) section above) |
 
 A 90-second tour:
 
