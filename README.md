@@ -58,17 +58,14 @@ archive into an honest, survivorship-free life table.
 
 ## Demo
 
-https://github.com/user-attachments/assets/ad23c627-3db0-43e4-b930-28509b708138
+https://github.com/user-attachments/assets/c263c254-30a4-4df8-926e-4a8b0bd517b4
 
 ### For judges
 
-<!-- Fill in the remaining links before submitting. -->
 | | |
 |---|---|
 | Live demo | [actuary-omega.vercel.app](https://actuary-omega.vercel.app/) |
-| Demo video | [Watch](https://github.com/user-attachments/assets/ad23c627-3db0-43e4-b930-28509b708138) (plays in the [Demo](#demo) section above) |
-| Post on X (#BuildwithCMC) | _link_ |
-| DoraHacks submission | _link_ |
+| Demo video | [Watch](https://github.com/user-attachments/assets/c263c254-30a4-4df8-926e-4a8b0bd517b4) (plays in the [Demo](#demo) section above) |
 
 A 90-second tour:
 
