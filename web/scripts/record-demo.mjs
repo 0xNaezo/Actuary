@@ -4,23 +4,24 @@
 //
 //   cd web
 //   npm i --no-save playwright-core        # once; drives the Google Chrome already installed
-//   npm run build && npm run start          # production server: no dev overlay, fast pages
+//   npm run build && npm run start          # production server; stop any `next dev` first (they share .next)
 //   node scripts/record-demo.mjs            # in a second terminal -> ../demo-video/actuary-demo.mp4
 //
 // Env: BASE_URL (default http://localhost:3000), OUT (mp4 path), DEMO_URL (link on the end card),
-//      REHEARSE=1 (run the scenes, record nothing), HEADED=1 (show the browser window).
+//      SCENES (8 scene lengths, see NOMINAL), REHEARSE=1 (run the scenes, record nothing),
+//      HEADED=1 (show the browser window).
 // Needs Google Chrome and ffmpeg. Frames come from the Chrome DevTools screencast and ffmpeg encodes
 // them to H.264: Playwright's own recordVideo is VP8 at 1 Mbit/s, too soft for small figures.
 
 import { spawn } from "node:child_process";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
 const OUT = resolve(process.env.OUT ?? fileURLToPath(new URL("../../demo-video/actuary-demo.mp4", import.meta.url)));
-const DEMO_URL = process.env.DEMO_URL ?? BASE.replace(/^https?:\/\//, "");
+const DEMO_URL = process.env.DEMO_URL ?? "github.com/0xNaezo/CMC_hackathon";
 const REHEARSE = process.env.REHEARSE === "1";
 const HEADED = process.env.HEADED === "1";
 const FPS = 30;
@@ -28,6 +29,8 @@ const FPS = 30;
 const VIEW = { width: 1536, height: 864 };
 const DPR = 1.25;
 const PEPE = 24478;
+// the "2024–25 new narratives" preset of PortfolioBuilder.tsx, in its order (the API cache key)
+const NARRATIVES = "24478,23095,28752,22861,29210,30171";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
@@ -101,6 +104,7 @@ page.setDefaultTimeout(15_000);
 
 let mx = VIEW.width / 2;
 let my = VIEW.height / 2;
+let HEAD = 0; // height of the sticky site header, measured after load: scrolls land below it
 /** Moves the pointer along an eased path, so it reads as a hand on a mouse rather than a teleport. */
 async function glide(x, y, ms = 700) {
   const n = Math.max(1, Math.round(ms / 16));
@@ -115,7 +119,7 @@ async function glide(x, y, ms = 700) {
 async function hover(loc, ms = 700, fx = 0.5, fy = 0.5) {
   let b = await loc.boundingBox();
   if (!b) throw new Error(`not visible: ${loc}`);
-  if (b.y < 0 || b.y + Math.min(b.height, 300) > VIEW.height) {
+  if (b.y < HEAD || b.y + Math.min(b.height, 300) > VIEW.height) {
     // off screen: bring it to the middle first
     await scrollTo(loc, 700, Math.max(60, (VIEW.height - Math.min(b.height, VIEW.height - 120)) / 2));
     b = await loc.boundingBox();
@@ -128,7 +132,7 @@ async function click(loc, ms = 700) {
   await page.mouse.up();
 }
 /** Eased scroll to a locator (its top lands `offset` px below the viewport top) or to an absolute y. */
-async function scrollTo(target, ms = 1200, offset = 24) {
+async function scrollTo(target, ms = 1200, offset = HEAD + 24) {
   const y = typeof target === "number" ? target : await target.evaluate((el, o) => el.getBoundingClientRect().top + scrollY - o, offset);
   await page.evaluate(
     ([y1, ms]) =>
@@ -150,15 +154,27 @@ const nav = (name) => page.getByRole("navigation", { name: "Main" }).getByRole("
 let t0 = 0;
 const now = () => (Date.now() - t0) / 1000;
 const mmss = (s) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`;
-/** Waits for an absolute timecode of the video; a step that is already late just runs. */
+// Scene boundaries of docs/demo-video-script.md. SCENES="11.9,15.7,..." (8 lengths in seconds, e.g. the
+// voice-over clips plus a little air) stretches or squeezes each scene, and every at() inside it with it.
+const NOMINAL = [0, 13, 27, 47, 61, 86, 99, 115, 122];
+const LENGTHS = process.env.SCENES?.split(",").map(Number);
+if (LENGTHS && (LENGTHS.length !== 8 || LENGTHS.some((x) => !(x > 0)))) throw new Error("SCENES needs 8 positive lengths in seconds");
+const BOUNDS = LENGTHS ? LENGTHS.reduce((b, x) => [...b, b.at(-1) + x], [0]) : NOMINAL;
+const starts = [];
+let map = (sec) => sec;
+/** Waits for a timecode of the script (mapped onto this run's scene lengths); a step already late just runs. */
 async function at(sec) {
-  const left = sec - now();
+  const left = map(sec) - now();
   if (left > 0) await sleep(left * 1000);
 }
 async function scene(name, end, fn) {
+  const i = NOMINAL.indexOf(end);
+  const [n0, a0, a1] = [NOMINAL[i - 1], BOUNDS[i - 1], BOUNDS[i]];
+  map = (sec) => a0 + ((sec - n0) * (a1 - a0)) / (end - n0);
   const start = now();
+  starts.push(Number(start.toFixed(2)));
   await fn();
-  if (now() > end) console.warn(`  ! ${name} overran its end ${mmss(end)} by ${(now() - end).toFixed(1)} s`);
+  if (now() > a1) console.warn(`  ! ${name} overran its end ${mmss(a1)} by ${(now() - a1).toFixed(1)} s`);
   await at(end);
   console.log(`${mmss(start)}–${mmss(now())}  ${name}`);
 }
@@ -171,9 +187,11 @@ await page.getByText(/Alive, fetched live|Frozen snapshot/).waitFor();
 await page.goto(`${BASE}/graveyard`);
 await page.locator("tbody tr.cursor-pointer").first().waitFor();
 await page.request.get(`${BASE}/api/og/certificate/${PEPE}`);
+await page.request.get(`${BASE}/api/cmc/coins?ids=${NARRATIVES}`);
 await page.goto(BASE);
 await page.getByRole("heading", { level: 1 }).waitFor();
 await page.evaluate(() => document.fonts.ready);
+HEAD = await page.locator("header").first().evaluate((h) => (getComputedStyle(h).position === "sticky" ? h.offsetHeight : 0));
 await page.mouse.move(mx, my);
 await sleep(800);
 
@@ -250,6 +268,18 @@ await scene("4. Vintage + zombies", 61, async () => {
 
 // ---- 5. Certificate · 1:01–1:26 ------------------------------------------------------------
 await scene("5. Certificate", 86, async () => {
+  // load the share card (the PNG /api/og/certificate/[id] renders for X) now, show it later
+  await page.evaluate((src) => {
+    const d = document.createElement("div");
+    d.id = "demo-og";
+    d.style.cssText = "position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;background:rgba(20,20,20,.45);opacity:0;transition:opacity .4s;pointer-events:none";
+    const img = new Image();
+    img.src = src;
+    img.style.cssText = "width:min(1000px,78vw);box-shadow:0 24px 64px rgba(0,0,0,.4)";
+    d.append(img);
+    document.body.append(d);
+    window.demoOgReady = img.decode();
+  }, `/api/og/certificate/${PEPE}`);
   await scrollTo(0, 1300);
   const search = page.locator("#hero-search");
   await click(search, 800);
@@ -272,34 +302,28 @@ await scene("5. Certificate", 86, async () => {
   await scrollTo(page.getByText("What moves its risk"), 1100, 140);
   await hover(page.getByText("What moves its risk"), 700);
   await hover(page.locator("article ul").first(), 1000, 0.4, 0.7);
-  await at(76.5);
+  await at(76);
   const twins = page.locator('article a[href^="/graveyard?q="]');
   await hover(page.getByText("Dead twins", { exact: true }), 700);
   for (let i = 0; i < Math.min(3, await twins.count()); i++) await hover(twins.nth(i), 600, 0.3);
-  await at(80);
+  await at(79);
   await scrollTo(page.getByRole("link", { name: "Share on X" }), 800, 500);
   await hover(page.getByRole("link", { name: "Share on X" }), 700);
-  // the share card itself, the PNG that /api/og/certificate/[id] renders for X
-  await page.evaluate(async (src) => {
-    const d = document.createElement("div");
-    d.id = "demo-og";
-    d.style.cssText = "position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;background:rgba(20,20,20,.45);opacity:0;transition:opacity .4s;pointer-events:none";
-    const img = new Image();
-    img.src = src;
-    img.style.cssText = "width:min(1000px,78vw);box-shadow:0 24px 64px rgba(0,0,0,.4)";
-    d.append(img);
-    document.body.append(d);
-    await img.decode();
-    d.style.opacity = "1";
-  }, `/api/og/certificate/${PEPE}`);
-  await at(83.8);
+  await page.evaluate(async () => {
+    await window.demoOgReady;
+    document.getElementById("demo-og").style.opacity = "1";
+  });
+  await at(83);
   await page.evaluate(() => {
     const d = document.getElementById("demo-og");
     d.style.opacity = "0";
     setTimeout(() => d.remove(), 450);
   });
-  await scrollTo(0, 700);
-  await click(page.getByRole("tab", { name: "Portfolio mortality quote" }), 700);
+  await scrollTo(0, 600);
+  await click(page.getByRole("tab", { name: "Portfolio mortality quote" }), 600);
+  const quoted = page.waitForResponse((r) => r.url().includes(`/api/cmc/coins?ids=${NARRATIVES}`));
+  await click(page.getByRole("button", { name: /new narratives/ }), 600);
+  await quoted.catch(() => console.warn("  ! portfolio quote did not load"));
 });
 
 // ---- 6. Graveyard · 1:26–1:39 --------------------------------------------------------------
@@ -368,4 +392,8 @@ await scene("8. End card", 122, async () => {
 
 await recorder?.stop();
 await browser.close();
-if (recorder) console.log(`saved ${OUT}`);
+if (recorder) {
+  // where each scene really started, for laying the voice-over clips
+  writeFileSync(OUT.replace(/\.mp4$/, "") + ".scenes.json", JSON.stringify({ starts, end: Number(now().toFixed(2)) }) + "\n");
+  console.log(`saved ${OUT}`);
+}
